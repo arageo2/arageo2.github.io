@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NIMBYとまちづくり｜あらじお蔵</title>
+<meta name="claude:search" content="高校地理探究の授業用インタラクティブ教材。必要なのに近くには置いてほしくない施設（NIMBY）を、施設の仕分け、受益地と負担地の図、ごみ処理の流れの切替、火葬場の候補地選び、合意形成の会議シミュレーションで考える。授業モードと自習モード、確認クイズと振り返り欄つき。">
+<style>
+/* VOICE: 授業で投影できる、落ち着いた学習教材
+   IDEA: 1枚ずつめくる授業スライド（1画面1焦点）
+   PICTURE: 各ステップの操作パネルそのもの
+   COLOUR/TYPE: 湖沼ブルー＋等高線ブラウン（教材ラボ標準）
+   LAYOUT: ヘッダー→ステップ表示→1ステップ→前後ボタン */
+:root{--paper:#F5F7F4;--card:#fff;--ink:#253341;--weak:#5B6B78;--lake:#1E5A73;--lake-w:#E3EDF1;--brown:#8A5A33;--ok:#2E7D4F;--ng:#A94436;--warn:#B7791F;--line:#D4DAD6;--r:10px;
+--fb:"Hiragino Kaku Gothic ProN","Hiragino Sans","BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;--fd:"Hiragino Mincho ProN","Yu Mincho","BIZ UDPMincho",serif}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 var(--fb);overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:0 16px 40px}
+:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+button{font-family:inherit;touch-action:manipulation;cursor:pointer}
+body[data-mode="jugyo"] .jishu-only{display:none!important}body[data-mode="jishu"] .jugyo-only{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!-- あらじお蔵 共通：トップへ戻るリンク -->
+<style>
+.arg-home{background:#16271c;font:500 13px/1.4 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.04em}
+.arg-home a{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;color:#dbe6d6;text-decoration:none}
+.arg-home a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
+@media print{.arg-home{display:none}}
+</style>
+</head>
+<body data-mode="jugyo">
+<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a></div>
+
+<style>
+header{position:relative;overflow:hidden;background:var(--lake);color:#F2F7F9;padding:24px 16px 20px}
+header svg{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+header .in{position:relative;max-width:880px;margin:0 auto}
+.eyebrow{font-size:13px;opacity:.85;margin:0 0 4px}
+h1{font-family:var(--fd);font-weight:600;font-size:clamp(22px,4.5vw,32px);line-height:1.35;margin:0 0 10px}
+.goal{display:inline-block;background:rgba(255,255,255,.12);border-left:3px solid #E0B48A;padding:6px 12px;border-radius:0 6px 6px 0;font-size:14px;margin:0}
+</style>
+<header>
+  <svg viewBox="0 0 880 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.2"><ellipse cx="690" cy="80" rx="60" ry="26"/><ellipse cx="690" cy="82" rx="115" ry="52"/><ellipse cx="690" cy="84" rx="175" ry="80"/><ellipse cx="690" cy="86" rx="240" ry="108"/><ellipse cx="140" cy="135" rx="55" ry="22"/><ellipse cx="140" cy="137" rx="105" ry="46"/></g></svg>
+  <div class="in">
+    <p class="eyebrow">地理探究｜34　NIMBY</p>
+    <h1>必要なのに「うちの近くはイヤ」？<br>NIMBYから考えるまちづくり</h1>
+    <p class="goal">学習目標：NIMBYが起こる理由を「受益と負担」の視点から説明し、合意形成の工夫を提案できる</p>
+  </div>
+</header>
+
+<style>
+.modebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+.modebar span{font-size:13px;color:var(--weak)}
+.modebtn{min-height:44px;min-width:116px;padding:6px 16px;border:1.5px solid var(--lake);border-radius:22px;background:var(--card);color:var(--lake);font-size:15px}
+.modebtn[aria-pressed="true"]{background:var(--lake);color:#fff}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0;padding:0;list-style:none}
+.steps button{min-height:44px;padding:4px 12px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:var(--weak);font-size:14px}
+.steps button[aria-current="step"]{border-color:var(--lake);background:var(--lake-w);color:var(--lake);font-weight:700}
+.steps button.done{color:var(--ink)}
+</style>
+<main>
+  <div class="modebar" role="group" aria-label="表示モード切替">
+    <span>モード：</span>
+    <button type="button" class="modebtn" id="btn-jugyo" aria-pressed="true">授業モード</button>
+    <button type="button" class="modebtn" id="btn-jishu" aria-pressed="false">自習モード</button>
+  </div>
+  <ol class="steps" id="steps" aria-label="学習の流れ"></ol>
+
+<style>
+section.pg{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px 20px;margin:16px 0}
+section.pg[hidden]{display:none}
+.lab{display:inline-block;font-size:13px;color:var(--brown);border-bottom:2px solid var(--brown);padding-bottom:1px;margin:0 0 8px}
+h2{font-family:var(--fd);font-size:clamp(20px,3.4vw,25px);line-height:1.45;margin:0 0 12px}
+p{margin:0 0 12px}.note{font-size:13px;color:var(--weak)}
+.big{font-family:var(--fd);font-size:clamp(20px,3.8vw,28px);color:var(--lake);text-align:center;background:var(--lake-w);border-radius:var(--r);padding:26px 16px;margin:6px 0 16px}
+.def{border-left:4px solid var(--brown);background:#FBF7F2;padding:12px 14px;border-radius:0 8px 8px 0;margin:0 0 14px}
+.def b{color:var(--brown)}
+.ask{border:2px dashed var(--lake);border-radius:var(--r);padding:12px 14px;margin:14px 0 0;background:#fff}
+.ask::before{content:"考えよう";display:block;font-size:13px;font-weight:700;color:var(--lake)}
+</style>
+
+  <!-- 0 導入 -->
+  <section class="pg" data-title="問い">
+    <p class="lab">導入</p>
+    <div class="big">ごみ処理場も、火葬場も、発電所も、<br>なくては困る。<br>それなのに、なぜ「うちの近く」は反対されるのだろう？</div>
+    <div class="def">
+      <b>NIMBY（ニンビー）</b>＝ Not In My Back Yard（うちの裏庭にはやめて）<br>
+      必要な施設の建設には賛成だが、「自分の住む地域には置かないでほしい」と考えること。また、そう考えられやすい施設のこと。
+    </div>
+    <p class="jishu-only">この教材では、①NIMBYになりやすい施設を仕分け、②得をする地域と負担をする地域の関係を見て、③厚木市の事例を確かめ、④自分たちで合意形成を試します。</p>
+    <p class="note">「次へ」ボタン、または上の番号から進みます。</p>
+  </section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin:0;padding:0;list-style:none}
+.fc{border:1.5px solid var(--line);border-radius:var(--r);padding:10px 12px;background:#fff}
+.fc h3{font-size:17px;margin:0 0 6px}
+.fc .row{display:flex;gap:6px}
+.fc .row button{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:14px;color:var(--ink)}
+.fc .row button[aria-pressed="true"][data-v="ok"]{border-color:var(--ok);background:#EAF4EE;color:var(--ok);font-weight:700}
+.fc .row button[aria-pressed="true"][data-v="ng"]{border-color:var(--ng);background:#F7ECEA;color:var(--ng);font-weight:700}
+.fc .why{font-size:14px;color:var(--weak);margin:8px 0 0}
+.fc .why[hidden]{display:none}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.tally div{flex:1 1 180px;border-radius:8px;padding:10px 12px;font-size:15px}
+.tally .t-ok{background:#EAF4EE}.tally .t-ng{background:#F7ECEA}
+.tally strong{font-size:24px}
+</style>
+  <!-- 1 仕分け -->
+  <section class="pg" data-title="仕分け" hidden>
+    <p class="lab">WORK　NIMBYの例を挙げよう</p>
+    <h2>家のとなりにできたら、あなたはどう感じる？</h2>
+    <p>それぞれの施設を「近くてもOK」「近くはイヤ」に仕分けよう。選ぶと、反対されやすい理由が表示される。</p>
+    <ul class="cards" id="cards"></ul>
+    <div class="tally" aria-live="polite" id="tally"></div>
+    <div class="ask">「近くはイヤ」を選んだ施設は、社会に必要ないだろうか？ イヤな理由をグループに分けると、どんな種類があるだろう？</div>
+  </section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tabs button{min-height:44px;padding:6px 14px;border:1.5px solid var(--lake);border-radius:8px;background:#fff;color:var(--lake);font-size:15px}
+.tabs button[aria-selected="true"]{background:var(--lake);color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:8px;align-items:center;margin:4px 0 12px}
+.place{border-radius:var(--r);padding:12px;text-align:center;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.place small{display:block;font-size:13px;font-weight:700;letter-spacing:.05em}
+.place b{display:block;font-size:clamp(16px,2.6vw,20px);line-height:1.4;margin:4px 0}
+.place span{font-size:13px}
+.p-ben{background:var(--lake-w);color:var(--lake)}
+.p-bur{background:#F7ECEA;color:var(--ng)}
+.arrow{text-align:center;font-size:14px;color:var(--brown);font-weight:700;line-height:1.4}
+.arrow svg{display:block;width:100%;height:28px}
+.arrow.rev svg{transform:scaleX(-1)}
+.facts{margin:0;padding-left:1.3em}.facts li{margin-bottom:4px}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.arrow svg{transform:rotate(90deg);height:40px}.arrow.rev svg{transform:rotate(-90deg)}}
+</style>
+  <!-- 2 受益と負担 -->
+  <section class="pg" data-title="受益と負担" hidden>
+    <p class="lab">事例　受益地と負担地</p>
+    <h2>得をする地域と、負担を引き受ける地域</h2>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="flow" aria-live="polite">
+      <div class="place p-ben"><small>受益地（恩恵を受ける）</small><b id="f-ben"></b><span id="f-ben2"></span></div>
+      <div class="arrow" id="f-arrow"><svg viewBox="0 0 100 28" aria-hidden="true"><path d="M4 14H90M80 5l12 9-12 9" fill="none" stroke="#8A5A33" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="f-what"></span></div>
+      <div class="place p-bur"><small>負担地（リスクや不便を引き受ける）</small><b id="f-bur"></b><span id="f-bur2"></span></div>
+    </div>
+    <ul class="facts" id="f-facts"></ul>
+    <div class="ask" id="f-ask"></div>
+  </section>
+
+<style>
+.sw{display:inline-flex;border:1.5px solid var(--lake);border-radius:24px;overflow:hidden;margin:0 0 14px}
+.sw button{min-height:44px;padding:6px 16px;border:0;background:#fff;color:var(--lake);font-size:15px}
+.sw button[aria-pressed="true"]{background:var(--lake);color:#fff}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+.chain li{flex:1 1 140px;border:1.5px solid var(--line);border-radius:8px;padding:10px;text-align:center;font-size:15px;background:#fff;position:relative}
+.chain li small{display:block;font-size:13px;color:var(--weak)}
+.chain li.key{border-color:var(--ng);background:#FBF0EE}
+.chain li.good{border-color:var(--ok);background:#EEF6F0}
+.chain li+li::before{content:"▶";position:absolute;left:-12px;top:50%;transform:translateY(-50%);color:var(--brown);font-size:12px}
+@media (max-width:560px){.chain li+li::before{content:"▼";left:50%;top:-13px;transform:translateX(-50%)}}
+</style>
+  <!-- 3 厚木のごみ -->
+  <section class="pg" data-title="厚木のごみ" hidden>
+    <p class="lab">事例1　厚木市のごみ処理</p>
+    <h2>厚木のごみ、最後はどこへ行く？</h2>
+    <div class="sw" role="group" aria-label="時期の切替">
+      <button type="button" id="g-old" aria-pressed="true">2025年11月まで</button>
+      <button type="button" id="g-new" aria-pressed="false">2025年12月から</button>
+    </div>
+    <ol class="chain" id="chain" aria-live="polite"></ol>
+    <p id="g-text"></p>
+    <div class="ask">厚木市が最終処分を県外にたのんでいた間、負担を引き受けていたのはどこだろう？ 3市町村で1つの施設を共同で使うことのメリットと課題は？</div>
+  </section>
+
+<style>
+.cands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0 0 12px}
+.cand{text-align:left;border:1.5px solid var(--line);border-radius:var(--r);background:#fff;padding:0;color:var(--ink);font-size:14px;overflow:hidden}
+.cand svg{display:block;width:100%;height:96px;background:#EEF3EF}
+.cand div{padding:10px 12px}
+.cand b{display:block;font-size:16px}
+.cand[aria-pressed="true"]{border-color:var(--lake);box-shadow:0 0 0 2px var(--lake)}
+.res{border-radius:8px;background:var(--lake-w);padding:12px 14px;min-height:3em}
+.res:empty{display:none}
+</style>
+  <!-- 4 火葬場 -->
+  <section class="pg" data-title="火葬場の立地" hidden>
+    <p class="lab">事例3　厚木市の火葬場</p>
+    <h2>あなたが市の担当者なら、新しい火葬場をどこにつくる？</h2>
+    <p>厚木市の火葬場は、もともと市街地の<b>旭町</b>にあった。高齢化で火葬件数が増え、施設を新しくする必要が出てきた。3つの候補（モデル）から1つ選ぼう。</p>
+    <div class="cands" id="cands"></div>
+    <div class="res" id="cand-res" aria-live="polite"></div>
+    <div class="ask">実際の移転先は山間部の<b>下古沢</b>（2012年供用開始）。地理院地図で旭町と下古沢の位置、周りの土地利用を比べてみよう。山間部に移したことで、利用する人にとって不便になった点はないだろうか？<br><a href="https://maps.gsi.go.jp/" target="_blank" rel="noopener">地理院地図を開く</a></div>
+  </section>
+
+<style>
+.facil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.facil button{min-height:44px;padding:6px 14px;border:1.5px solid var(--brown);border-radius:8px;background:#fff;color:var(--brown);font-size:15px}
+.facil button[aria-pressed="true"]{background:var(--brown);color:#fff}
+.meet{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media (max-width:680px){.meet{grid-template-columns:1fr}.meet>div:last-child{order:-1}}
+.acts{display:flex;flex-direction:column;gap:6px}
+.act{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;text-align:left;border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:15px;color:var(--ink)}
+.act em{font-style:normal;font-size:13px;color:var(--weak);white-space:nowrap}
+.act[aria-pressed="true"]{border-color:var(--lake);background:var(--lake-w)}
+.act.bad[aria-pressed="true"]{border-color:var(--ng);background:#F7ECEA}
+.act:disabled{opacity:.45;cursor:not-allowed}
+.budget{font-size:15px;margin:0 0 8px}
+.budget b{font-size:20px;color:var(--lake)}
+.bar{margin:0 0 10px}
+.bar .t{display:flex;justify-content:space-between;font-size:14px}
+.bar .tr{height:14px;background:#E7ECE9;border-radius:7px;overflow:hidden}
+.bar .fl{height:100%;border-radius:7px;background:var(--ng);transition:width .35s ease}
+.bar .fl.mid{background:var(--warn)}.bar .fl.hi{background:var(--ok)}
+.verdict{border-radius:8px;padding:10px 12px;background:#FBF7F2;font-size:15px}
+.real{font-size:14px;border-left:3px solid var(--ok);padding:4px 10px;margin:8px 0 0;background:#F3F8F4}
+.real:empty{display:none}
+.reset{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:14px;margin-top:8px;color:var(--ink)}
+</style>
+  <!-- 5 合意形成 -->
+  <section class="pg" data-title="まちづくり会議" hidden>
+    <p class="lab">構想　より良いまちづくりのために</p>
+    <h2>まちづくり会議：合意形成にチャレンジ</h2>
+    <div class="def"><b>合意形成</b>…多様な意見や立場を持つ人どうしが、対話や議論で理解を深め、「この内容で進めよう」と納得できる結論を導き出すプロセス。<br><b>パブリックコメント</b>（意見公募手続）…国や自治体が政策などを決める前に「案」を公表し、寄せられた意見を考慮して決める制度。</div>
+    <p>施設を1つ選び、限られた予算（5ポイント）で工夫を組み合わせよう。全員の納得度が<b>60以上</b>になれば合意に近づく。</p>
+    <div class="facil" id="facil" role="group" aria-label="施設を選ぶ"></div>
+    <div class="meet">
+      <div>
+        <p class="budget" aria-live="polite">残り予算：<b id="bud">5</b> ポイント</p>
+        <div class="acts" id="acts"></div>
+        <button type="button" class="reset" id="reset">やり直す</button>
+      </div>
+      <div>
+        <div id="bars"></div>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <p class="real" id="real"></p>
+      </div>
+    </div>
+    <p class="note">※納得度の数値は考えるためのモデル（シミュレーション）で、実際の調査データではありません。</p>
+  </section>
+
+<style>
+.quiz{padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.quiz:last-child{border-bottom:0}
+.qq{font-weight:700;margin-bottom:8px}
+.choices{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.choice{min-height:44px;width:100%;text-align:left;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:15px;color:var(--ink)}
+.choice[data-state="correct"]{border-color:var(--ok);background:#EAF4EE}
+.choice[data-state="wrong"]{border-color:var(--ng);background:#F7ECEA}
+.feedback{min-height:1.6em;font-size:15px;margin:6px 0 0}.feedback.ok{color:var(--ok)}.feedback.ng{color:var(--ng)}
+.kaisetsu{margin-top:8px;padding:10px 12px;font-size:14px;background:var(--lake-w);border-radius:8px}
+.kaisetsu[hidden]{display:none}
+.show-k{min-height:44px;padding:6px 14px;margin-top:6px;border:1.5px solid var(--lake);border-radius:8px;background:#fff;color:var(--lake);font-size:14px}
+textarea{width:100%;min-height:120px;padding:10px;border:1.5px solid var(--line);border-radius:8px;font:16px/1.7 var(--fb);resize:vertical}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.copybtn{min-height:44px;padding:6px 16px;border:0;border-radius:8px;background:var(--lake);color:#fff;font-size:15px}
+</style>
+  <!-- 6 確認 -->
+  <section class="pg" data-title="確認・振り返り" hidden>
+    <p class="lab">確認</p>
+    <h2>確認クイズ</h2>
+    <div id="quizzes"></div>
+    <div class="jishu-only">
+      <p class="lab" style="margin-top:10px">振り返り</p>
+      <h2>NIMBYは「地域のわがまま」なのだろうか？</h2>
+      <p>今日の学習をふまえて、自分の考えを書こう（「受益」「負担」「合意形成」のうち1つ以上を使う）。</p>
+      <textarea id="ticket" aria-label="振り返りの記入欄" placeholder="例：NIMBYは単なるわがままとはいえない。なぜなら……"></textarea>
+      <div class="tfoot"><span class="note" id="cnt" aria-live="polite">0字</span><button type="button" class="copybtn" id="copy">回答をコピー（提出用）</button></div>
+      <p class="note">コピーした内容を、先生が指定した提出先（Classroom等）に貼り付けて提出します。自動送信はされません。</p>
+    </div>
+    <div class="jugyo-only ask">振り返り：NIMBYは「地域のわがまま」なのだろうか？ ワークシートに自分の考えを書こう。</div>
+  </section>
+
+<style>
+.nav{display:flex;justify-content:space-between;gap:10px}
+.nav button{min-height:48px;min-width:120px;padding:8px 18px;border-radius:24px;font-size:16px;border:1.5px solid var(--lake);background:#fff;color:var(--lake)}
+.nav #next{background:var(--lake);color:#fff}
+.nav button:disabled{opacity:.35;cursor:default}
+footer{max-width:880px;margin:0 auto;padding:0 16px 40px;font-size:13px;color:var(--weak)}
+footer h2{font:700 14px var(--fb);margin:0 0 6px}footer ul{margin:0 0 10px;padding-left:1.4em}
+footer a{color:var(--lake)}
+@media print{.modebar,.nav,.steps{display:none}section.pg[hidden]{display:block}}
+</style>
+  <div class="nav"><button type="button" id="prev">← 前へ</button><button type="button" id="next">次へ →</button></div>
+</main>
+
+<footer>
+  <h2>出典・参考資料（2026年12月時点で確認）</h2>
+  <ul>
+    <li>東京ごみ戦争の経過：杉並区公式サイト「東京ごみ戦争」、杉並区立図書館パスファインダー「ごみ戦争と高井戸」年表、江東区公式サイト「1971年 東京都知事による『ごみ戦争』宣言」</li>
+    <li>高井戸清掃工場の和解条件：杉並区「すぎなみファイブストーリーズ 東京ごみ戦争」</li>
+    <li>厚木市の最終処分：<a href="https://www.city.atsugi.kanagawa.jp/material/files/group/36/Basic_processing_plan_Draft_revised_version.pdf" target="_blank" rel="noopener">厚木市一般廃棄物処理基本計画</a>、環境省掲載「厚木愛甲地域循環型社会形成推進地域計画」</li>
+    <li>あつあいクリーンセンター：<a href="https://www.atsugi-aiko.com/" target="_blank" rel="noopener">厚木愛甲環境施設組合</a>、厚木市報道資料（2025年11月21日）、神奈川新聞（2016年1月6日、予定地選定の難航）</li>
+    <li>厚木市の火葬場：<a href="https://www.city.atsugi.kanagawa.jp/soshiki/toshikeikakuka/7/10/1457.html" target="_blank" rel="noopener">厚木市「火葬場」都市計画</a>、厚木市斎場利用のご案内</li>
+    <li>メガソーラー：<a href="https://www.cas.go.jp/jp/seisaku/megasolar/dai1/shiryo1.pdf" target="_blank" rel="noopener">内閣官房「大規模太陽光発電事業に関する対策パッケージの概要」（2025年12月）</a>、環境省「釧路地域における太陽光発電施設の開発状況」</li>
+    <li>合意形成・パブリックコメント：厚木市公式サイト</li>
+  </ul>
+  <p>この教材は教員個人が独自に作成したものです。内容は公表資料にもとづきますが、制度や施設の状況は変わることがあります。「まちづくり会議」の数値はモデルで、実際の調査データではありません。</p>
+  <p>あらじお蔵｜単体HTMLで動作し、入力内容が外部に送信されることはありません。</p>
+</footer>
+
+<script>
+"use strict";
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const mode=()=>document.body.getAttribute("data-mode");
+
+/* モード */
+const bJ=$("#btn-jugyo"), bS=$("#btn-jishu");
+function setMode(m){document.body.setAttribute("data-mode",m);bJ.setAttribute("aria-pressed",String(m==="jugyo"));bS.setAttribute("aria-pressed",String(m==="jishu"));}
+bJ.addEventListener("click",()=>setMode("jugyo"));bS.addEventListener("click",()=>setMode("jishu"));
+
+/* ステップ */
+const pages=$$("section.pg"), stepsEl=$("#steps"); let cur=0;
+stepsEl.innerHTML=pages.map((p,i)=>`<li><button type="button" data-i="${i}">${i+1} ${p.dataset.title}</button></li>`).join("");
+const sbtn=$$("button",stepsEl);
+function go(i){cur=Math.max(0,Math.min(pages.length-1,i));
+  pages.forEach((p,k)=>p.hidden=k!==cur);
+  sbtn.forEach((b,k)=>{if(k===cur)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");if(k<cur)b.classList.add("done");});
+  $("#prev").disabled=cur===0;$("#next").disabled=cur===pages.length-1;
+  const h=pages[cur].querySelector("h2,.big");window.scrollTo({top:0,behavior:"smooth"});}
+sbtn.forEach(b=>b.addEventListener("click",()=>go(+b.dataset.i)));
+$("#prev").addEventListener("click",()=>go(cur-1));$("#next").addEventListener("click",()=>go(cur+1));
+document.addEventListener("keydown",e=>{if(e.target.closest("textarea"))return;if(e.key==="ArrowRight")go(cur+1);if(e.key==="ArrowLeft")go(cur-1);});
+
+/* 1 仕分け */
+const FAC=[
+ ["ごみ処理場（清掃工場）","におい・ごみ収集車の交通量・排ガスへの不安"],
+ ["火葬場","心理的な抵抗感（イメージ）・霊柩車などの交通"],
+ ["原子力発電所","事故が起きたときのリスク・放射性廃棄物"],
+ ["メガソーラー","景観の変化・森林伐採による土砂災害や環境への不安"],
+ ["保育園","子どもの声や送迎の車への不安（反対運動が起きた例もある）"],
+ ["コンビニ","夜間の明かり・人の出入り（ただし便利さを歓迎する人も多い）"],
+ ["病院","救急車のサイレン（ただし近いと安心という声も多い）"],
+ ["空港","航空機の騒音・墜落事故への不安"]];
+const choice={};
+$("#cards").innerHTML=FAC.map((f,i)=>`<li class="fc"><h3>${f[0]}</h3><div class="row" role="group" aria-label="${f[0]}"><button type="button" data-i="${i}" data-v="ok" aria-pressed="false">近くてもOK</button><button type="button" data-i="${i}" data-v="ng" aria-pressed="false">近くはイヤ</button></div><p class="why" hidden>反対の理由の例：${f[1]}</p></li>`).join("");
+$$("#cards .row button").forEach(b=>b.addEventListener("click",()=>{
+  const i=b.dataset.i;choice[i]=b.dataset.v;
+  $$(`#cards button[data-i="${i}"]`).forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  b.closest(".fc").querySelector(".why").hidden=false;tally();}));
+function tally(){const v=Object.values(choice),ok=v.filter(x=>x==="ok").length,ng=v.length-ok;
+  $("#tally").innerHTML=v.length?`<div class="t-ok">近くてもOK：<strong>${ok}</strong> 件</div><div class="t-ng">近くはイヤ：<strong>${ng}</strong> 件</div>`+(v.length===FAC.length?`<div style="flex-basis:100%;background:var(--lake-w)">全部仕分けできた！ イヤな理由は「健康・安全」「生活環境（音・におい・景観）」「イメージ」に分けられそうだ。</div>`:""):"";}
+
+/* 2 受益と負担 */
+const CASE=[
+ {t:"東京ごみ戦争",ben:"杉並区など",ben2:"ごみを出すが、清掃工場の建設に住民が反対",what:"ごみ",bur:"江東区（夢の島など）",bur2:"埋立地として大量のごみを受け入れ",
+  facts:["1966年、杉並区高井戸に清掃工場をつくる計画が示され、住民の反対運動が起こる","1971年、江東区議会がごみの持ち込みに反対し、美濃部都知事が「ごみ戦争」を宣言","1973年、江東区が杉並区のごみの搬入を実力で阻止","1974年に和解。環境対策や、地域のための公共施設の整備などが条件となった"],
+  ask:"江東区から見ると、杉並区の反対運動はどう見えただろう？ 和解の条件から、合意のための工夫を読み取ろう。"},
+ {t:"原子力発電所",ben:"東京圏",ben2:"大量の電力を使う大都市",what:"電力",bur:"新潟県・福島県の立地地域",bur2:"柏崎刈羽・福島第一などの原発が立地",
+  facts:["柏崎刈羽・福島第一は東京電力の原子力発電所で、主に東京圏へ電力を送ってきた","立地自治体には、国から電源立地地域対策交付金が交付される（メリット）","一方で、事故のリスクを引き受ける（デメリット）","2011年の福島第一原発事故のあと、原発は全国的にNIMBYの対象となった"],
+  ask:"交付金があれば、負担は「公平」になるのだろうか？ お金で解決できないものは何だろう？"},
+ {t:"メガソーラー",ben:"再生可能エネルギーを使う社会全体",ben2:"脱炭素・原発に代わる電源",what:"電力",bur:"建設地の周辺地域",bur2:"景観・土砂災害・生態系への影響",
+  facts:["原発事故のあと、再生可能エネルギーが一層注目され、各地でメガソーラーが建設された","2025年、北海道の釧路湿原周辺での建設が全国的な議論になった","2025年12月、政府は環境影響評価の見直しなど、規制強化の対策パッケージをまとめた"],
+  ask:"「環境にやさしい」はずの施設が、なぜNIMBYになるのだろう？"},
+ {t:"厚木の最終処分",ben:"厚木市",ben2:"市内に最終処分場がない",what:"焼却灰",bur:"県外の民間最終処分場",bur2:"埋め立てを引き受ける",
+  facts:["厚木市には最終処分場がなく、焼却灰などは県外の民間最終処分場に委託して埋め立ててきた","最終処分場は、厚木市にとって「必要だが市内に置けない」典型的なNIMBYといえる","くわしくは次のステップで"],
+  ask:"「自分の地域の外に出す」ことは、NIMBY問題の解決といえるだろうか？"}];
+const tabs=$("#tabs");
+tabs.innerHTML=CASE.map((c,i)=>`<button type="button" role="tab" data-i="${i}" aria-selected="${i===0}">${c.t}</button>`).join("");
+function showCase(i){const c=CASE[i];
+  $$("button",tabs).forEach((b,k)=>b.setAttribute("aria-selected",String(k===i)));
+  $("#f-ben").textContent=c.ben;$("#f-ben2").textContent=c.ben2;$("#f-bur").textContent=c.bur;$("#f-bur2").textContent=c.bur2;
+  const rev=(i===1||i===2);$("#f-arrow").classList.toggle("rev",rev);$("#f-what").textContent=rev?c.what+"を送る":c.what+"を運び出す";
+  $("#f-facts").innerHTML=c.facts.map(f=>`<li>${f}</li>`).join("");$("#f-ask").textContent=c.ask;}
+$$("button",tabs).forEach(b=>b.addEventListener("click",()=>showCase(+b.dataset.i)));
+showCase(0);
+
+/* 3 厚木のごみ */
+const G={old:{c:[["家庭や事業所のごみ",""],["厚木市環境センター","市内（金田）で焼却",""],["焼却灰","",""],["県外の民間最終処分場","埋め立て（委託）","key"]],
+  t:"焼却灰は市内で埋められず、県外の処分場にたのんできた。厚木市環境センターは1987年に建てられ、老朽化していた。"},
+ new:{c:[["厚木市・愛川町・清川村のごみ",""],["あつあいクリーンセンター","金田で2025年12月本格稼働",""],["焼却灰","",""],["資源化","コンクリートなどの原料にリサイクル","good"]],
+  t:"3市町村が共同で建てた広域施設。焼却灰を資源化して最終処分量をゼロにすることがめざされている。建設地の選定は難航し、稼働は予定より遅れたとされる。緑地は、ふだんは住民の憩いの場、大災害時は災害ごみの一時保管場所になる。"}};
+function gomi(k){const d=G[k];$("#g-old").setAttribute("aria-pressed",String(k==="old"));$("#g-new").setAttribute("aria-pressed",String(k==="new"));
+  $("#chain").innerHTML=d.c.map(x=>`<li class="${x[2]||""}">${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</li>`).join("");$("#g-text").textContent=d.t;}
+$("#g-old").addEventListener("click",()=>gomi("old"));$("#g-new").addEventListener("click",()=>gomi("new"));gomi("old");
+
+/* 4 火葬場 */
+const sv=(b)=>`<svg viewBox="0 0 240 96" aria-hidden="true">${b}</svg>`;
+const house=(x,y)=>`<rect x="${x}" y="${y}" width="16" height="12" fill="#C9D3CE"/><path d="M${x-2} ${y}l10-8 10 8z" fill="#9AA9A2"/>`;
+let town="";for(let i=0;i<9;i++)town+=house(14+i*25,58+(i%2)*14);
+let fewh="";for(let i=0;i<5;i++)fewh+=house(12+i*24,60+(i%2)*12);
+const CAND=[
+ {n:"A 駅に近い市街地",d:"交通は便利。ただし周りに住宅・商店が密集し、広い土地は少ない。",img:sv(town+`<rect x="150" y="20" width="34" height="34" fill="#1E5A73"/><text x="167" y="16" font-size="11" text-anchor="middle" fill="#253341">駅</text>`),
+  r:"利用者には便利。しかし近隣の住民が多く反対が起きやすく、施設を広げる土地も確保しにくい。旧施設（旭町）もこうした市街地にあった。"},
+ {n:"B 住宅地のとなりの農地",d:"土地は比較的広い。ただし住宅地がすぐ近く。",img:sv(fewh+`<rect x="138" y="44" width="92" height="42" fill="#D9E6C9" stroke="#A9BD93"/><path d="M146 54h76M146 64h76M146 74h76" stroke="#A9BD93"/>`),
+  r:"広さは確保しやすいが、となりの住民にとってはまさに「うちの裏庭」。説明会や環境対策などの合意形成が大きな課題になる。"},
+ {n:"C 山間部の広い土地",d:"住宅から離れていて広い。ただし市街地からは遠い。",img:sv(`<path d="M0 96L50 30 92 70 138 20 190 64 240 40V96Z" fill="#A9C2A0"/><path d="M0 96L60 56 110 80 170 50 240 76V96Z" fill="#7FA275"/><path d="M20 96C80 70 140 86 220 64" stroke="#fff" stroke-width="4" fill="none"/>`),
+  r:"反対は比較的起きにくく、広い敷地を確保できる。実際の厚木市も、山間部の下古沢に新しい斎場をつくった。ただし利用者は遠くまで移動する必要がある。"}];
+$("#cands").innerHTML=CAND.map((c,i)=>`<button type="button" class="cand" data-i="${i}" aria-pressed="false">${c.img}<div><b>${c.n}</b>${c.d}</div></button>`).join("");
+$$("#cands .cand").forEach(b=>b.addEventListener("click",()=>{$$("#cands .cand").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  $("#cand-res").textContent="あなたの選択："+CAND[+b.dataset.i].r+"　※どれか1つが絶対の正解というわけではない。何を優先するかで答えが変わる。";}));
+
+/* 5 まちづくり会議 */
+const FS={sh:{n:"ごみの最終処分場",s:[15,60,55]},ms:{n:"メガソーラー",s:[30,55,50]},ka:{n:"火葬場の増設",s:[35,60,55]}};
+const WHO=["近くに住む住民","市（行政）","市民全体（利用者）"];
+const ACT=[
+ {n:"説明会をくり返し開く",c:1,e:[15,5,0]},
+ {n:"環境・安全のデータを公開し続ける",c:1,e:[12,0,8],real:"高井戸清掃工場の和解では、有害物質を基準値より十分低くするなどの環境対策が条件になった。"},
+ {n:"候補地を複数比べて理由を公表する",c:1,e:[10,5,8]},
+ {n:"パブリックコメントを行う",c:1,e:[5,8,12]},
+ {n:"緑地・広場をつくり、ふだんは開放する",c:2,e:[15,0,10],real:"あつあいクリーンセンターでは、緑地をふだんは住民の憩いの場として開放している。"},
+ {n:"地域のための公共施設をつくる",c:2,e:[20,-5,5],real:"高井戸清掃工場の和解では、地域のための施設（高井戸市民センター）の設置が条件の1つになった。"},
+ {n:"最新の公害対策設備を入れる",c:2,e:[15,-5,5]},
+ {n:"話し合わずに建設を決める",c:0,e:[-30,10,-10],bad:1}];
+let fkey="sh",sel=new Set();
+$("#facil").innerHTML=Object.entries(FS).map(([k,v])=>`<button type="button" data-k="${k}" aria-pressed="${k===fkey}">${v.n}</button>`).join("");
+$("#acts").innerHTML=ACT.map((a,i)=>`<button type="button" class="act${a.bad?" bad":""}" data-i="${i}" aria-pressed="false"><span>${a.n}</span><em>予算 ${a.c}</em></button>`).join("");
+$("#bars").innerHTML=WHO.map((w,i)=>`<div class="bar"><div class="t"><span>${w}</span><b id="v${i}">0</b></div><div class="tr"><div class="fl" id="b${i}"></div></div></div>`).join("");
+function calc(){const s=FS[fkey].s.slice();let used=0,real="";
+  sel.forEach(i=>{used+=ACT[i].c;ACT[i].e.forEach((d,k)=>s[k]+=d);if(ACT[i].real)real=ACT[i].real;});
+  const left=5-used;$("#bud").textContent=left;
+  $$("#acts .act").forEach(b=>{const i=+b.dataset.i,on=sel.has(i);b.setAttribute("aria-pressed",String(on));b.disabled=!on&&ACT[i].c>left;});
+  s.forEach((v,k)=>{v=Math.max(0,Math.min(100,v));$("#v"+k).textContent=v;const f=$("#b"+k);f.style.width=v+"%";f.className="fl"+(v>=60?" hi":v>=40?" mid":"");s[k]=v;});
+  let msg;
+  if(sel.has(7))msg="話し合わずに決めると、時間は短くても住民の納得は大きく下がる。東京ごみ戦争のように対立が長引くおそれがある。";
+  else if(s.every(v=>v>=60))msg="全員の納得度が60以上。合意に近づいた！ どの工夫が効いたのか、理由を説明してみよう。";
+  else if(!sel.size)msg="工夫を選んでみよう。最初は、近くに住む住民の納得度が低い。";
+  else{const lo=s.indexOf(Math.min(...s));msg=`まだ「${WHO[lo]}」の納得が足りない。予算の使い方を見直そう。`;}
+  $("#verdict").textContent=msg;$("#real").textContent=real?"実例："+real:"";}
+$$("#facil button").forEach(b=>b.addEventListener("click",()=>{fkey=b.dataset.k;sel.clear();$$("#facil button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));calc();}));
+$$("#acts .act").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);calc();}));
+$("#reset").addEventListener("click",()=>{sel.clear();calc();});calc();
+
+/* 6 クイズ */
+const Q=[
+ {q:"Q1. NIMBYの説明として正しいものはどれか。",c:["必要な施設には賛成だが、自分の地域には置かないでほしいと考えること","必要のない施設の建設に、社会全体で反対すること","自分の地域に施設を積極的に呼びこむこと"],a:0,k:"Not In My Back Yard の略。施設の必要性は認めつつ、近くに置かれることに反対する考え方。"},
+ {q:"Q2. 東京ごみ戦争で、埋立地として大量のごみを受け入れ、ごみの持ち込みに反対したのはどこか。",c:["杉並区","江東区","厚木市"],a:1,k:"江東区は夢の島などでごみを受け入れていた。清掃工場の建設に反対が起きた杉並区との対立が「ごみ戦争」と呼ばれた。"},
+ {q:"Q3. 柏崎刈羽・福島第一の原子力発電所について、受益地と負担地の組み合わせとして適当なものはどれか。",c:["受益地：立地地域　負担地：東京圏","受益地：東京圏　負担地：立地地域","受益地も負担地も東京圏"],a:1,k:"電力を使うのは主に東京圏、事故のリスクを引き受けるのは立地地域。この「受益と負担のずれ」がNIMBYを生む。"},
+ {q:"Q4. 2025年12月に本格稼働した「あつあいクリーンセンター」がめざしていることはどれか。",c:["焼却灰を県外で埋め立てる量を増やす","焼却灰を資源化して、最終処分量をゼロにする","厚木市だけのごみを処理する"],a:1,k:"厚木市・愛川町・清川村の3市町村の広域施設。焼却灰を資源化することで、最終処分場を持たない問題に対応しようとしている。"},
+ {q:"Q5. NIMBY問題の解決に向けた「合意形成」として最も適当なものはどれか。",c:["反対が出る前に、行政が急いで建設を決める","説明会や情報公開を重ね、住民の意見を取り入れて計画を見直す","反対する住民の意見は聞かずに多数決で決める"],a:1,k:"合意形成は、立場のちがう人どうしが対話を重ね、納得できる結論を導くプロセス。話し合いを省くと対立が長引きやすい。"}];
+$("#quizzes").innerHTML=Q.map((x,n)=>`<div class="quiz" data-answer="${x.a}"><p class="qq">${x.q}</p><ul class="choices">${x.c.map((c,i)=>`<li><button type="button" class="choice" data-i="${i}">${c}</button></li>`).join("")}</ul><p class="feedback" aria-live="polite"></p><button type="button" class="show-k jugyo-only">解説を表示する</button><div class="kaisetsu" hidden><strong>解説：</strong>${x.k}</div></div>`).join("");
+$$(".quiz").forEach(qz=>{const ans=+qz.dataset.answer,cs=$$(".choice",qz),fb=$(".feedback",qz),ks=$(".kaisetsu",qz),sb=$(".show-k",qz);
+  cs.forEach(b=>b.addEventListener("click",()=>{if(+b.dataset.i===ans){b.dataset.state="correct";fb.textContent="正解！";fb.className="feedback ok";cs.forEach(x=>x.disabled=true);if(mode()==="jishu")ks.hidden=false;}
+    else{b.dataset.state="wrong";b.disabled=true;fb.textContent="おしい。もう一度考えてみよう。";fb.className="feedback ng";}}));
+  sb.addEventListener("click",()=>{ks.hidden=!ks.hidden;sb.textContent=ks.hidden?"解説を表示する":"解説を閉じる";});});
+
+/* exit ticket */
+const tk=$("#ticket"),cnt=$("#cnt"),cp=$("#copy");
+tk.addEventListener("input",()=>cnt.textContent=tk.value.length+"字");
+cp.addEventListener("click",()=>{if(!tk.value){cnt.textContent="まだ何も書かれていません";return;}
+  const done=ok=>{cp.textContent=ok?"コピーしました":"コピーできません（手動で選択してください）";setTimeout(()=>cp.textContent="回答をコピー（提出用）",2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(tk.value).then(()=>done(true),()=>{tk.select();done(false);});else{tk.select();done(false);}});
+
+go(0);
+}
+</script>
+</body>
+</html>
