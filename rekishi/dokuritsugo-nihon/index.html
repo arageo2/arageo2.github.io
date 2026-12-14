@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独立後の日本｜歴史総合 ラボ｜あらじお蔵</title>
+<!--
+  歴史総合 ラボ  hb_11_dokuritsugo-nihon_v1.html
+  単元：D グローバル化と私たち (2) 冷戦と世界経済 ア・イ
+  扱う時期：1951〜1973年
+  外部読み込みなし・ブラウザ保存領域は不使用・単一ファイル
+  (c) 新井貴之  CC BY-NC 4.0
+-->
+<style>
+/* ===== hb-template: 基本トークン ===== */
+:root{
+  --ink:#1f2633; --sub:#55606f; --paper:#F7F4EC; --card:#ffffff;
+  --main:#2B3A55; --accent:#B5452F; --line:#d9d2c3;
+  --jp:#B5452F;  /* 日本（全教材で固定） */
+  --world:#2E5E8C; /* 世界（全教材で固定） */
+  --themeD:#2F6B5E; /* 大項目Dのテーマ色 */
+  --ok:#2f7a3a; --ng:#a3332a; --hi:#fff3c4;
+  --r:12px;
+  --sans:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",sans-serif;
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.75}
+a{color:var(--world)}
+h1,h2,h3{font-family:var(--serif);line-height:1.4;color:var(--main)}
+h2{font-size:1.45rem;margin:0 0 .6rem;padding-left:.6rem;border-left:6px solid var(--themeD)}
+h3{font-size:1.15rem;margin:1.4rem 0 .5rem}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+section.part{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px;margin:22px 0}
+.lead{color:var(--sub)}
+.small{font-size:.88rem;color:var(--sub)}
+.tag{display:inline-block;font-size:.8rem;padding:0 .5em;border-radius:6px;color:#fff;vertical-align:middle}
+.tag.jp{background:var(--jp)}.tag.world{background:var(--world)}
+:focus-visible{outline:3px solid #e2a400;outline-offset:2px}
+button,.btn{font:inherit;min-height:44px;min-width:44px;padding:.45em .9em;border-radius:10px;border:1.5px solid var(--main);background:#fff;color:var(--main);cursor:pointer}
+button:hover{background:#eef1f6}
+button.primary{background:var(--main);color:#fff}
+button.primary:hover{background:#22304a}
+button[aria-pressed="true"]{background:var(--main);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+.opt:disabled,.quiz .choice:disabled,#g10 button:disabled{opacity:1;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+.fb{margin-top:.6rem;padding:.6rem .8rem;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e8f4ea;border-left:5px solid var(--ok)}
+.fb.ng{background:#fbeceb;border-left:5px solid var(--ng)}
+.fb.info{background:#eef2f8;border-left:5px solid var(--world)}
+.notice{font-size:.9rem;background:#f1efe8;border-radius:8px;padding:.5rem .8rem;margin-top:.6rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== ヘッダー（署名要素：年表目盛り） ===== */
+header.top{background:var(--main);color:#fff;padding:14px 0 10px}
+header.top h1{color:#fff;font-size:1.65rem;margin:.2rem 0}
+header.top .crumb{font-size:.85rem;opacity:.9}
+header.top .meta{font-size:.92rem;margin:.3rem 0}
+header.top .goal{background:rgba(255,255,255,.1);border-radius:8px;padding:.5rem .8rem;font-size:.95rem}
+.ruler{display:block;width:100%;height:46px;margin-top:8px}
+.toolbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px;padding-bottom:6px}
+.toolbar nav{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.toolbar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .7em;border-radius:8px;text-decoration:none;color:var(--main);font-size:.9rem;border:1px solid var(--line)}
+.mode{display:flex;gap:4px}
+
+/* モード：授業では自習用の説明を隠し、問いを大きく */
+body.mode-class .self-only{display:none!important}
+body.mode-self .class-only{display:none!important}
+body.mode-class .q-big{font-size:1.35rem}
+.q-big{font-family:var(--serif);font-weight:700;color:var(--main)}
+
+/* ===== 中心の問い ===== */
+.mainq{border:2px solid var(--accent);border-radius:var(--r);padding:14px 16px;background:#fff;text-align:center}
+.mainq .q-big{font-size:1.35rem}
+body.mode-class .mainq .q-big{font-size:1.8rem}
+
+/* ===== カード（いまとのつながり） ===== */
+.nowcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.nowcards button{text-align:left;display:flex;flex-direction:column;gap:4px;padding:12px;min-height:96px;border-radius:12px}
+.nowcards .ic{width:42px;height:42px}
+
+/* ===== 2段年表 ===== */
+.tl-strip{width:100%;height:96px;display:block}
+.tl-panels{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media (max-width:560px){.tl-panels{grid-template-columns:1fr}}
+.tl-panel{border-radius:10px;padding:10px 12px;min-height:110px;background:#fff;border:2px solid}
+.tl-panel.jp{border-color:var(--jp)}.tl-panel.world{border-color:var(--world)}
+.tl-panel h4{margin:0 0 .3rem;font-size:1rem}
+.tl-panel ul{margin:0;padding-left:1.1em}
+.yearbig{font-family:var(--serif);font-size:1.6rem;color:var(--main);font-weight:700}
+input[type=range]{width:100%;height:44px;accent-color:var(--main)}
+
+/* ===== 仕分け ===== */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border:1px dashed var(--line);border-radius:10px}
+.chip{border-radius:999px;border:1.5px solid var(--main);background:#fff;padding:.35em 1em}
+.chip.sel{background:var(--hi);border-color:#c99400;box-shadow:0 0 0 3px #f2d36b}
+.chip.ok{border-color:var(--ok);background:#e8f4ea}
+.chip.ng{border-color:var(--ng);background:#fbeceb}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.bin{border:2px solid var(--line);border-radius:12px;min-height:130px;padding:8px;background:#fafaf7;text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.bin .bin-h{font-weight:700;font-family:var(--serif);font-size:1.05rem}
+.bin .chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* ===== 史料カード ===== */
+.src{border:1px solid #c9bfa8;border-radius:12px;background:#fffaf0;overflow:hidden}
+.src .src-h{background:#efe6d2;padding:6px 12px;font-weight:700;font-family:var(--serif)}
+.src .src-b{padding:10px 14px}
+.src .orig{font-family:var(--serif);line-height:2.05}
+.src .seg{display:inline;border:none;min-height:auto;min-width:auto;padding:2px 3px;border-radius:4px;background:transparent;color:inherit;font:inherit;border-bottom:2px dotted #a08c5a;cursor:pointer}
+.src .seg.on{background:var(--hi);border-bottom-color:#c99400}
+.src .seg.good{background:#dff0e1;border-bottom-color:var(--ok)}
+.src .easy{background:#f4f1e8;border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.95rem}
+.src .cite{font-size:.82rem;color:var(--sub);margin-top:6px}
+
+/* ===== 議席シミュレーター ===== */
+.seatbar{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid #999;position:relative}
+.seatbar div{height:100%}
+.seat-hold{position:relative;margin:26px 0 30px}
+.seat-line{position:absolute;top:-22px;bottom:-24px;border-left:2px dashed #222;font-size:.78rem}
+.seat-line span{position:absolute;top:-2px;right:4px;white-space:nowrap;background:#fff;padding:0 3px}
+.seat-line span.b{top:auto;bottom:-2px;right:auto;left:4px;transform:translateX(-60%)}
+@media (max-width:820px){.seat-line span{font-size:.7rem}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.9rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+
+/* ===== 比較ビュー ===== */
+.cmp .col{border-radius:12px;padding:10px 12px;border:1px solid var(--line);background:#fff}
+.cmp .col h4{margin:.1rem 0 .4rem}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{text-align:left;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:.5em .8em;display:flex;gap:.6em;align-items:flex-start}
+.opt .ck{flex:0 0 1.4em;height:1.4em;border:2px solid var(--main);border-radius:4px;margin-top:.15em}
+.opt[aria-pressed="true"]{background:#eef1f6;color:var(--ink)}
+.opt[aria-pressed="true"] .ck{background:var(--main)}
+.opt.ok{border-color:var(--ok);background:#e8f4ea}
+.opt.ng{border-color:var(--ng);background:#fbeceb}
+.opt.miss{border-color:#c99400;background:#fff6d6}
+
+/* ===== ロールプレイ ===== */
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.role{text-align:left;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center}
+.role svg{flex:0 0 48px}
+
+/* ===== グラフ ===== */
+.chart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.chart text{font-family:var(--sans)}
+.evcard{border-left:6px solid var(--themeD);background:#f3f7f5;border-radius:8px;padding:8px 12px;min-height:72px}
+.toggles{display:flex;flex-wrap:wrap;gap:6px}
+.toggles button{font-size:.88rem;padding:.3em .7em}
+.toggles button .sw{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+
+/* ===== 因果マップ ===== */
+.cmap{position:relative;display:grid;grid-template-columns:1fr 70px 1fr;gap:0;align-items:start}
+.cmap .colc{display:flex;flex-direction:column;gap:10px}
+.cmap .node{text-align:left;border-radius:10px;padding:.5em .7em;min-height:52px}
+.cmap .node.sel{background:var(--hi);border-color:#c99400}
+.cmap .node.done{border-color:var(--ok)}
+.cmap svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+@media (max-width:560px){.cmap{grid-template-columns:1fr 34px 1fr}.cmap .node{font-size:.85rem}}
+
+/* ===== 地図 ===== */
+.mapwrap{display:grid;grid-template-columns:minmax(260px,1fr) 1fr;gap:14px;align-items:start}
+@media (max-width:900px){.mapwrap{grid-template-columns:1fr}.jmap{max-width:560px;margin:0 auto;display:block}}
+section.part{scroll-margin-top:64px}
+.jmap{width:100%;height:auto;background:#eaf1f6;border-radius:10px;border:1px solid var(--line)}
+.jmap .land{fill:#f3efe2;stroke:#8a7f66;stroke-width:1}
+.jmap .pin{cursor:pointer}
+.jmap .pin circle.h{fill:transparent}
+.jmap .pin:focus{outline:none}
+.jmap .pin:focus-visible circle.d{stroke:#e2a400;stroke-width:4}
+
+/* ===== クイズ ===== */
+.quiz .qitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.quiz .qtext{font-weight:700;margin-bottom:.4rem}
+.quiz .choices{display:grid;gap:8px}
+.quiz .choice{text-align:left;color:var(--ink);border-color:var(--line)}
+.quiz .choice.ok{border-color:var(--ok);background:#e8f4ea}
+.quiz .choice.ng{border-color:var(--ng);background:#fbeceb}
+.quiz .expl{display:none;margin-top:.6rem;background:#eef2f8;border-radius:8px;padding:.6rem .8rem;font-size:.95rem}
+.quiz .expl.show{display:block}
+.qkind{font-size:.75rem;background:#eee;border-radius:5px;padding:0 .4em;margin-right:.4em;color:#444;font-weight:400}
+
+/* ===== exit ticket ===== */
+textarea{width:100%;min-height:130px;font:inherit;padding:10px;border-radius:10px;border:1.5px solid #aaa}
+.count{font-size:.9rem}
+.axis{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+
+/* ===== 出典・フッター ===== */
+.sources ol{padding-left:1.4em;font-size:.9rem}
+.sources li{margin:.25em 0}
+footer{background:var(--main);color:#e8ebf2;padding:18px 0 26px;margin-top:30px;font-size:.88rem}
+footer a{color:#fff}
+.world-box{border:2px solid var(--world);border-radius:10px;padding:8px 12px;background:#f2f6fb;margin-top:12px}
+.world-box b{color:var(--world)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+@media print{
+  .toolbar,button,input[type=range],.no-print{display:none!important}
+  body{background:#fff;font-size:11pt}
+  section.part{break-inside:avoid-page;border:1px solid #999}
+  .self-only,.class-only{display:block!important}
+  .fb,.quiz .expl{display:block!important}
+  header.top{background:#fff;color:#000;border-bottom:2px solid #000}
+  header.top h1{color:#000}
+  footer{background:#fff;color:#000}
+}
+</style>
+<!-- あらじお蔵 共通：トップへ戻るリンク -->
+<style>
+.arg-home{background:#16271c;font:500 13px/1.4 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.04em}
+.arg-home a{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;color:#dbe6d6;text-decoration:none}
+.arg-home a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
+@media print{.arg-home{display:none}}
+</style>
+</head>
+<body class="mode-self">
+<div class="arg-home" role="navigation" aria-label="サイト"><a href="/rekishi/">← 歴史総合 ラボ TOPに戻る</a></div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="crumb">歴史総合 ラボ ／ D グローバル化と私たち ／ (2) 冷戦と世界経済（ア 国際政治の変容・イ 世界経済の拡大と経済成長下の日本の社会）</div>
+    <h1>独立後の日本 ― 冷戦の中で、日本はどんな国になったのか</h1>
+    <div class="meta">扱う時期：<b>1951〜1973年</b>（昭和26〜48年）　所要：50分</div>
+    <div class="goal"><b>学習目標</b>：独立後の日本が、<b>政治（55年体制）</b>・<b>外交（国交回復と新安保条約）</b>・<b>経済（高度経済成長）</b>の3つの面でどう変わったかを、世界の動きと結び付けて説明できる。</div>
+    <svg class="ruler" id="ruler" viewBox="0 0 1000 46" role="img" aria-label="1700年から現在までの年表の目盛り。この教材は1951年から1973年をあつかう"></svg>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap">
+    <div class="mode" role="group" aria-label="モード切替">
+      <button id="mClass" aria-pressed="false">授業モード</button>
+      <button id="mSelf" aria-pressed="true">自習モード</button>
+    </div>
+    <nav aria-label="ページ内の移動">
+      <a href="#intro">導入</a><a href="#p1">1 55年体制</a><a href="#p2">2 外交と新安保</a><a href="#p3">3 高度経済成長</a><a href="#check">確認</a><a href="#exit">振り返り</a>
+    </nav>
+  </div>
+</div>
+
+<div id="live" class="sr" aria-live="polite"></div>
+
+<main class="wrap">
+
+<!-- ================= 導入 ================= -->
+<section class="part" id="intro">
+  <h2>導入　「いま」の中にある、この時代</h2>
+  <p class="self-only">わたしたちの身の回りには、この時代に生まれたものや、この時代に広まったものがたくさんあります。カードをタップして、その年に日本と世界で何があったのかを年表で確かめよう。</p>
+  <div class="nowcards" id="nowcards"></div>
+
+  <h3>日本と世界の2段年表（1951〜1973年）</h3>
+  <p class="self-only small">つまみを動かすと、同じ年の「日本」と「世界」の出来事が並んで表示されます。点のある年に出来事があります。</p>
+  <svg class="tl-strip" id="tlStrip" viewBox="0 0 1000 96" aria-hidden="true"></svg>
+  <label for="tlYear" class="sr">年を選ぶ</label>
+  <input type="range" id="tlYear" min="1951" max="1973" step="1" value="1951">
+  <div class="row"><span class="yearbig" id="tlYearLabel">1951年</span><span class="small" id="tlWareki"></span>
+    <span style="margin-left:auto" class="row"><button id="tlPrev" aria-label="前の年">◀</button><button id="tlNext" aria-label="次の年">▶</button></span></div>
+  <div class="tl-panels">
+    <div class="tl-panel jp"><h4><span class="tag jp">日本</span></h4><ul id="tlJp"></ul></div>
+    <div class="tl-panel world"><h4><span class="tag world">世界</span></h4><ul id="tlWorld"></ul></div>
+  </div>
+
+  <div class="mainq" style="margin-top:18px">
+    <div class="small">中心の問い</div>
+    <div class="q-big">日本は独立後、どのような国に変化したのか？</div>
+  </div>
+  <div class="self-only" style="margin-top:10px">
+    <label for="guess" class="small">最初の予想をメモしよう（ページを閉じると消えます）</label>
+    <textarea id="guess" style="min-height:70px" placeholder="例：アメリカと強く結び付いた、豊かな国になった？"></textarea>
+  </div>
+</section>
+
+<!-- ================= 1 55年体制 ================= -->
+<section class="part" id="p1">
+  <h2>1　55年体制 ― 何をめぐって対立したのか</h2>
+  <p>1952年に独立を回復した日本では、東西の<b>冷戦</b>を背景に、国の進み方をめぐって2つの大きな考え方が対立しました。</p>
+
+  <h3>活動1　保守と革新の主張を仕分けよう</h3>
+  <p class="self-only small">カードを1枚タップして選び、入れたい箱をタップします。入れ直すときは、箱の中のカードをタップすると戻せます。</p>
+  <div class="pool" id="sortPool1" aria-label="仕分ける前のカード"></div>
+  <div class="bins" id="sortBins1"></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="sortCheck1">答え合わせ</button><button id="sortReset1">やり直す</button></div>
+  <div class="fb" id="sortFb1"></div>
+  <div class="box" style="margin-top:10px">
+    <b>1955年に起きたこと</b>：講和と安保条約をめぐって左右に分かれていた<b>日本社会党</b>が、10月に再び一つになりました。これに対抗して、11月には保守の<b>日本民主党</b>と<b>自由党</b>が合同し（保守合同）、<b>自由民主党</b>が生まれました。<br>
+    この「保守の自民党」と「革新の社会党」が向き合う政治の形を、<b>55年体制</b>といいます。
+  </div>
+
+  <h3>活動2　史料を読む：改憲には何が必要？</h3>
+  <div class="src">
+    <div class="src-h">史料　日本国憲法 第96条 第1項</div>
+    <div class="src-b">
+      <p class="self-only small">改正までに越えなければならない「2つのハードル」を、原文の中からタップして探そう。</p>
+      <div class="orig" id="art96"></div>
+      <div class="row" style="margin-top:6px"><button id="art96Check">答え合わせ</button></div>
+      <div class="fb" id="art96Fb"></div>
+      <div class="easy"><b>やさしい要約</b>：憲法を変えるには、まず衆議院と参議院のそれぞれで、全議員の3分の2以上が賛成して「改正しよう」と国民に提案（発議）する。そのうえで国民投票を行い、その過半数が賛成すると承認される。</div>
+      <div class="cite">出典：日本国憲法第96条第1項（e-Gov法令検索）。原文のまま引用。</div>
+    </div>
+  </div>
+
+  <h3>活動3　議席シミュレーター：3分の2と3分の1</h3>
+  <p class="self-only small">衆議院の定数は467（1958年当時）。スライダーで「保守」の議席を変えてみよう。改憲の発議ができるのは、保守が<b>3分の2以上</b>をとったときです。</p>
+  <label for="seat" class="small">保守の議席数</label>
+  <input type="range" id="seat" min="0" max="467" value="250">
+  <div class="seat-hold">
+    <div class="seatbar" id="seatBar" aria-hidden="true"><div id="sbC" style="background:var(--main)"></div><div id="sbO" style="background:#bbb"></div><div id="sbR" style="background:var(--accent)"></div></div>
+    <div class="seat-line" style="left:66.6%"><span>◀ 保守がここを超えれば発議できる（左から312議席＝2/3）</span><span class="b">革新がここより左まで伸びれば阻止できる（右から156議席＝1/3）▶</span></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--main)"></i>保守 <b id="seatC">250</b></span><span><i style="background:#bbb"></i>その他 <b id="seatO">0</b></span><span><i style="background:var(--accent)"></i>革新 <b id="seatR">217</b></span></div>
+  <div class="fb info show" id="seatMsg" aria-live="polite"></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="seat1958">1958年の総選挙の結果を重ねる</button></div>
+  <div class="fb info" id="seat1958Fb">
+    <b>1958年5月の総選挙</b>（定数467）：自由民主党 287、日本社会党 166、その他 14。<br>
+    自民党は約61％で、改憲の発議に必要な312議席に届きませんでした。社会党は156議席を超え、改憲を止められる「3分の1」を確保しました。<br>
+    ➡ <b>政権は自民党が持ち続ける一方で、憲法改正は実現しない</b>。これが55年体制のもとでの政治の特徴です。<br>
+    <span class="small">※実際の発議には、参議院でも3分の2以上の賛成が必要です。</span>
+  </div>
+
+  <div class="world-box"><b>そのころ世界では</b>：1955年、インドネシアのバンドンでアジア・アフリカ会議が開かれ、東西どちらの陣営にも属さない国々が平和共存を訴えました。1956年には、ソ連でスターリン批判が行われました。</div>
+</section>
+
+<!-- ================= 2 外交と新安保 ================= -->
+<section class="part" id="p2">
+  <h2>2　戦後外交と新安保条約 ― 日本は世界とどうつながり直したのか</h2>
+
+  <h3>活動4　国交回復と国連加盟</h3>
+  <div class="grid2">
+    <div class="box">
+      <b>1956年　日ソ共同宣言</b>（鳩山一郎内閣）<br>
+      ソ連との戦争状態を終わらせ、国交を回復しました。ソ連は国際連合の安全保障理事会の常任理事国で、それまで日本の加盟は実現していませんでした。宣言の後、同じ年の12月に日本は<b>80番目の加盟国</b>として国際連合に加盟しました。
+    </div>
+    <div class="box">
+      <b>1965年　日韓基本条約</b>（佐藤栄作内閣）<br>
+      大韓民国との国交を開きました。一方で、朝鮮民主主義人民共和国（北朝鮮）や中華人民共和国との国交は、このとき結ばれませんでした（中華人民共和国とは1972年に国交正常化）。
+    </div>
+  </div>
+  <div class="src" style="margin-top:12px">
+    <div class="src-h">史料　日韓基本条約（1965年6月22日署名）第2条・第3条</div>
+    <div class="src-b">
+      <div class="orig">
+        <p style="margin:.2em 0"><b>第二条</b>　千九百十年八月二十二日以前に大日本帝国と大韓帝国との間で締結されたすべての条約及び協定は、もはや無効であることが確認される。</p>
+        <p style="margin:.2em 0"><b>第三条</b>　大韓民国政府は、国際連合総会決議第百九十五号（Ⅲ）に明らかに示されているとおりの朝鮮にある唯一の合法的な政府であることが確認される。</p>
+      </div>
+      <div class="easy"><b>やさしい要約</b>：第2条は、韓国併合（1910年）より前に結ばれた条約などは「もう効力がない」ことを確かめたもの。第3条は、韓国政府を、国連総会の決議で示された意味での朝鮮の唯一の合法的な政府と確かめたもの。</div>
+      <div class="cite">出典：外務省「日本国と大韓民国との間の基本関係に関する条約」。原文のまま引用。</div>
+      <p style="margin-top:.8rem"><b>問い</b>：第3条から考えて、このとき日本が北朝鮮と国交を結ばなかったことと関係が深いのはどれ？</p>
+      <div class="opts" id="kcQ"></div>
+      <div class="fb" id="kcFb"></div>
+      <div class="notice"><b>見方が分かれた点</b>：第2条の「もはや無効」がいつから無効なのか、第3条の「唯一の合法的な政府」がどの範囲を指すのかについては、日本と韓国の間で受け止め方に違いがあったとされ、両国の国会で議論になりました。条文の言葉を、それぞれの立場がどう読んだのかに注目しよう。</div>
+    </div>
+  </div>
+
+  <h3>活動5　旧安保と新安保を比べよう</h3>
+  <p class="self-only small">1951年の旧安保条約と、1960年の新安保条約の条文（一部）を読み比べ、<b>新安保で新しく定められたこと</b>をすべて選ぼう。</p>
+  <div class="grid2 cmp">
+    <div class="col">
+      <h4>旧安保条約（1951年9月8日署名）</h4>
+      <div class="src"><div class="src-b orig" style="font-size:.95rem">
+        <b>第一条</b>　平和条約及びこの条約の効力発生と同時に、アメリカ合衆国の陸軍、空軍及び海軍を日本国内及びその附近に配備する権利を、日本国は、許与し、アメリカ合衆国は、これを受諾する。（一部省略）…一又は二以上の外部の国による教唆又は干渉によつて引き起された日本国における大規模の内乱及び騒じようを鎮圧するため日本国政府の明示の要請に応じて与えられる援助を含めて…（以下省略）
+        <div class="easy" style="font-family:var(--sans)"><b>やさしい要約</b>：日本は米軍を国内に置く権利をアメリカに与える。米軍は、日本国内の大規模な内乱の鎮圧に使われることもある。アメリカが日本を守る義務は書かれておらず、条約の期限も決められていない。</div>
+      </div></div>
+    </div>
+    <div class="col">
+      <h4>新安保条約（1960年1月19日署名）</h4>
+      <div class="src"><div class="src-b orig" style="font-size:.95rem">
+        <b>第五条</b>　各締約国は、日本国の施政の下にある領域における、いずれか一方に対する武力攻撃が、自国の平和及び安全を危うくするものであることを認め、自国の憲法上の規定及び手続に従つて共通の危険に対処するように行動することを宣言する。（以下省略）<br>
+        <b>第六条</b>　日本国の安全に寄与し、並びに極東における国際の平和及び安全の維持に寄与するため、アメリカ合衆国は、その陸軍、空軍及び海軍が日本国において施設及び区域を使用することを許される。（以下省略）<br>
+        <b>第十条</b>（一部）　…この条約が十年間効力を存続した後は、いずれの締約国も、他方の締約国に対しこの条約を終了させる意思を通告することができ、その場合には、この条約は、そのような通告が行なわれた後一年で終了する。
+        <div class="easy" style="font-family:var(--sans)"><b>やさしい要約</b>：日本の領域で日米どちらかが攻撃されたら、両国がそれぞれの憲法に従って対処する。米軍は引き続き日本の基地を使える。10年たった後は、どちらかが通告すれば1年で終わらせられる。</div>
+      </div></div>
+    </div>
+  </div>
+  <div class="cite small" style="margin-top:4px">出典：旧条約は「日本国とアメリカ合衆国との間の安全保障条約」（データベース「世界と日本」所収）、新条約は外務省「日米安全保障条約（主要規定の解説・条文）」。原文を一部省略して引用。</div>
+  <div class="opts" id="ampoQ"></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="ampoCheck">答え合わせ</button><button id="ampoReset">やり直す</button></div>
+  <div class="fb" id="ampoFb"></div>
+
+  <h3>活動6　1960年、あなたならどう動く？（立場ロールプレイ）</h3>
+  <p class="self-only small">1960年5月。新安保条約を国会で承認するかどうかが争われています。立場を1つ選び、その人になったつもりで考えよう。正解はありません。</p>
+  <div class="roles" id="roles"></div>
+  <div id="roleStage" style="margin-top:10px"></div>
+  <div class="fb info" id="roleResult"></div>
+
+  <div class="world-box"><b>そのころ世界では</b>：1960年はアフリカで17の国が独立し「アフリカの年」とよばれました。1962年にはソ連がキューバにミサイル基地を建設しようとしたことからアメリカと激しく対立し（キューバ危機）、核戦争の一歩手前までいきました。</div>
+</section>
+
+<!-- ================= 3 高度経済成長 ================= -->
+<section class="part" id="p3">
+  <h2>3　高度経済成長 ― 豊かさと、その代償</h2>
+
+  <h3>活動7　成長率のグラフを読もう</h3>
+  <p class="self-only small">棒は、前の年度と比べて経済（実質国内総生産）がどれだけ大きくなったかを表します。つまみを動かして、その年度の出来事を確かめよう。</p>
+  <svg class="chart" id="gChart" viewBox="0 0 900 340" role="img" aria-label="1956年度から1975年度の日本の実質経済成長率の棒グラフ"></svg>
+  <label for="gYear" class="sr">年度を選ぶ</label>
+  <input type="range" id="gYear" min="1956" max="1975" value="1956">
+  <div class="evcard" id="gCard" aria-live="polite"></div>
+  <div class="cite small">データ：内閣府「年次経済財政報告」長期経済統計（実質GDP前年度比、年度）。1956〜1973年度の単純平均は約9.1％。</div>
+  <div class="box" style="margin-top:10px">
+    <b>読み取ろう</b>：1956〜1973年度のうち、成長率が<b>10％を超えた</b>年度はいくつある？
+    <div class="row" style="margin-top:6px" id="g10"></div>
+    <div class="fb" id="g10Fb"></div>
+  </div>
+
+  <h3>活動8　「三種の神器」と「3C」を仕分けよう</h3>
+  <p class="self-only small">生活を大きく変えた家電・自動車です。1950年代後半に「三種の神器」とよばれたもの、1960年代後半に「3C（新三種の神器）」とよばれたものに分けよう。</p>
+  <div class="pool" id="sortPool2"></div>
+  <div class="bins" id="sortBins2"></div>
+  <div class="row" style="margin-top:8px"><button class="primary" id="sortCheck2">答え合わせ</button><button id="sortReset2">やり直す</button></div>
+  <div class="fb" id="sortFb2"></div>
+
+  <div id="diffWrap" hidden>
+    <h3>グラフで確かめよう：普及率の移り変わり（1964〜1976年）</h3>
+    <div class="toggles" id="dToggles"></div>
+    <svg class="chart" id="dChart" viewBox="0 0 900 360" role="img" aria-label="1964年から1976年の主要耐久消費財の普及率の折れ線グラフ"></svg>
+    <div class="cite small">データ：総務省統計局「日本の長期統計系列」表20-7 主要耐久消費財の普及率（全国・全世帯、原資料は内閣府「消費動向調査」）。乗用車とクーラー（ルームエアコン）は1966年から。※乗用車の1966→1967年の減少は、調査区分の変更によるものとみられます。</div>
+    <div class="box" style="margin-top:10px">
+      <b>読み取ろう</b>：白黒テレビの普及率は1968年をピークに下がっていきます。その理由として最も考えやすいのはどれ？
+      <div class="opts" id="bwQ"></div>
+      <div class="fb" id="bwFb"></div>
+    </div>
+  </div>
+
+  <h3>活動9　「光」と「影」をつなごう（因果マップ）</h3>
+  <p class="self-only small">左の「原因」を1つタップし、それによって起きた右の「結果」をタップすると線でつながります。5本つないだら答え合わせ。</p>
+  <div class="cmap" id="cmap">
+    <div class="colc" id="cmL"></div>
+    <div></div>
+    <div class="colc" id="cmR"></div>
+    <svg class="links" id="cmSvg" aria-hidden="true"></svg>
+  </div>
+  <div class="row" style="margin-top:10px"><button class="primary" id="cmCheck">答え合わせ</button><button id="cmReset">やり直す</button></div>
+  <div class="fb" id="cmFb"></div>
+
+  <h3>活動10　四大公害はどこで起きた？</h3>
+  <p class="self-only small">地図の印をタップ（またはTabキーで選んでEnter）すると、くわしい説明が出ます。</p>
+  <div class="mapwrap">
+    <svg class="jmap" id="jmap" viewBox="20 10 520 560" role="group" aria-label="四大公害の発生地を示した日本の模式図"></svg>
+    <div>
+      <div class="evcard" id="pCard" aria-live="polite">印をタップしてみよう。</div>
+      <div class="box" style="margin-top:10px">
+        <b>その後</b>：被害を受けた住民は、原因をつくった企業を相手に裁判を起こしました（四大公害訴訟）。1971〜73年の判決では、いずれも住民側の訴えが認められました。こうした動きと世論の高まりを受けて、政府は<b>1967年に公害対策基本法</b>を定め、<b>1971年に環境庁</b>を設置しました。
+      </div>
+      <p class="small">※地図は位置関係を示す模式図です。</p>
+    </div>
+  </div>
+
+  <h3>そして1973年 ― 石油危機</h3>
+  <div class="box">
+    1973年10月に第4次中東戦争が始まると、アラブの産油国は原油価格の引き上げや、イスラエルを支持する国への輸出制限などの「石油戦略」をとりました（<b>第1次石油危機</b>）。安い石油に頼って成長してきた日本は大きな打撃を受け、物価が急に上がり、トイレットペーパーなどの買いだめ騒ぎも起きました。グラフの<b>1974年度</b>を見ると、成長率が戦後はじめてマイナスになっていることが分かります。ここで高度経済成長は終わりを迎えました。
+  </div>
+
+  <div class="world-box"><b>そのころ世界では</b>：1965年からアメリカが北ベトナムへの爆撃を本格化させ、ベトナム戦争が拡大しました。1967年にはヨーロッパ共同体（EC）が発足し、東南アジア諸国連合（ASEAN）も結成されました。1971年にはアメリカがドルと金の交換を停止し（ドル・ショック）、戦後の国際通貨の仕組みが大きく変わりました。</div>
+</section>
+
+<!-- ================= 確認 ================= -->
+<section class="part quiz" id="check">
+  <h2>確認　クイズ</h2>
+  <p class="self-only small">選ぶとすぐに解説が出ます。</p>
+  <p class="class-only small">解説は、先生が「解説を開く」を押すまで表示されません。</p>
+  <div id="quiz"></div>
+  <div class="row"><b>得点：<span id="score">0</span> / <span id="qTotal">0</span></b><button class="class-only" id="openExpl">解説を開く</button><button id="quizReset">クイズをやり直す</button></div>
+</section>
+
+<!-- ================= 振り返り ================= -->
+<section class="part self-only" id="exit">
+  <h2>振り返り　exit ticket</h2>
+  <div class="mainq"><div class="q-big">日本は独立後、どのような国に変化したのか？</div></div>
+  <p style="margin-top:10px">① 答えの根拠に使う面をチェックしよう（2つ以上がおすすめ）。</p>
+  <div class="row" id="exitAspects"></div>
+  <p>② 中心の問いに、<b>80字以上</b>で答えよう。「世界の動き」にも1つ触れられると、さらによい答えになります。</p>
+  <label for="exitText" class="sr">答えを書く</label>
+  <textarea id="exitText" placeholder="例：独立後の日本は、政治では…、外交では…、経済では…。一方で…"></textarea>
+  <div class="count" id="exitCount" aria-live="polite">0字（あと80字）</div>
+  <p style="margin-top:12px">③ おまけ：高度経済成長は「開発」と「保全」のどちらを重視した時代だったと思う？ 軸の上に自分で位置づけ、理由を1文で書こう。</p>
+  <div class="axis"><span>開発</span><input type="range" id="exitAxis" min="0" max="100" value="50" aria-label="開発と保全の軸"><span>保全</span></div>
+  <input type="text" id="exitAxisWhy" style="width:100%;min-height:44px;font:inherit;padding:6px 10px;border-radius:10px;border:1.5px solid #aaa" placeholder="理由（例：公害が起きたが、1967年以降は…）" aria-label="位置づけの理由">
+  <div class="row" style="margin-top:10px"><button class="primary" id="exitCopy" disabled>コピーする</button><span class="small">コピーして、先生が指定した提出先に貼り付けてください。このページから自動で送信されることはありません。</span></div>
+  <div class="fb" id="exitFb"></div>
+</section>
+
+<!-- ================= 出典 ================= -->
+<section class="part sources" id="sources">
+  <h2>この教材で使った資料・データの出典</h2>
+  <ol>
+    <li>日本国憲法 第96条（e-Gov法令検索）</li>
+    <li>外務省「日米安全保障条約（主要規定の解説・条文）」（新安保条約 第5・6・10条）</li>
+    <li>データベース「世界と日本」（東京大学東洋文化研究所 田中明彦研究室・政策研究大学院大学）「日本国とアメリカ合衆国との間の安全保障条約」（1951年）</li>
+    <li>外務省「日本国と大韓民国との間の基本関係に関する条約」</li>
+    <li>国立国会図書館「史料にみる日本の近代」第6章 55年体制の形成（社会党の統一・保守合同・日ソ交渉と鳩山内閣・60年安保）</li>
+    <li>国立公文書館「日ソ共同宣言」解説（国連加盟・80番目の加盟国）</li>
+    <li>国立公文書館 デジタル展示「高度成長期の日本」（日米安全保障条約の改定・高度成長政策の展開・公害問題への対策）</li>
+    <li>国立公文書館「国民所得倍増計画について」解説（1960年12月27日閣議決定、1968年GNP資本主義国第2位）</li>
+    <li>内閣府「年次経済財政報告」長期経済統計（実質GDP前年度比）</li>
+    <li>総務省統計局「日本の長期統計系列」表20-7 主要耐久消費財の普及率（原資料：内閣府「消費動向調査」）</li>
+    <li>総選挙の議席数：Nohlen, D. et al. (2001) <i>Elections in Asia and the Pacific: A Data Handbook</i>, Vol. II（Wikipedia "1958 Japanese general election" 経由で確認）</li>
+    <li>環境省『環境白書』（昭和47年版・昭和48年版「四大公害裁判」、令和3年版「水俣病」）</li>
+    <li>外務省「日本における国際博覧会」（日本万国博覧会：77か国・4国際機関、入場者6,422万人）</li>
+    <li>政府広報オンライン（Highlighting Japan 2020年7月号）「今も愛され続ける東京タワー」</li>
+    <li>日本経済研究センター 小峰隆夫「第1次石油危機」コラム（2013年）</li>
+    <li>世界の動き（アジア・アフリカ会議、スターリン批判、アフリカの年、キューバ危機、北爆、EC・ASEAN、ドル・ショック、第4次中東戦争）は、高校歴史総合の一般的な学習事項として記載。</li>
+  </ol>
+  <p class="small">図・グラフ・地図・年表はすべて上記のデータをもとに独自に作図しました。史料の「やさしい要約」は独自に作成したものです。</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>この教材は、高等学校学習指導要領（平成30年告示）「歴史総合」の内容構成をもとに作成した<b>非公式・独自著作</b>の教材です。特定の教科書・資料集とは関係ありません。</p>
+    <p>© 新井貴之　<b>CC BY-NC 4.0</b>（表示・非営利）　｜　<a href="/rekishi/">歴史総合 ラボ 目次</a>　｜　<a href="https://arageo2.github.io/">あらじお蔵 TOPに戻る</a></p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* ===================== 共通ユーティリティ ===================== */
+const $ = (s, r=document) => r.querySelector(s);
+const el = (tag, attrs={}, html) => { const e=document.createElement(tag); for(const k in attrs){ if(k==="class") e.className=attrs[k]; else e.setAttribute(k,attrs[k]); } if(html!==undefined) e.innerHTML=html; return e; };
+const NS = "http://www.w3.org/2000/svg";
+const sv = (tag, attrs={}, text) => { const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; return e; };
+const live = msg => { const l=$("#live"); l.textContent=""; setTimeout(()=>{l.textContent=msg;},30); };
+const fb = (node, kind, html) => { node.className="fb show "+kind; node.innerHTML=html; live(node.textContent); };
+const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b; };
+const wareki = y => y>=1989? "平成"+(y-1988)+"年" : "昭和"+(y-1925)+"年";
+
+/* ===================== モード ===================== */
+let MODE = "self";
+function setMode(m){
+  MODE = m;
+  document.body.classList.toggle("mode-class", m==="class");
+  document.body.classList.toggle("mode-self", m==="self");
+  $("#mClass").setAttribute("aria-pressed", m==="class");
+  $("#mSelf").setAttribute("aria-pressed", m==="self");
+  live(m==="class" ? "授業モードにしました" : "自習モードにしました");
+}
+$("#mClass").addEventListener("click", ()=>setMode("class"));
+$("#mSelf").addEventListener("click", ()=>setMode("self"));
+
+/* ===================== ヘッダー年表目盛り ===================== */
+(function ruler(){
+  const s=$("#ruler"), y0=1700, y1=2026, X=y=>20+(y-y0)/(y1-y0)*960;
+  s.appendChild(sv("line",{x1:20,y1:26,x2:980,y2:26,stroke:"#cfd6e4","stroke-width":2}));
+  for(let y=1700;y<=2000;y+=50){ s.appendChild(sv("line",{x1:X(y),y1:20,x2:X(y),y2:32,stroke:"#cfd6e4"})); s.appendChild(sv("text",{x:X(y),y:44,fill:"#cfd6e4","font-size":11,"text-anchor":"middle"},y)); }
+  s.appendChild(sv("text",{x:980,y:44,fill:"#cfd6e4","font-size":11,"text-anchor":"end"},"現在"));
+  s.appendChild(sv("rect",{x:X(1951),y:14,width:X(1973)-X(1951),height:24,fill:"#B5452F",rx:3}));
+  s.appendChild(sv("text",{x:X(1951)-4,y:12,fill:"#fff","font-size":11,"text-anchor":"end"},"1951〜1973"));
+})();
+
+/* ===================== 2段年表データ ===================== */
+const EVENTS = [
+  {y:1951,s:"jp",t:"サンフランシスコ平和条約・日米安全保障条約（旧安保）に調印"},
+  {y:1952,s:"jp",t:"平和条約が発効し、日本が独立を回復"},
+  {y:1953,s:"world",t:"朝鮮戦争の休戦協定が結ばれる"},
+  {y:1954,s:"jp",t:"自衛隊が発足"},
+  {y:1955,s:"jp",t:"社会党の統一（10月）と保守合同による自由民主党の結成（11月）＝55年体制"},
+  {y:1955,s:"world",t:"アジア・アフリカ会議（バンドン会議）"},
+  {y:1956,s:"jp",t:"日ソ共同宣言（10月）→ 国際連合に加盟（12月）"},
+  {y:1956,s:"jp",t:"『経済白書』に「もはや戦後ではない」"},
+  {y:1956,s:"world",t:"ソ連でスターリン批判／ハンガリー事件／スエズ戦争"},
+  {y:1957,s:"world",t:"ソ連が人工衛星スプートニク1号を打ち上げる"},
+  {y:1958,s:"jp",t:"東京タワー完成（自立式鉄塔として当時世界一の333m）"},
+  {y:1960,s:"jp",t:"新安保条約に調印（1月）・安保闘争／池田勇人内閣が「国民所得倍増計画」を決定（12月）"},
+  {y:1960,s:"world",t:"アフリカで17か国が独立（アフリカの年）"},
+  {y:1962,s:"world",t:"キューバ危機"},
+  {y:1963,s:"world",t:"部分的核実験禁止条約"},
+  {y:1964,s:"jp",t:"東海道新幹線が開業（10月1日）・東京オリンピック開催（10月10日〜）"},
+  {y:1965,s:"jp",t:"日韓基本条約"},
+  {y:1965,s:"world",t:"アメリカが北ベトナムへの爆撃を本格化（ベトナム戦争の拡大）"},
+  {y:1967,s:"jp",t:"公害対策基本法を制定"},
+  {y:1967,s:"world",t:"ヨーロッパ共同体（EC）発足・東南アジア諸国連合（ASEAN）結成"},
+  {y:1968,s:"jp",t:"国民総生産（GNP）が資本主義国でアメリカに次ぐ第2位に"},
+  {y:1969,s:"world",t:"アメリカのアポロ11号が月面に着陸"},
+  {y:1970,s:"jp",t:"日本万国博覧会（大阪万博）に77か国が参加"},
+  {y:1971,s:"jp",t:"環境庁を設置"},
+  {y:1971,s:"world",t:"ドル・ショック（ドルと金の交換停止）"},
+  {y:1972,s:"jp",t:"〈その後の予告〉沖縄が日本に復帰／日中国交正常化"},
+  {y:1973,s:"jp",t:"第1次石油危機で経済が混乱"},
+  {y:1973,s:"world",t:"第4次中東戦争・アラブ産油国の石油戦略"}
+];
+(function timeline(){
+  const s=$("#tlStrip"), r=$("#tlYear"), y0=1951, y1=1973, X=y=>30+(y-y0)/(y1-y0)*940;
+  s.appendChild(sv("text",{x:4,y:30,"font-size":13,fill:"#B5452F"},"日本"));
+  s.appendChild(sv("text",{x:4,y:72,"font-size":13,fill:"#2E5E8C"},"世界"));
+  s.appendChild(sv("line",{x1:30,y1:48,x2:970,y2:48,stroke:"#999"}));
+  for(let y=y0;y<=y1;y++){
+    s.appendChild(sv("line",{x1:X(y),y1:44,x2:X(y),y2:52,stroke:"#999"}));
+    if((y-1)%5===0||y===1973) s.appendChild(sv("text",{x:X(y),y:94,"font-size":12,"text-anchor":"middle",fill:"#555"},y));
+  }
+  const dotY={jp:26,world:70};
+  const seen={};
+  EVENTS.forEach(e=>{ const k=e.y+e.s; if(seen[k]) return; seen[k]=1;
+    s.appendChild(sv("circle",{cx:X(e.y),cy:dotY[e.s],r:6,fill:e.s==="jp"?"#B5452F":"#2E5E8C"})); });
+  const cur=sv("rect",{x:0,y:8,width:22,height:74,rx:6,fill:"rgba(43,58,85,.12)",stroke:"#2B3A55"});
+  s.insertBefore(cur, s.firstChild);
+  function show(y){
+    r.value=y; cur.setAttribute("x",X(y)-11);
+    $("#tlYearLabel").textContent=y+"年"; $("#tlWareki").textContent="（"+wareki(y)+"）";
+    const f=side=>{ const L=EVENTS.filter(e=>e.y===y&&e.s===side); return L.length? L.map(e=>"<li>"+e.t+"</li>").join("") : '<li class="small">（この教材で取り上げる出来事はありません）</li>'; };
+    $("#tlJp").innerHTML=f("jp"); $("#tlWorld").innerHTML=f("world");
+  }
+  r.addEventListener("input",()=>show(+r.value));
+  $("#tlPrev").addEventListener("click",()=>show(Math.max(y0,+r.value-1)));
+  $("#tlNext").addEventListener("click",()=>show(Math.min(y1,+r.value+1)));
+  window.showYear=show; show(1951);
+})();
+
+/* ===================== いまとのつながりカード ===================== */
+(function nowCards(){
+  const C=[
+    {y:1958,name:"東京タワー",d:"1958年完成。テレビ放送の電波を一つにまとめる総合電波塔。",ic:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L27 37 H13 Z" fill="none" stroke="#B5452F" stroke-width="2.4"/><path d="M15 26 H25 M17 17 H23" stroke="#B5452F" stroke-width="2.4"/></svg>'},
+    {y:1964,name:"新幹線",d:"1964年、東京オリンピックの直前に東海道新幹線が開業。",ic:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 26 Q8 14 22 14 H34 V26 Z" fill="none" stroke="#2B3A55" stroke-width="2.4"/><path d="M4 30 H36" stroke="#2B3A55" stroke-width="2.4"/></svg>'},
+    {y:1956,name:"国際連合",d:"日本が国連に加盟したのは1956年。そのきっかけは？",ic:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="#2E5E8C" stroke-width="2.4"/><path d="M6 20 H34 M20 6 Q11 20 20 34 Q29 20 20 6" fill="none" stroke="#2E5E8C" stroke-width="2"/></svg>'},
+    {y:1965,name:"家のエアコン",d:"1966年の普及率はわずか2.0％。「3C」の一つとして憧れの的に。",ic:'<svg class="ic" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="10" width="30" height="13" rx="3" fill="none" stroke="#2F6B5E" stroke-width="2.4"/><path d="M12 28 Q14 32 12 36 M20 28 Q22 32 20 36 M28 28 Q30 32 28 36" fill="none" stroke="#2F6B5E" stroke-width="2"/></svg>'}
+  ];
+  const box=$("#nowcards");
+  C.forEach(c=>{ const b=el("button",{type:"button"}, c.ic+"<b>"+c.name+"</b><span class='small'>"+c.d+"</span>");
+    b.addEventListener("click",()=>{ window.showYear(c.y); live(c.name+"の年、"+c.y+"年を年表に表示しました"); $("#tlYear").focus(); });
+    box.appendChild(b); });
+})();
+
+/* ===================== 仕分け部品（汎用） ===================== */
+function makeSorter(cfg){
+  const pool=$(cfg.pool), bins=$(cfg.bins), fbn=$(cfg.fb);
+  let sel=null; const place={}; // id -> binKey|null
+  const binEls={};
+  cfg.bins_.forEach(b=>{
+    const d=el("div",{class:"bin",role:"button",tabindex:"0","aria-label":b.label+"の箱"},'<span class="bin-h">'+b.label+'</span><span class="small">'+(b.sub||"")+'</span><span class="chips"></span>');
+    const drop=()=>{ if(sel){ place[sel]=b.key; sel=null; render(); live(b.label+"に入れました"); return true; } return false; };
+    d.addEventListener("click",()=>drop());
+    d.addEventListener("keydown",ev=>{ if(ev.target===d&&(ev.key==="Enter"||ev.key===" ")){ ev.preventDefault(); drop(); } });
+    bins.appendChild(d); binEls[b.key]=d;
+  });
+  function chip(it){
+    const c=el("button",{type:"button",class:"chip"+(sel===it.id?" sel":"")},it.t);
+    c.addEventListener("click",ev=>{
+      if(place[it.id]){ if(sel) return; /* 選択中なら箱に入れる処理へ */ ev.stopPropagation(); place[it.id]=null; render(); live("カードを戻しました"); return; }
+      ev.stopPropagation();
+      sel = (sel===it.id)? null : it.id; render(); });
+    return c;
+  }
+  let order=shuffle(cfg.items);
+  function render(){
+    pool.innerHTML=""; Object.values(binEls).forEach(b=>$(".chips",b).innerHTML="");
+    order.forEach(it=>{ const c=chip(it); if(place[it.id]) $(".chips",binEls[place[it.id]]).appendChild(c); else pool.appendChild(c); });
+    if(!pool.children.length) pool.appendChild(el("span",{class:"small"},"すべて仕分けました。答え合わせをしよう。"));
+  }
+  $(cfg.check).addEventListener("click",()=>{
+    const left=cfg.items.filter(i=>!place[i.id]).length;
+    if(left){ fb(fbn,"ng","まだ仕分けていないカードが"+left+"枚あります。"); return; }
+    let ok=0; render();
+    cfg.items.forEach(it=>{ const good=place[it.id]===it.k; if(good) ok++;
+      [...document.querySelectorAll(cfg.bins+" .chip")].forEach(c=>{ if(c.textContent===it.t) c.classList.add(good?"ok":"ng"); }); });
+    if(ok===cfg.items.length){ fb(fbn,"ok","全問正解！ "+cfg.okMsg); if(cfg.onDone) cfg.onDone(); }
+    else fb(fbn,"ng",cfg.items.length+"枚中"+ok+"枚が正しい位置です。赤いカードをタップして戻し、入れ直そう。");
+  });
+  $(cfg.reset).addEventListener("click",()=>{ cfg.items.forEach(i=>place[i.id]=null); sel=null; order=shuffle(cfg.items); fbn.className="fb"; render(); });
+  render();
+}
+makeSorter({pool:"#sortPool1",bins:"#sortBins1",fb:"#sortFb1",check:"#sortCheck1",reset:"#sortReset1",
+  bins_:[{key:"h",label:"保守",sub:"中心：自由党・日本民主党 → 自由民主党"},{key:"k",label:"革新",sub:"中心：日本社会党"}],
+  items:[{id:"a",t:"憲法を改正したい",k:"h"},{id:"b",t:"日本国憲法を守りたい",k:"k"},{id:"c",t:"防衛力を強めたい",k:"h"},{id:"d",t:"防衛力の強化に反対",k:"k"},{id:"e",t:"アメリカとの結び付きを重視",k:"h"},{id:"f",t:"非武装中立をめざす",k:"k"}],
+  okMsg:"保守は憲法改正と防衛力の強化、アメリカとの協調をめざし、革新は憲法を守ること（護憲）と非武装中立を主張しました。"});
+
+/* ===================== 憲法96条 ===================== */
+(function art96(){
+  const segs=[
+    {t:"この憲法の改正は、",g:0},{t:"各議院の総議員の三分の二以上の賛成",g:1},{t:"で、国会が、これを発議し、国民に提案してその承認を経なければならない。",g:0},
+    {t:"この承認には、",g:0},{t:"特別の国民投票又は国会の定める選挙の際行はれる投票において、",g:0},{t:"その過半数の賛成",g:1},{t:"を必要とする。",g:0}
+  ];
+  const box=$("#art96"); const on=new Set();
+  segs.forEach((s,i)=>{ const b=el("button",{type:"button",class:"seg","aria-pressed":"false"},s.t);
+    b.addEventListener("click",()=>{ on.has(i)?on.delete(i):on.add(i); b.classList.toggle("on"); b.setAttribute("aria-pressed",on.has(i)); });
+    box.appendChild(b); });
+  $("#art96Check").addEventListener("click",()=>{
+    const want=segs.map((s,i)=>s.g?i:-1).filter(i=>i>=0);
+    const good=want.every(i=>on.has(i)) && [...on].every(i=>segs[i].g);
+    box.querySelectorAll(".seg").forEach((b,i)=>{ if(segs[i].g) b.classList.add("good"); });
+    fb($("#art96Fb"), good?"ok":"info", (good?"正解！ ":"緑の部分が2つのハードルです。 ")+"①衆議院・参議院の<b>それぞれで総議員の3分の2以上</b>が賛成して発議、②<b>国民投票で過半数</b>が賛成。とくに①があるため、国会の議席の「3分の2」と「3分の1」が大きな意味をもちます。");
+  });
+})();
+
+/* ===================== 議席シミュレーター ===================== */
+(function seats(){
+  const T=467, r=$("#seat"); let other=0;
+  function draw(){
+    let c=+r.value; if(c+other>T) c=T-other; const k=T-c-other;
+    $("#sbC").style.width=(c/T*100)+"%"; $("#sbO").style.width=(other/T*100)+"%"; $("#sbR").style.width=(k/T*100)+"%";
+    $("#seatC").textContent=c; $("#seatO").textContent=other; $("#seatR").textContent=k;
+    let m;
+    if(c>=312) m="保守が<b>3分の2以上</b>（312議席以上）。衆議院で改憲を発議できます。";
+    else if(k>=156) m="革新が<b>3分の1以上</b>（156議席以上）。保守が過半数でも、改憲の発議は止められます。";
+    else m="保守は3分の2に届かず、革新も3分の1に届きません。ほかの勢力がどちらにつくかで決まります。";
+    $("#seatMsg").innerHTML=m;
+  }
+  r.addEventListener("input",()=>{ other=0; draw(); });
+  $("#seat1958").addEventListener("click",()=>{ other=14; r.value=287; draw(); const f=$("#seat1958Fb"); f.classList.add("show"); live(f.textContent); });
+  draw();
+})();
+
+/* ===================== 選択肢部品（単一・複数） ===================== */
+function singleQ(boxSel, fbSel, opts, explain){
+  const box=$(boxSel); let done=false;
+  shuffle(opts).forEach(o=>{ const b=el("button",{type:"button",class:"opt"},'<span>'+o.t+'</span>');
+    b.dataset.ok = o.ok ? "1" : "0";
+    b.addEventListener("click",()=>{ if(done) return; done=true;
+      box.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.dataset.ok==="1") x.classList.add("ok"); });
+      if(!o.ok) b.classList.add("ng");
+      fb($(fbSel), o.ok?"ok":"ng", (o.ok?"正解！ ":"ちがいます。緑が正解です。 ")+explain);
+    });
+    box.appendChild(b); });
+}
+singleQ("#kcQ","#kcFb",[
+  {t:"韓国政府を「朝鮮にある唯一の合法的な政府」と確認したこと",ok:true},
+  {t:"1910年より前の条約を「もはや無効」と確認したこと",ok:false},
+  {t:"北朝鮮が国際連合にまだ加盟していなかったこと",ok:false},
+  {t:"日本が韓国から経済協力を受けることになったこと",ok:false}
+],"条約は韓国政府を「唯一の合法的な政府」と確認しました。そのため、同じ朝鮮半島にある北朝鮮の政府と国交を結ぶことは、この条約の考え方と両立しにくくなりました。なお、北朝鮮の国連加盟は1991年で、日本が経済協力を<b>行う側</b>でした。");
+
+/* ===================== 旧安保・新安保 比較 ===================== */
+(function ampo(){
+  const O=[
+    {t:"日本の領域で日米どちらかが攻撃されたら、両国が共同で対処することが定められた",ok:true,e:"新条約第5条。旧条約にはアメリカの日本防衛義務が書かれていませんでした。"},
+    {t:"10年たった後は、一方の通告から1年で条約を終わらせられるようになった",ok:true,e:"新条約第10条。旧条約には期限の定めがありませんでした。"},
+    {t:"日本国内の大規模な内乱を鎮圧するために米軍を使える、という規定がなくなった",ok:true,e:"旧条約第1条にあった、いわゆる内乱条項は新条約にはありません。"},
+    {t:"米軍が日本国内の基地（施設・区域）を使えるようになった",ok:false,e:"これは新しく定められたことではありません。米軍の駐留は旧条約から続いており、新条約第6条でも引き続き認められました。"},
+    {t:"日本が、アメリカ本土が攻撃されたときに共同で防衛する義務を負った",ok:false,e:"第5条が対象とするのは「日本国の施政の下にある領域」での攻撃です。アメリカ本土の防衛は含まれません。"}
+  ];
+  const box=$("#ampoQ"); const on=new Set(); let order=shuffle(O);
+  function render(){ box.innerHTML=""; order.forEach((o,i)=>{ const b=el("button",{type:"button",class:"opt","aria-pressed":on.has(o.t)},'<span class="ck"></span><span>'+o.t+'</span>');
+    b.addEventListener("click",()=>{ on.has(o.t)?on.delete(o.t):on.add(o.t); b.setAttribute("aria-pressed",on.has(o.t)); }); box.appendChild(b); }); }
+  $("#ampoCheck").addEventListener("click",()=>{
+    let ok=0; const lines=[];
+    [...box.children].forEach((b,i)=>{ const o=order[i], p=on.has(o.t);
+      b.classList.remove("ok","ng","miss");
+      if(p&&o.ok){b.classList.add("ok");ok++;} else if(p&&!o.ok) b.classList.add("ng"); else if(!p&&o.ok) b.classList.add("miss"); else ok++;
+      lines.push("<li>"+(o.ok?"〇":"×")+" "+o.t.slice(0,18)+"…：<span class='small'>"+o.e+"</span></li>"); });
+    const all = ok===O.length;
+    fb($("#ampoFb"), all?"ok":"info", (all?"全問正解！":"緑＝正しく選べた、赤＝選ばなくてよいもの、黄＝選びたかったもの。")+"<ul>"+lines.join("")+"</ul>"+
+      "このほか、在日米軍の配置や装備の重要な変更などは、日本政府と<b>事前に協議</b>することが、条約と同時に取り交わされた文書（交換公文）で定められました。新条約は旧条約に比べて、日米の義務がより<b>双務的</b>（お互いに負うもの）になったといえます。ただし、米軍基地が日本に置かれ続けることなどから、どこまで「対等」になったのかについては、当時もいまも評価が分かれています。");
+  });
+  $("#ampoReset").addEventListener("click",()=>{ on.clear(); order=shuffle(O); $("#ampoFb").className="fb"; render(); });
+  render();
+})();
+
+/* ===================== 立場ロールプレイ ===================== */
+(function roleplay(){
+  const fig = c => '<svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9" fill="'+c+'"/><path d="M8 46 Q8 28 24 28 Q40 28 40 46 Z" fill="'+c+'"/></svg>';
+  const R=[
+    {k:"gov",name:"政府・与党（自由民主党）の議員",c:"#2B3A55",
+     why:"岸信介内閣は、旧安保条約は日本に不利で、アメリカが日本を守る義務も書かれていない「不平等な条約」だと考えました。改定によって日本の自主性を強め、日米関係をより対等に近づけたいというのが政府の説明でした。また、冷戦のもとで西側陣営の一員として安全を確保することが大切だと考える人も多くいました。"},
+    {k:"opp",name:"野党（日本社会党）の議員",c:"#B5452F",
+     why:"社会党などの革新勢力は、日米の共同防衛を定めると、アメリカが起こす戦争に日本が巻き込まれるおそれが高まり、日本が再び軍事力に頼る国に戻ってしまうと考えました。周辺のアジアの国々との緊張を高めるという心配もありました。"},
+    {k:"cit",name:"国会の周りに集まった学生・市民",c:"#2F6B5E",
+     why:"はじめは条約の中身への反対が中心でしたが、5月19日に政府・与党が警官隊を国会に入れて審議を打ち切り、20日未明に衆議院で承認したことで、「民主主義を守れ」と、決め方そのものへの反発が一気に広がりました。条約に賛成か反対かとは別に、強引な採決に怒った人も多かったのです。"}
+  ];
+  const C=[{k:"yes",t:"新安保条約に賛成する"},{k:"no",t:"新安保条約に反対する"},{k:"how",t:"中身よりも、決め方（強行採決）に反対する"}];
+  const roles=$("#roles"), stage=$("#roleStage"), res=$("#roleResult");
+  let cur=null;
+  R.forEach(r=>{ const b=el("button",{type:"button",class:"role","aria-pressed":"false"},fig(r.c)+"<span><b>"+r.name+"</b></span>");
+    b.addEventListener("click",()=>{ cur=r; roles.querySelectorAll(".role").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); ask(); });
+    roles.appendChild(b); });
+  function ask(){
+    res.className="fb";
+    stage.innerHTML="<p><b>"+cur.name+"</b>としてのあなたの態度は？ 理由も考えてから選ぼう。</p>";
+    const row=el("div",{class:"opts"});
+    C.forEach(c=>{ const b=el("button",{type:"button",class:"opt"},"<span>"+c.t+"</span>");
+      b.addEventListener("click",()=>{ row.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-pressed","false")); b.setAttribute("aria-pressed","true"); show(c); });
+      row.appendChild(b); });
+    stage.appendChild(row);
+  }
+  function show(c){
+    fb(res,"info","あなたの選択：<b>"+c.t+"</b><br><br><b>当時の人々はなぜそう考えたか</b><br>"+cur.why+
+      "<br><br><b>実際にはどうなったか</b><br>衆議院での承認の後、反対運動はさらに大きくなり、6月15日には国会周辺のデモで死者も出ました。予定されていたアメリカ大統領の訪日は延期され、実現しませんでした。条約は参議院の議決がないまま6月19日に自然に承認され、6月23日に発効しました。岸内閣はその後退陣し、7月に池田勇人内閣が成立しました。"+
+      "<br><br><span class='small'>※ここに正解はありません。いまの感覚だけで判断せず、当時の冷戦の状況や、人々が戦争の記憶をどう持っていたかも考えてみよう。ほかの立場も選んで比べてみよう。</span>");
+  }
+})();
+
+/* ===================== 成長率グラフ ===================== */
+const GROWTH={1956:6.8,1957:8.1,1958:6.6,1959:11.2,1960:12.0,1961:11.7,1962:7.5,1963:10.4,1964:9.5,1965:6.2,1966:11.0,1967:11.0,1968:12.4,1969:12.0,1970:8.2,1971:5.0,1972:9.1,1973:5.1,1974:-0.5,1975:4.0};
+const GEV={
+  1956:"『経済白書』が「もはや戦後ではない」と書きました。経済が戦前の水準を取り戻し、これからは成長が課題だという意味です。",
+  1958:"東京タワーが完成（12月）。自立式鉄塔として当時世界一の333mでした。",
+  1960:"池田勇人内閣が「国民所得倍増計画」を閣議決定（12月27日）。10年で国民総生産を2倍にする目標をかかげました。",
+  1964:"東海道新幹線が開業（10月1日）し、東京オリンピックが開かれました（10月10日〜）。",
+  1967:"公害対策基本法を制定。",
+  1968:"国民総生産（GNP）が、資本主義国の中でアメリカに次ぐ第2位になりました。",
+  1970:"日本万国博覧会（大阪万博）。日本を含む77か国が参加し、入場者は約6,422万人でした。",
+  1971:"環境庁を設置。8月にはドル・ショックが起き、世界経済の仕組みが揺らぎます。",
+  1973:"10月、第4次中東戦争をきっかけに第1次石油危機が起こります。",
+  1974:"成長率が戦後はじめてマイナス（−0.5％）に。高度経済成長が終わりました。"
+};
+(function growth(){
+  const s=$("#gChart"), r=$("#gYear"), W=900,H=340, L=60,R=20,Tp=20,B=50;
+  const ys=Object.keys(GROWTH).map(Number), n=ys.length, bw=(W-L-R)/n;
+  const Y=v=>Tp+(14-v)/(14+2)*(H-Tp-B);
+  for(let v=-2;v<=14;v+=2){ s.appendChild(sv("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:v===0?"#333":"#e3e3e3"}));
+    s.appendChild(sv("text",{x:L-8,y:Y(v)+4,"font-size":12,"text-anchor":"end",fill:"#555"},v+"%")); }
+  s.appendChild(sv("line",{x1:L,y1:Y(10),x2:W-R,y2:Y(10),stroke:"#B5452F","stroke-dasharray":"5 4"}));
+  s.appendChild(sv("text",{x:W-R,y:Y(10)-5,"font-size":12,"text-anchor":"end",fill:"#B5452F"},"10%"));
+  const bars={};
+  ys.forEach((y,i)=>{ const v=GROWTH[y], x=L+i*bw+bw*0.15, w=bw*0.7;
+    const b=sv("rect",{x,y:Math.min(Y(v),Y(0)),width:w,height:Math.abs(Y(v)-Y(0)),fill:v<0?"#B5452F":"#7d9bb8",rx:2});
+    s.appendChild(b); bars[y]=b;
+    if((y%2===0)||y===1975) s.appendChild(sv("text",{x:x+w/2,y:H-B+18,"font-size":12,"text-anchor":"middle",fill:"#555"},String(y).slice(2)));
+    if(GEV[y]) s.appendChild(sv("circle",{cx:x+w/2,cy:H-B+32,r:4,fill:"#2F6B5E"}));
+  });
+  s.appendChild(sv("text",{x:L,y:H-6,"font-size":12,fill:"#555"},"年度（下2けた）　●＝出来事あり"));
+  const lab=sv("text",{"font-size":14,"font-weight":"700","text-anchor":"middle",fill:"#2B3A55"}); s.appendChild(lab);
+  function show(y){
+    ys.forEach(k=>bars[k].setAttribute("fill", k===y? (GROWTH[k]<0?"#8a2416":"#2B3A55") : (GROWTH[k]<0?"#d99484":"#a9bdd1")));
+    const i=ys.indexOf(y), v=GROWTH[y]; lab.setAttribute("x",L+i*bw+bw/2); lab.setAttribute("y",(v>=0?Y(v):Y(0))-6); lab.textContent=v.toFixed(1)+"%";
+    $("#gCard").innerHTML="<b>"+y+"年度（"+wareki(y)+"度）　成長率 "+v.toFixed(1)+"％</b><br>"+(GEV[y]||'<span class="small">この年度に、教材で取り上げる出来事はありません。</span>');
+  }
+  r.addEventListener("input",()=>show(+r.value)); show(1956);
+  // 10%超の年度数
+  const cnt=Object.keys(GROWTH).filter(y=>y<=1973&&GROWTH[y]>10).length;
+  const box=$("#g10"); let done=false;
+  [4,6,8,10].forEach(n=>{ const b=el("button",{type:"button"},n+"回");
+    b.addEventListener("click",()=>{ if(done) return; done=true; box.querySelectorAll("button").forEach(x=>x.disabled=true);
+      fb($("#g10Fb"), n===cnt?"ok":"ng", (n===cnt?"正解！ ":"ちがいます。正解は"+cnt+"回。 ")+"1959・60・61・63・66・67・68・69年度の"+cnt+"回です。ほかの年度も多くが5〜9％台で、18年間の平均は約9％でした。毎年このペースで成長すると、経済の大きさは8年ほどで2倍になります。"); });
+    box.appendChild(b); });
+})();
+
+/* ===================== 三種の神器・3C ===================== */
+makeSorter({pool:"#sortPool2",bins:"#sortBins2",fb:"#sortFb2",check:"#sortCheck2",reset:"#sortReset2",
+  bins_:[{key:"s",label:"三種の神器",sub:"1950年代後半〜"},{key:"c",label:"3C（新三種の神器）",sub:"1960年代後半〜"}],
+  items:[{id:"bw",t:"白黒テレビ",k:"s"},{id:"wa",t:"電気洗濯機",k:"s"},{id:"fr",t:"電気冷蔵庫",k:"s"},{id:"ct",t:"カラーテレビ",k:"c"},{id:"ac",t:"クーラー",k:"c"},{id:"car",t:"自動車（カー）",k:"c"}],
+  okMsg:"3Cは、カラーテレビ（Color television）、クーラー（Cooler）、自動車（Car）の頭文字から。下のグラフで、本当に広まった時期を確かめよう。",
+  onDone:()=>{ const w=$("#diffWrap"); if(w.hidden){ w.hidden=false; drawDiff(); } }});
+
+const DIFF={
+  bw:{n:"白黒テレビ",c:"#555555",d:{1964:87.8,1965:90.0,1966:94.4,1967:96.2,1968:96.4,1969:94.7,1970:90.2,1971:82.3,1972:75.1,1973:65.4,1974:55.7,1975:48.7,1976:42.2}},
+  wa:{n:"電気洗濯機",c:"#2E5E8C",d:{1964:61.4,1965:68.5,1966:75.5,1967:79.8,1968:84.8,1969:88.3,1970:91.4,1971:93.6,1972:96.1,1973:97.5,1974:97.5,1975:97.6,1976:98.1}},
+  fr:{n:"電気冷蔵庫",c:"#5aa0c8",d:{1964:38.2,1965:51.4,1966:61.6,1967:69.7,1968:77.6,1969:84.6,1970:89.1,1971:91.2,1972:91.6,1973:94.7,1974:96.5,1975:96.7,1976:97.9}},
+  ct:{n:"カラーテレビ",c:"#B5452F",d:{1966:0.3,1967:1.6,1968:5.4,1969:13.9,1970:26.3,1971:42.3,1972:61.1,1973:75.8,1974:85.9,1975:90.3,1976:93.7}},
+  car:{n:"乗用車",c:"#2F6B5E",d:{1966:12.1,1967:9.5,1968:13.1,1969:17.3,1970:22.1,1971:26.8,1972:30.1,1973:36.7,1974:39.8,1975:41.2,1976:44.0}},
+  ac:{n:"クーラー（ルームエアコン）",c:"#c98a1b",d:{1966:2.0,1967:2.8,1968:3.9,1969:4.7,1970:5.9,1971:7.7,1972:9.3,1973:12.9,1974:12.4,1975:17.2,1976:19.5}}
+};
+const dOn=new Set(Object.keys(DIFF));
+function drawDiff(){
+  const s=$("#dChart"); s.innerHTML=""; const W=900,H=360,L=56,R=150,T=16,B=40, X=y=>L+(y-1964)/(1976-1964)*(W-L-R), Y=v=>T+(100-v)/100*(H-T-B);
+  for(let v=0;v<=100;v+=20){ s.appendChild(sv("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:"#e3e3e3"})); s.appendChild(sv("text",{x:L-8,y:Y(v)+4,"font-size":12,"text-anchor":"end",fill:"#555"},v+"%")); }
+  for(let y=1964;y<=1976;y+=2) s.appendChild(sv("text",{x:X(y),y:H-B+20,"font-size":12,"text-anchor":"middle",fill:"#555"},y));
+  Object.entries(DIFF).forEach(([k,o])=>{ if(!dOn.has(k)) return;
+    const pts=Object.entries(o.d).map(([y,v])=>X(+y)+","+Y(v)).join(" ");
+    const dash = (k==="ct"||k==="car"||k==="ac") ? "" : "6 4";
+    s.appendChild(sv("polyline",{points:pts,fill:"none",stroke:o.c,"stroke-width":3,"stroke-dasharray":dash}));
+    const ly=Object.keys(o.d).map(Number).pop(); s.appendChild(sv("text",{x:X(ly)+6,y:Y(o.d[ly])+4,"font-size":12,fill:o.c},o.n));
+    Object.entries(o.d).forEach(([y,v])=>{ const c=sv("circle",{cx:X(+y),cy:Y(v),r:3.5,fill:o.c}); c.appendChild(sv("title",{},o.n+" "+y+"年 "+v+"%")); s.appendChild(c); });
+  });
+  s.appendChild(sv("text",{x:W-R+6,y:H-6,"font-size":11,fill:"#555"},"破線＝三種の神器"));
+}
+(function diffToggles(){
+  const box=$("#dToggles");
+  Object.entries(DIFF).forEach(([k,o])=>{ const b=el("button",{type:"button","aria-pressed":"true"},'<span class="sw" style="background:'+o.c+'"></span>'+o.n);
+    b.addEventListener("click",()=>{ dOn.has(k)?dOn.delete(k):dOn.add(k); b.setAttribute("aria-pressed",dOn.has(k)); drawDiff(); }); box.appendChild(b); });
+  singleQ("#bwQ","#bwFb",[
+    {t:"カラーテレビに買い替える家庭が増えたから",ok:true},
+    {t:"テレビ放送が終わる地域が増えたから",ok:false},
+    {t:"石油危機で電気が使えなくなったから",ok:false},
+    {t:"白黒テレビの値段が上がったから",ok:false}
+  ],"白黒テレビが減るのと入れ替わるように、カラーテレビが1970年代前半に急速に広まっています。2本の線を見比べてみよう。");
+})();
+
+/* ===================== 因果マップ ===================== */
+(function causal(){
+  const P=[
+    {a:"重化学工業化が進み、太平洋沿岸にコンビナートが立ち並ぶ",b:"工場の排水や排煙による公害が各地で多発"},
+    {a:"公害で健康や生活が深刻な被害を受ける",b:"被害を受けた住民が運動を起こし、企業を訴える"},
+    {a:"公害への対策を求める世論が高まる",b:"公害対策基本法の制定（1967年）・環境庁の設置（1971年）"},
+    {a:"農村から大都市へ、多くの若者が働きに出る",b:"都市の過密（住宅・交通の不足）と農村の過疎"},
+    {a:"所得が増え、暮らしが豊かになる",b:"「三種の神器」や「3C」が家庭に広まる"}
+  ];
+  const Lb=$("#cmL"), Rb=$("#cmR"), svg=$("#cmSvg"), wrap=$("#cmap");
+  let leftOrder=shuffle(P.map((p,i)=>i)), rightOrder=shuffle(P.map((p,i)=>i));
+  let selL=null; const link={}; // leftIdx -> rightIdx
+  const LN={}, RN={};
+  function build(){
+    Lb.innerHTML=""; Rb.innerHTML="";
+    leftOrder.forEach(i=>{ const b=el("button",{type:"button",class:"node"},"<span class='small'>原因</span><br>"+P[i].a); b.addEventListener("click",()=>{ selL=(selL===i)?null:i; mark(); }); Lb.appendChild(b); LN[i]=b; });
+    rightOrder.forEach(j=>{ const b=el("button",{type:"button",class:"node"},"<span class='small'>結果</span><br>"+P[j].b);
+      b.addEventListener("click",()=>{ if(selL===null){ live("先に左の原因を選んでください"); return; }
+        for(const k in link) if(link[k]===j) delete link[k];
+        link[selL]=j; selL=null; mark(); live("線でつなぎました"); }); Rb.appendChild(b); RN[j]=b; });
+    mark();
+  }
+  function mark(){
+    Object.values(LN).forEach(b=>b.classList.remove("sel","done")); Object.values(RN).forEach(b=>b.classList.remove("done"));
+    if(selL!==null) LN[selL].classList.add("sel");
+    for(const k in link){ LN[k].classList.add("done"); RN[link[k]].classList.add("done"); }
+    lines();
+  }
+  function lines(colorMap){
+    svg.innerHTML=""; const wr=wrap.getBoundingClientRect();
+    for(const k in link){ const a=LN[k].getBoundingClientRect(), b=RN[link[k]].getBoundingClientRect();
+      const x1=a.right-wr.left, y1=a.top+a.height/2-wr.top, x2=b.left-wr.left, y2=b.top+b.height/2-wr.top;
+      const col = colorMap? (colorMap[k]?"#2f7a3a":"#a3332a") : "#2B3A55";
+      svg.appendChild(sv("path",{d:"M"+x1+","+y1+" C"+(x1+30)+","+y1+" "+(x2-30)+","+y2+" "+x2+","+y2,stroke:col,"stroke-width":3,fill:"none"}));
+      svg.appendChild(sv("circle",{cx:x2,cy:y2,r:5,fill:col})); }
+  }
+  window.addEventListener("resize",()=>lines());
+  $("#cmCheck").addEventListener("click",()=>{
+    const n=Object.keys(link).length; if(n<P.length){ fb($("#cmFb"),"ng","まだ"+(P.length-n)+"本つないでいません。"); return; }
+    const cm={}; let ok=0; for(const k in link){ cm[k]= (+k===link[k]); if(cm[k]) ok++; }
+    lines(cm);
+    fb($("#cmFb"), ok===P.length?"ok":"ng", (ok===P.length?"全問正解！ ":"5本中"+ok+"本が正しいつながりです（緑）。赤い線をつなぎ直そう。 ")+
+      "高度経済成長は、暮らしを豊かにする「光」と同時に、公害や過密・過疎という「影」も生みました。そして「影」に向き合った住民の運動が、国の政策を変えていきました。これは歴史家の見方の一例です。ほかのつながり方も考えられるか、話し合ってみよう。");
+  });
+  $("#cmReset").addEventListener("click",()=>{ for(const k in link) delete link[k]; selL=null; leftOrder=shuffle(leftOrder); rightOrder=shuffle(rightOrder); $("#cmFb").className="fb"; build(); });
+  build();
+})();
+
+/* ===================== 日本の模式図と四大公害 ===================== */
+(function jmap(){
+  const s=$("#jmap");
+  const PX=lon=>(lon-128.6)*31, PY=lat=>(46.0-lat)*37;
+  const shapes={
+    hokkaido:[[141.0,41.4],[140.1,41.8],[140.0,42.6],[139.8,42.6],[140.4,43.3],[141.3,43.2],[141.6,44.3],[141.7,45.4],[142.0,45.5],[143.0,44.6],[144.3,43.9],[145.3,44.3],[145.8,43.4],[145.2,43.0],[143.8,42.8],[143.3,41.9],[142.0,42.5],[141.0,42.3],[140.6,41.8]],
+    honshu:[[141.4,41.4],[141.5,40.5],[142.0,39.6],[141.7,38.5],[141.0,38.2],[141.0,37.0],[140.8,36.0],[140.9,35.7],[140.4,35.2],[139.8,35.0],[139.7,35.4],[139.1,35.2],[138.8,34.6],[138.2,34.6],[137.0,34.6],[136.8,34.3],[136.0,33.5],[135.4,33.5],[135.1,34.2],[135.3,34.7],[134.0,34.6],[133.0,34.4],[132.0,34.0],[131.0,34.0],[130.9,34.3],[131.4,34.5],[132.5,35.5],[133.5,35.5],[135.0,35.7],[136.0,35.8],[136.7,36.8],[136.9,37.4],[137.3,36.8],[138.3,37.4],[139.5,38.2],[139.9,39.0],[140.0,40.0],[139.9,40.6],[140.3,41.2],[140.9,41.2]],
+    shikoku:[[133.0,32.75],[132.4,33.4],[132.9,33.9],[133.5,34.2],[134.2,34.3],[134.6,34.2],[134.7,33.8],[134.2,33.3],[133.6,33.5],[133.2,33.4]],
+    kyushu:[[130.9,33.9],[131.2,33.6],[131.7,33.3],[131.9,32.8],[131.4,31.4],[130.7,31.0],[130.2,31.3],[130.4,32.1],[129.9,32.7],[129.6,33.2],[130.3,33.6]]
+  };
+  Object.values(shapes).forEach(pts=>{ s.appendChild(sv("path",{class:"land",d:"M"+pts.map(p=>PX(p[0]).toFixed(1)+","+PY(p[1]).toFixed(1)).join(" L")+" Z"})); });
+  const PINS=[
+    {n:"水俣病",lon:130.4,lat:32.2,c:"#B5452F",pl:"熊本県・水俣湾周辺",info:"1956年5月に公式に確認。化学工場（チッソ）の排水に含まれたメチル水銀化合物が魚介類に蓄積し、それを食べた人々の神経がおかされました。訴訟では1973年に住民側の訴えが認められました。",dx:16,dy:8,a:"start"},
+    {n:"新潟水俣病",lon:139.2,lat:37.85,c:"#2E5E8C",pl:"新潟県・阿賀野川流域",info:"1965年5月に公式に確認。上流の化学工場（昭和電工）の排水に含まれたメチル水銀化合物が原因。1971年の判決で住民側の訴えが認められました。",dx:12,dy:-8,a:"start"},
+    {n:"イタイイタイ病",lon:137.2,lat:36.65,c:"#c98a1b",pl:"富山県・神通川流域",info:"上流の鉱山（三井金属鉱業神岡鉱業所）から出たカドミウムが原因で、骨がもろくなり激しい痛みをともないました。1971年の判決で住民側の訴えが認められ、1972年の控訴審でも維持されました。",dx:-12,dy:-10,a:"end"},
+    {n:"四日市ぜんそく",lon:136.6,lat:34.95,c:"#2F6B5E",pl:"三重県・四日市市",info:"石油化学コンビナートの排煙に含まれる硫黄酸化物による大気汚染で、ぜんそくなど呼吸器の病気が広がりました。1972年の判決で、コンビナートの企業の共同の責任が認められました。",dx:12,dy:26,a:"start"}
+  ];
+  PINS.forEach(p=>{ const g=sv("g",{class:"pin",tabindex:"0",role:"button","aria-label":p.n+"（"+p.pl+"）"});
+    const x=PX(p.lon), y=PY(p.lat);
+    g.appendChild(sv("circle",{class:"h",cx:x,cy:y,r:22}));
+    g.appendChild(sv("circle",{class:"d",cx:x,cy:y,r:11,fill:p.c,stroke:"#fff","stroke-width":2}));
+    g.appendChild(sv("text",{x:x+p.dx,y:y+p.dy,"font-size":21,"font-weight":"700","text-anchor":p.a,fill:p.c},p.n));
+    const go=()=>{ $("#pCard").innerHTML="<b style='color:"+p.c+"'>"+p.n+"</b>（"+p.pl+"）<br>"+p.info; };
+    g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+    s.appendChild(g); });
+  s.appendChild(sv("text",{x:530,y:560,"font-size":14,"text-anchor":"end",fill:"#666"},"模式図（沖縄・離島は省略）"));
+})();
+
+/* ===================== クイズ ===================== */
+const QUIZ=[
+  {k:"因果",q:"55年体制のもとで、自由民主党が政権を持ち続けたのに憲法改正が実現しなかったのはなぜ？",
+   o:["社会党などの革新勢力が、国会で3分の1以上の議席を保ったから","日本国憲法が、改正そのものを禁止していたから","占領を続けていたアメリカが、改正を禁止していたから","参議院が廃止され、衆議院だけでは発議できなかったから"],a:0,
+   e:"改憲の発議には各議院の総議員の3分の2以上の賛成が必要です。革新が3分の1以上を確保していたため、発議できませんでした。憲法96条は改正の手続きを定めており、改正を禁じてはいません。"},
+  {k:"因果",q:"1956年に日本が国際連合に加盟できた直接のきっかけはどれ？",
+   o:["日ソ共同宣言でソ連との国交を回復したこと","サンフランシスコ平和条約に調印したこと","日韓基本条約で韓国と国交を開いたこと","新安保条約でアメリカとの関係を強めたこと"],a:0,
+   e:"安全保障理事会の常任理事国であるソ連と国交を回復したことで、加盟が実現しました。平和条約（1951年）の後も、日本の加盟はすぐには実現しませんでした。"},
+  {k:"比較",q:"1960年の新安保条約で、旧安保条約にはなく新しく定められたことはどれ？",
+   o:["日本の領域が攻撃されたとき、アメリカも共同で対処すること","日本国内の大規模な内乱を、米軍が鎮圧できること","米軍が日本国内に駐留できること","日本がアメリカ本土の防衛に参加すること"],a:0,
+   e:"新条約第5条で共同防衛が定められました。内乱鎮圧の規定は旧条約にあったもので、新条約ではなくなりました。米軍の駐留は旧条約から続いています。"},
+  {k:"資料",q:"1960年の安保闘争の結果として正しいものはどれ？",
+   o:["条約は成立し、その後岸信介内閣は退陣した","反対運動によって条約は成立しなかった","衆議院が解散され、総選挙で条約の是非が問われた","アメリカ大統領が予定どおり来日し、条約に署名した"],a:0,
+   e:"条約は6月19日に自然承認、23日に発効しました。強行採決への反発から運動は大きくなり、岸内閣は退陣、7月に池田勇人内閣が成立しました。大統領の訪日は延期されました。"},
+  {k:"知識",q:"「国民所得倍増計画」を打ち出した内閣はどれ？",
+   o:["池田勇人内閣","岸信介内閣","鳩山一郎内閣","佐藤栄作内閣"],a:0,
+   e:"1960年12月、池田内閣が閣議決定しました。安保をめぐる政治の対立から、国民の関心を経済へと向ける役割も果たしました。"},
+  {k:"資料",q:"成長率のグラフで、戦後はじめてマイナスになった年度と、その主な背景の組み合わせはどれ？",
+   o:["1974年度 ― 第1次石油危機","1965年度 ― 東京オリンピック後の不況","1971年度 ― ドル・ショック","1958年度 ― 東京タワーの完成"],a:0,
+   e:"1974年度は−0.5％。1965年度（6.2％）や1971年度（5.0％）は伸びが小さくなった年度ですが、マイナスではありません。"},
+  {k:"比較",q:"日本が高度経済成長のさなかにあった1962年、世界で起きた出来事はどれ？",
+   o:["キューバ危機で、アメリカとソ連が核戦争の一歩手前まで対立した","ベルリンの壁が崩壊し、冷戦が終わった","第4次中東戦争をきっかけに石油危機が起きた","ヨーロッパ共同体（EC）が発足した"],a:0,
+   e:"キューバ危機は1962年。ベルリンの壁の崩壊は1989年、石油危機は1973年、ECの発足は1967年です。日本が経済成長を続けていた時期も、世界は冷戦の緊張の中にありました。"},
+  {k:"因果",q:"公害対策基本法（1967年）と環境庁の設置（1971年）につながった動きとして、最も適切なものはどれ？",
+   o:["四大公害などの被害を受けた住民の運動や、対策を求める世論の高まり","石油危機によって工場の生産が止まったこと","大阪万博で環境問題がテーマになったこと","国際連合が日本に公害対策を命じたこと"],a:0,
+   e:"被害を受けた住民が声をあげ、裁判を起こし、対策を求める世論が高まったことが、国の制度づくりにつながりました。石油危機は1973年で、時期が合いません。"}
+];
+(function quiz(){
+  const box=$("#quiz"); let score=0; $("#qTotal").textContent=QUIZ.length;
+  function build(){
+    box.innerHTML=""; score=0; $("#score").textContent=0;
+    QUIZ.forEach((Q,qi)=>{
+      const item=el("div",{class:"qitem"});
+      item.appendChild(el("div",{class:"qtext"},'<span class="qkind">'+Q.k+'</span>Q'+(qi+1)+'. '+Q.q));
+      const ch=el("div",{class:"choices"}); const ex=el("div",{class:"expl"},"<b>解説</b>："+Q.e);
+      shuffle(Q.o.map((t,i)=>({t,i}))).forEach(o=>{ const b=el("button",{type:"button",class:"choice"},o.t);
+        b.addEventListener("click",()=>{ ch.querySelectorAll("button").forEach(x=>{ x.disabled=true; });
+          const ok=o.i===Q.a; b.classList.add(ok?"ok":"ng");
+          ch.querySelectorAll("button").forEach(x=>{ if(x.textContent===Q.o[Q.a]) x.classList.add("ok"); });
+          if(ok){ score++; $("#score").textContent=score; }
+          if(MODE==="self") ex.classList.add("show");
+          live(ok?"正解です":"不正解です。正解は "+Q.o[Q.a]); });
+        ch.appendChild(b); });
+      item.appendChild(ch); item.appendChild(ex); box.appendChild(item);
+    });
+  }
+  $("#openExpl").addEventListener("click",()=>{ box.querySelectorAll(".expl").forEach(e=>e.classList.add("show")); live("解説を開きました"); });
+  $("#quizReset").addEventListener("click",build);
+  build();
+})();
+
+/* ===================== exit ticket ===================== */
+(function exitTicket(){
+  const asp=["政治","外交","経済"], box=$("#exitAspects"), on=new Set();
+  asp.forEach(a=>{ const b=el("button",{type:"button","aria-pressed":"false"},a); b.addEventListener("click",()=>{ on.has(a)?on.delete(a):on.add(a); b.setAttribute("aria-pressed",on.has(a)); }); box.appendChild(b); });
+  const ta=$("#exitText"), cnt=$("#exitCount"), cp=$("#exitCopy");
+  const len=()=>[...ta.value.replace(/\s/g,"")].length;
+  ta.addEventListener("input",()=>{ const n=len(); cnt.textContent=n+"字"+(n<80?"（あと"+(80-n)+"字）":"　✓ 80字以上"); cp.disabled=n<80; });
+  cp.addEventListener("click",async()=>{
+    const ax=+$("#exitAxis").value;
+    const txt="【歴史総合 独立後の日本 exit ticket】\n根拠にした面："+([...on].join("・")||"（未選択）")+"\n答え："+ta.value.trim()+"\n開発―保全の位置づけ："+(ax<40?"開発寄り":ax>60?"保全寄り":"中間")+"（"+ax+"/100）\n理由："+($("#exitAxisWhy").value.trim()||"（未記入）");
+    let ok=false;
+    try{ if(navigator.clipboard&&window.isSecureContext){ await navigator.clipboard.writeText(txt); ok=true; } }catch(e){ ok=false; }
+    if(!ok){ const t=el("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0"; document.body.appendChild(t); t.select(); try{ ok=document.execCommand("copy"); }catch(e){ ok=false; } t.remove(); }
+    fb($("#exitFb"), ok?"ok":"info", ok?"コピーしました。提出先に貼り付けてください。":"自動でコピーできませんでした。上の欄の文章を長押し（または選択）してコピーしてください。");
+  });
+})();
+</script>
+</body>
+</html>
