@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>独立後の日本｜歴史総合 ラボ｜あらじお蔵</title>
 <!--
-  歴史総合 ラボ  hb_11_dokuritsugo-nihon_v1.html
+  歴史総合 ラボ  hb_11_dokuritsugo-nihon_v2.html（v4：人物は非表示から開始、比較表・読み取り・考えようを折りたたみに）
   単元：D グローバル化と私たち (2) 冷戦と世界経済 ア・イ
   扱う時期：1951〜1973年
   外部読み込みなし・ブラウザ保存領域は不使用・単一ファイル
@@ -199,6 +199,33 @@ footer a{color:#fff}
 .world-box{border:2px solid var(--world);border-radius:10px;padding:8px 12px;background:#f2f6fb;margin-top:12px}
 .world-box b{color:var(--world)}
 
+/* ===== 年齢×出来事シミュレーター ===== */
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.cmpT{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem;background:#fff}
+.cmpT th,.cmpT td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+.cmpT thead th{color:#fff}
+.cmpT .yr{white-space:nowrap;font-weight:700;background:#f7f5ef}
+.cmpT .ag{font-family:var(--serif);font-size:1.25rem;font-weight:700;display:block}
+.tblwrap{overflow-x:auto}
+details.fold{border:1px solid var(--line);border-radius:10px;margin-top:10px;background:#fffdf8}
+details.fold>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:4px 14px;font-family:var(--serif);font-weight:700;color:var(--main);font-size:1.05rem;list-style:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"▶";font-size:.8em;margin-right:.6em;transition:transform .15s}
+details.fold[open]>summary::before{transform:rotate(90deg)}
+details.fold .fold-b{padding:0 14px 12px}
+.pcard{text-align:left;display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px}
+.pcard svg{flex:0 0 40px;fill:var(--pc)}
+.pcard[aria-pressed="true"] svg{fill:#fff}
+.pcard .pn{font-weight:700;font-family:var(--serif)}
+.pcard .pr{font-size:.8rem;color:var(--sub)}
+.pcard[aria-pressed="true"]{color:#fff}
+.pcard[aria-pressed="true"] .pr{color:#e8ebf2}
+.lifechart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.agecard{border-radius:10px;padding:8px 12px;background:#fff;border:2px solid var(--line)}
+.agecard .age{font-family:var(--serif);font-size:1.7rem;font-weight:700;line-height:1.2}
+.agecard .what{font-size:.88rem}
+.lifeev{margin-top:8px;border-radius:10px;padding:8px 12px;background:#f7f5ef;border:1px solid var(--line);min-height:60px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth}
 @media print{
@@ -241,7 +268,7 @@ html{scroll-behavior:smooth}
       <button id="mSelf" aria-pressed="true">自習モード</button>
     </div>
     <nav aria-label="ページ内の移動">
-      <a href="#intro">導入</a><a href="#p1">1 55年体制</a><a href="#p2">2 外交と新安保</a><a href="#p3">3 高度経済成長</a><a href="#check">確認</a><a href="#exit">振り返り</a>
+      <a href="#intro">導入</a><a href="#lives">0 人生と時代</a><a href="#p1">1 55年体制</a><a href="#p2">2 外交と新安保</a><a href="#p3">3 高度経済成長</a><a href="#check">確認</a><a href="#exit">振り返り</a>
     </nav>
   </div>
 </div>
@@ -276,6 +303,60 @@ html{scroll-behavior:smooth}
     <label for="guess" class="small">最初の予想をメモしよう（ページを閉じると消えます）</label>
     <textarea id="guess" style="min-height:70px" placeholder="例：アメリカと強く結び付いた、豊かな国になった？"></textarea>
   </div>
+</section>
+
+<!-- ================= 0 人生と時代（年齢×出来事シミュレーター） ================= -->
+<section class="part" id="lives">
+  <h2>0　この時代の人々は、何歳で何を経験してきたのか</h2>
+  <p>1955年の政治や1960年の安保闘争を動かした人々は、わたしたちと同じように子ども時代や青年時代を過ごしてきました。ただし、その間には<b>恐慌・戦争・空襲・敗戦</b>がありました。世代の違う実在の3人――<b>約1900年生まれ</b>の岸信介、<b>約1920年生まれ</b>の中曽根康弘、<b>約1940年生まれ</b>の樺美智子――の人生を、出来事と並べてみよう。</p>
+  <p class="self-only small">人物カードをタップすると、その人が表示されます（もう一度タップすると非表示）。つまみを動かすと、その年に各人物が何歳だったか（誕生日の前か後かで変わるため「○〜○歳」と幅で表示）と、そのころの出来事が表示されます。グラフの●をタップすると、その人自身の経歴が出ます。</p>
+  <div class="people" id="people"></div>
+  <svg class="lifechart" id="lifeChart" viewBox="0 0 1000 384" role="img" aria-label="3人の人物の生涯と、恐慌・戦争・占領の時期を重ねた年表"></svg>
+  <label for="lifeYear" class="sr">年を選ぶ</label>
+  <input type="range" id="lifeYear" min="1900" max="1973" value="1945">
+  <div class="row"><span class="yearbig" id="lifeYearLabel"></span><span class="small" id="lifeWareki"></span>
+    <span style="margin-left:auto" class="row"><button id="lifePrev" aria-label="前の年">◀</button><button id="lifeNext" aria-label="次の年">▶</button>
+    <button id="life1945">1945年へ</button><button id="life1960">1960年へ</button></span></div>
+  <div class="lifeev" id="lifeEv" aria-live="polite"></div>
+  <div class="ages" id="ages" aria-live="polite"></div>
+
+  <details class="fold">
+    <summary>3人を並べて比べよう（比較表）</summary>
+    <div class="fold-b">
+  <p class="self-only small">節目の出来事のときに、3人が何歳で、どんな立場にいたかを並べた表です。年齢の欄を横に見比べてみよう。※樺美智子は誕生月を確認できないため、年齢を幅で示しています。</p>
+  <div class="tblwrap"><table class="cmpT" id="cmpT"></table></div>
+
+    </div>
+  </details>
+  <details class="fold">
+    <summary>読み取ろう（3問）</summary>
+    <div class="fold-b">
+  <div class="box">
+    <b>Q1</b>　1945年、敗戦の年に、1960年に国会の前にいた樺美智子は何歳くらいだった？
+    <div class="row" style="margin-top:6px" id="lq1"></div><div class="fb" id="lq1Fb"></div>
+  </div>
+  <div class="box" style="margin-top:8px">
+    <b>Q2</b>　敗戦のとき、中曽根康弘は何歳くらいで、どんな立場だった？
+    <div class="opts" id="lq2"></div><div class="fb" id="lq2Fb"></div>
+  </div>
+  <div class="box" style="margin-top:8px">
+    <b>Q3</b>　太平洋戦争が始まった1941年、3人の立場の組み合わせとして正しいものは？
+    <div class="opts" id="lq3"></div><div class="fb" id="lq3Fb"></div>
+  </div>
+
+    </div>
+  </details>
+  <details class="fold">
+    <summary>考えよう</summary>
+    <div class="fold-b">
+  <div class="mainq" style="text-align:left">
+    <div class="q-big" style="font-size:1.15rem">戦争を<b>「始めた側の大人」</b>として経験した世代、<b>「戦地に行った若者」</b>として経験した世代、<b>「空襲や疎開の中の子ども」</b>として経験した世代。1960年、この3つの世代は同じ社会に生きていました。それぞれの経験は、安保改定や国の進む道への考え方にどうつながったと考えられる？</div>
+  </div>
+  <label for="lifeThink" class="sr">考えたことを書く</label>
+  <textarea id="lifeThink" class="self-only" style="margin-top:8px" placeholder="例：岸信介は40代で開戦時の閣僚だったので…。中曽根康弘は20代で海軍にいたので…。樺美智子は小学生で敗戦を迎えたので…（ページを閉じると消えます）"></textarea>
+    </div>
+  </details>
+  <div class="notice"><b>考えるときの注意</b>：ここで取り上げた3人は、それぞれの世代の「代表」ではありません。同じ世代でも、戦争をどう受け止めたか、安保改定に賛成したか反対したかは、人によって大きく違いました。「この年齢だからこう考えたはず」と決めつけず、その人の立場や経歴にも目を向けよう。</div>
 </section>
 
 <!-- ================= 1 55年体制 ================= -->
@@ -491,6 +572,10 @@ html{scroll-behavior:smooth}
 <section class="part sources" id="sources">
   <h2>この教材で使った資料・データの出典</h2>
   <ol>
+    <li>岸信介の経歴：国立国会図書館 憲政資料室「岸信介関係文書」旧蔵者履歴、電子展示会「近代日本人の肖像」岸信介</li>
+    <li>中曽根康弘の生年月日：首相官邸「歴代内閣」第71代 中曽根康弘／経歴（内務省・海軍主計少佐・1947年初当選・1959年科学技術庁長官）：選挙ドットコム「中曽根康弘元首相が101歳で死去｜経歴を振り返る」（2019年）、PRESIDENT Online（2019年）／没年：国立国会図書館典拠データ</li>
+    <li>樺美智子の生没年と経緯：『文藝春秋』（兄・樺茂宏氏の寄稿、人物紹介）</li>
+    <li>学徒出陣：西山伸「1939年の兵役法改正をめぐって」（京都大学大学文書館研究紀要）／学童集団疎開・本土空襲：中央区「デジタル戦争記録」年表</li>
     <li>日本国憲法 第96条（e-Gov法令検索）</li>
     <li>外務省「日米安全保障条約（主要規定の解説・条文）」（新安保条約 第5・6・10条）</li>
     <li>データベース「世界と日本」（東京大学東洋文化研究所 田中明彦研究室・政策研究大学院大学）「日本国とアメリカ合衆国との間の安全保障条約」（1951年）</li>
@@ -530,7 +615,7 @@ const sv = (tag, attrs={}, text) => { const e=document.createElementNS(NS,tag); 
 const live = msg => { const l=$("#live"); l.textContent=""; setTimeout(()=>{l.textContent=msg;},30); };
 const fb = (node, kind, html) => { node.className="fb show "+kind; node.innerHTML=html; live(node.textContent); };
 const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b; };
-const wareki = y => y>=1989? "平成"+(y-1988)+"年" : "昭和"+(y-1925)+"年";
+const wareki = y => y>=1989? "平成"+(y-1988)+"年" : y>=1927? "昭和"+(y-1925)+"年" : y===1926? "大正15年・昭和元年" : y>=1913? "大正"+(y-1911)+"年" : y===1912? "明治45年・大正元年" : "明治"+(y-1867)+"年";
 
 /* ===================== モード ===================== */
 let MODE = "self";
@@ -945,6 +1030,131 @@ function drawDiff(){
     g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
     s.appendChild(g); });
   s.appendChild(sv("text",{x:530,y:560,"font-size":14,"text-anchor":"end",fill:"#666"},"模式図（沖縄・離島は省略）"));
+})();
+
+/* ===================== 年齢×出来事シミュレーター ===================== */
+// 満年齢：月が分かればその時点の年齢、分からなければ「a-1〜a歳」の幅で示す
+function ageTxt(p,y,m){ const a=y-p.b; if(m&&p.bm) return (a-(m<p.bm?1:0))+"歳"; return (a-1)+"〜"+a+"歳"; }
+const PEOPLE=[
+  {id:"kishi",n:"岸信介",gen:"約1900年生まれ",b:1896,bm:11,d:1987,c:"#2B3A55",role:"1960年：首相（国会の「中」・条約を進めた側）",
+   ev:[{y:1920,m:7,t:"東京帝国大学法学部を卒業し、農商務省に入る。"},{y:1936,t:"満洲国の官僚として産業・経済の運営にあたる（〜1939年）。"},
+       {y:1941,m:10,t:"10月、東条英機内閣の商工大臣に。12月の開戦時の閣僚の一人。"},{y:1945,m:9,t:"9月、A級戦犯の容疑者として連合国軍に出頭し、巣鴨拘置所に。"},
+       {y:1948,m:12,t:"12月、起訴されないまま釈放される。"},{y:1952,m:4,t:"4月、公職追放が解除され、政治の世界に戻る。"},
+       {y:1955,m:11,t:"11月、結成された自由民主党の初代幹事長に。"},{y:1957,m:2,t:"2月、首相に。"},{y:1960,m:1,t:"新安保条約に調印。条約の発効後、7月に退陣。"}]},
+  {id:"nakasone",n:"中曽根康弘",gen:"約1920年生まれ",b:1918,bm:5,d:2019,c:"#2F6B5E",role:"1960年：自民党の衆議院議員（国会の「中」）",
+   ev:[{y:1941,t:"東京帝国大学法学部を卒業して内務省に入り、その後、海軍経理学校を経て海軍の主計将校（経理を担当する士官）になる。"},
+       {y:1945,m:8,t:"敗戦のときは海軍主計少佐。20代の青年期を戦争の中で過ごした。"},
+       {y:1947,m:4,t:"4月の総選挙で衆議院議員に初当選（28歳）。"},
+       {y:1959,t:"第2次岸改造内閣で科学技術庁長官となり、初めて大臣になる。"},
+       {y:1960,m:6,t:"与党・自民党の衆議院議員として、安保改定をめぐる国会の中にいた。"}]},
+  {id:"kanba",n:"樺美智子",gen:"約1940年生まれ",b:1937,bm:null,d:1960,c:"#c98a1b",role:"1960年：東京大学の学生（国会の「外」・反対した側）",
+   ev:[{y:1945,m:8,t:"小学生（国民学校の児童）のときに敗戦を迎える。"},{y:1960,m:6,t:"6月15日、国会へのデモに参加し、警官隊と学生の衝突の中で亡くなる。安保闘争の象徴的な存在となった。"}]}
+];
+// 時代の帯（色の帯で表示）
+const ERAS=[
+  {a:1914,b:1918,t:"第一次世界大戦",c:"#e8e0f0"},
+  {a:1929,b:1931,t:"世界恐慌・昭和恐慌",c:"#f3e6c8"},
+  {a:1937,b:1945,t:"日中戦争・太平洋戦争",c:"#f2d2cc"},
+  {a:1945,b:1952,t:"占領",c:"#dfe7f0"},
+  {a:1955,b:1973,t:"高度経済成長",c:"#d9ece4"}
+];
+// 年ごとの出来事（日本・世界）
+const LIFE_EV={
+  1914:["第一次世界大戦が始まり、日本も参戦"],1918:["米騒動／第一次世界大戦が終わる"],1923:["関東大震災"],1925:["普通選挙法（満25歳以上の男子に選挙権）"],
+  1927:["金融恐慌"],1929:["世界恐慌が始まる"],1930:["昭和恐慌（日本経済が深刻な不況に）"],1931:["満州事変"],1937:["日中戦争が始まる"],
+  1941:["太平洋戦争が始まる（12月）"],1943:["学徒出陣（文系などの大学生も、満20歳で徴兵検査を受けて入隊）"],
+  1944:["学童集団疎開が始まる（8月）／マリアナ基地のB29が東京を初空襲し、本土空襲が本格化（11月）"],
+  1945:["東京大空襲（3月）／広島・長崎に原子爆弾（8月）／敗戦（8月15日）"],1946:["日本国憲法の公布"],1950:["朝鮮戦争"],
+  1952:["独立の回復"],1955:["55年体制の成立"],1956:["日ソ共同宣言・国連加盟"],1960:["新安保条約・安保闘争／所得倍増計画"],
+  1964:["東海道新幹線・東京オリンピック"],1968:["GNPが資本主義国で第2位に"],1973:["第1次石油危機"]
+};
+(function lives(){
+  const on=new Set(); const box=$("#people"), s=$("#lifeChart"), r=$("#lifeYear");
+  const fig=c=>'<svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" class="sil"><circle cx="24" cy="15" r="9"/><path d="M8 46 Q8 28 24 28 Q40 28 40 46 Z"/></svg>';
+  const btns={};
+  PEOPLE.forEach(p=>{ const b=el("button",{type:"button",class:"pcard","aria-pressed":"false"},fig(p.c)+'<span><span class="pr" style="font-weight:700">'+p.gen+'</span><br><span class="pn">'+p.n+'</span>（'+p.b+'〜'+p.d+'）<br><span class="pr">'+p.role+'</span></span>');
+    b.style.background="#fff"; b.style.borderColor=p.c; b.style.setProperty("--pc",p.c); b.querySelector(".pn").style.color=p.c;
+    b.addEventListener("click",()=>{ on.has(p.id)?on.delete(p.id):on.add(p.id); const v=on.has(p.id); b.setAttribute("aria-pressed",v); b.style.background=v?p.c:"#fff"; b.querySelector(".pn").style.color=v?"#fff":p.c; draw(); show(+r.value); });
+    btns[p.id]=b; box.appendChild(b); });
+  const Y0=1890, Y1=1975, L=150, R=16, T=62;
+  const X=y=>L+(y-Y0)/(Y1-Y0)*(1000-L-R);
+  let cursor, cursorLab;
+  function draw(){
+    s.innerHTML=""; const list=PEOPLE.filter(p=>on.has(p.id));
+    if(!list.length){ s.setAttribute("viewBox","0 0 1000 120"); s.appendChild(sv("text",{x:500,y:66,"font-size":22,"text-anchor":"middle",fill:"#888"},"上の人物カードをタップすると、その人の人生がここに表示されます")); cursor=sv("line",{}); cursorLab=sv("text",{}); return; } const rowH=86, H=T+list.length*rowH+64;
+    s.setAttribute("viewBox","0 0 1000 "+Math.max(H,140));
+    ERAS.forEach((e,k)=>{ s.appendChild(sv("rect",{x:X(e.a),y:T-6,width:X(e.b)-X(e.a),height:list.length*rowH+12,fill:e.c}));
+      s.appendChild(sv("text",{x:(X(e.a)+X(e.b))/2,y:k%2? T-12 : T-36,"font-size":17,"font-weight":"700","text-anchor":"middle",fill:"#444"},e.t)); });
+    for(let y=1890;y<=1970;y+=10){ s.appendChild(sv("line",{x1:X(y),y1:T-4,x2:X(y),y2:T+list.length*rowH+8,stroke:"#ddd"}));
+      s.appendChild(sv("text",{x:X(y),y:T+list.length*rowH+30,"font-size":17,"text-anchor":"middle",fill:"#555"},y)); }
+    list.forEach((p,i)=>{ const cy=T+i*rowH+rowH/2, x1=X(p.b), x2=X(Math.min(p.d,Y1));
+      s.appendChild(sv("text",{x:L-10,y:cy+7,"font-size":21,"font-weight":"700","text-anchor":"end",fill:p.c},p.n));
+      s.appendChild(sv("rect",{x:x1,y:cy-12,width:x2-x1,height:24,rx:12,fill:p.c,opacity:.85}));
+      if(p.d>Y1) s.appendChild(sv("text",{x:x2-6,y:cy+6,"font-size":15,"text-anchor":"end",fill:"#fff"},"→"+p.d));
+      for(let a=10;p.b+a<Math.min(p.d,Y1);a+=10){ s.appendChild(sv("text",{x:X(p.b+a),y:cy-17,"font-size":14,"text-anchor":"middle",fill:p.c},a+"歳")); s.appendChild(sv("line",{x1:X(p.b+a),y1:cy-12,x2:X(p.b+a),y2:cy+12,stroke:"#fff","stroke-width":1.5})); }
+      p.ev.forEach(ev=>{ const g=sv("g",{tabindex:"0",role:"button","aria-label":p.n+" "+ev.y+"年の経歴",style:"cursor:pointer"});
+        g.appendChild(sv("circle",{cx:X(ev.y),cy:cy,r:20,fill:"transparent"}));
+        g.appendChild(sv("circle",{cx:X(ev.y),cy:cy,r:8,fill:"#fff",stroke:"#222","stroke-width":2.5}));
+        const go=()=>{ r.value=ev.y; show(ev.y, p, ev); };
+        g.addEventListener("click",go); g.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+        s.appendChild(g); });
+    });
+    cursor=sv("line",{y1:T-8,y2:T+list.length*rowH+10,stroke:"#B5452F","stroke-width":2.5});
+    cursorLab=sv("text",{y:T+list.length*rowH+54,"font-size":19,"font-weight":"700","text-anchor":"middle",fill:"#B5452F"});
+    s.appendChild(cursor); s.appendChild(cursorLab);
+  }
+  function show(y, focusP, focusEv){
+    y=Math.max(1900,Math.min(1973,y)); r.value=y;
+    cursor.setAttribute("x1",X(y)); cursor.setAttribute("x2",X(y)); cursorLab.setAttribute("x",X(y)); cursorLab.textContent=y;
+    $("#lifeYearLabel").textContent=y+"年"; $("#lifeWareki").textContent="（"+wareki(y)+"）";
+    let evh = LIFE_EV[y] ? "<b>この年の出来事</b>："+LIFE_EV[y].join("／") : '<span class="small">この年に、ここで取り上げる大きな出来事はありません。前後の年も見てみよう。</span>';
+    if(focusP) evh = "<b style='color:"+focusP.c+"'>"+focusP.n+"（"+ageTxt(focusP,y,focusEv.m)+"）</b>："+focusEv.t+"<br>"+evh;
+    $("#lifeEv").innerHTML=evh;
+    const ag=$("#ages"); ag.innerHTML="";
+    if(!on.size){ ag.innerHTML='<p class="small" style="grid-column:1/-1;margin:0">人物カードをタップすると、その年に何歳だったかが表示されます。</p>'; }
+    PEOPLE.filter(p=>on.has(p.id)).forEach(p=>{
+      let a, w="";
+      if(y<p.b){ a="—"; w="まだ生まれていない（あと"+(p.b-y)+"年）"; }
+      else if(y>p.d){ a="—"; w=p.d+"年に亡くなっている"; }
+      else { const e=p.ev.find(e=>e.y===y); a=ageTxt(p,y,e&&e.m); w = e? e.t : stage(y-p.b); }
+      const c=el("div",{class:"agecard"},'<div style="color:'+p.c+';font-weight:700">'+p.n+'</div><div class="age" style="color:'+p.c+'">'+a+'</div><div class="what">'+w+'</div>');
+      c.style.borderColor=p.c; ag.appendChild(c); });
+  }
+  function stage(a){ return a<=6?"幼い子ども":a<=12?"小学生くらい":a<=19?"10代":a<=29?"20代":a<=39?"30代":a<=49?"40代":a<=59?"50代":"60代以上"; }
+  r.addEventListener("input",()=>show(+r.value));
+  $("#lifePrev").addEventListener("click",()=>show(+r.value-1)); $("#lifeNext").addEventListener("click",()=>show(+r.value+1));
+  $("#life1945").addEventListener("click",()=>show(1945)); $("#life1960").addEventListener("click",()=>show(1960));
+  window.addEventListener("resize",()=>{});
+  draw(); show(1945);
+
+  // 読み取り問題
+  const q1=$("#lq1"); let d1=false;
+  [5,8,12,17].forEach(n=>{ const b=el("button",{type:"button"},n+"歳くらい"); b.addEventListener("click",()=>{ if(d1) return; d1=true; q1.querySelectorAll("button").forEach(x=>x.disabled=true);
+    fb($("#lq1Fb"), n===8?"ok":"ng", (n===8?"正解！ ":"ちがいます。 ")+"1937年生まれなので、1945年には7〜8歳（誕生日の前か後かで変わります）、小学生でした。空襲や疎開の時代に子ども時代を過ごし、15年後の1960年、22〜23歳で国会前のデモに加わりました。つまり安保闘争の学生たちは、<b>戦争を子どもとして体験した世代</b>でした。"); });
+    q1.appendChild(b); });
+  singleQ("#lq2","#lq2Fb",[
+    {t:"27歳くらいで、海軍の主計将校（主計少佐）だった",ok:true},
+    {t:"17歳くらいで、学童疎開をしていた",ok:false},
+    {t:"49歳くらいで、内閣の大臣だった",ok:false},
+    {t:"40歳くらいで、衆議院議員だった",ok:false}
+  ],"1918年生まれの中曽根康弘は、1945年には27歳前後。大学を出て内務省に入った後に海軍に入り、敗戦のときは海軍主計少佐でした。20代の青年期を、軍の一員として戦争の中で過ごした世代です。その2年後、28歳で衆議院議員になりました。");
+  singleQ("#lq3","#lq3Fb",[
+    {t:"岸：開戦時の閣僚（45歳）／中曽根：海軍に入る若者（23歳）／樺：幼い子ども（4歳前後）",ok:true},
+    {t:"岸：海軍の将校（45歳）／中曽根：内閣の大臣（23歳）／樺：小学生（10歳）",ok:false},
+    {t:"岸：巣鴨拘置所にいた（45歳）／中曽根：大学生（23歳）／樺：まだ生まれていない",ok:false},
+    {t:"岸：自民党の幹事長（45歳）／中曽根：衆議院議員（23歳）／樺：幼い子ども（4歳前後）",ok:false}
+  ],"同じ1941年でも、岸は戦争を決める側の大人、中曽根は軍に入っていく若者、樺は幼い子どもでした。巣鴨拘置所は戦後（1945〜48年）、自民党ができたのは1955年です。");
+
+  // 3人の比較表
+  const KEY=[{y:1929,m:10,t:"世界恐慌（10月）"},{y:1941,m:12,t:"太平洋戦争の開戦（12月）"},{y:1945,m:8,t:"敗戦（8月）"},{y:1955,m:11,t:"55年体制の成立（11月）"},{y:1960,m:6,t:"安保闘争（6月）"}];
+  const stageOf=a=>a<=6?"幼い子ども":a<=12?"小学生くらい":a<=19?"10代":a<=29?"20代":a<=39?"30代":a<=49?"40代":a<=59?"50代":"60代";
+  const CT=$("#cmpT");
+  let th='<thead><tr><th style="background:#55606f">年</th>'+PEOPLE.map(p=>'<th style="background:'+p.c+'">'+p.gen+'<br>'+p.n+'</th>').join("")+'</tr></thead><tbody>';
+  KEY.forEach(k=>{ th+='<tr><td class="yr">'+k.y+'年<br><span class="small">'+k.t+'</span></td>'+PEOPLE.map(p=>{
+      if(k.y<p.b) return '<td><span class="ag" style="color:#999">—</span>まだ生まれていない</td>';
+      if(k.y>p.d) return '<td><span class="ag" style="color:#999">—</span>'+p.d+'年に亡くなっている</td>';
+      const e=p.ev.find(e=>e.y===k.y); return '<td><span class="ag" style="color:'+p.c+'">'+ageTxt(p,k.y,k.m)+'</span>'+(e?e.t:stageOf(k.y-p.b))+'</td>'; }).join("")+'</tr>'; });
+  CT.innerHTML=th+'</tbody>';
 })();
 
 /* ===================== クイズ ===================== */
