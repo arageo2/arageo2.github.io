@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>マチラボ v0.8.1（プロトタイプ）｜あらじお蔵</title>
+<title>マチラボ v0.8.7（プロトタイプ）｜あらじお蔵</title>
 <meta name="claude:search" content="地理探究の授業で使う、箱庭型のまちづくりゲームの試作版。山・扇状地・台地・後背湿地・三角州のある地形図の六角形の区画に、コンビニや学校、工場、遊園地など約50種類の施設を置くと、立地の良し悪しが地理の用語つきの吹き出しで返ってくる。完成したら30年後のネットニュースで大雨や人口の変化を確かめ、地理の目バッジと理由メモ、都市コードの結果カードで振り返る。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
@@ -96,7 +96,7 @@ body:has(.modal.show) .arg-home:not(.inhdr){visibility:hidden}
   <div class="logo"><div class="sub">～まちづくり学習ゲーム～</div><h1><span>マ</span><span>チ</span><span>ラ</span><span>ボ</span></h1></div>
   <button id="bTitleStart">スタート</button>
   <button id="bTitleLearn"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M3 6.5 12 3l9 3.5-9 3.5z" fill="#fff"/><path d="M6.5 9.2v4.6c0 1.6 2.5 3.2 5.5 3.2s5.5-1.6 5.5-3.2V9.2L12 11.4z" fill="#fff" opacity=".85"/><path d="M20 7v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>学習モード<small>読んで学ぶ・3コース</small></button>
-  <div class="ver"><span>v0.8.1（プロトタイプ）</span>　<span>© 2026 あらじお蔵（新井貴之）</span></div>
+  <div class="ver"><span>v0.8.7（プロトタイプ）</span>　<span>© 2026 あらじお蔵（新井貴之）</span></div>
 </div>
 <div class="app">
 <header>
@@ -536,7 +536,7 @@ code.city{display:block;user-select:all;-webkit-user-select:all;overflow-x:auto;
 #bTitleLearn{position:relative;z-index:2;margin-top:14px;min-height:56px;padding:4px 30px 4px 22px;border:0;border-radius:30px;font-size:clamp(17px,2.2vw,22px);font-weight:800;color:#fff;letter-spacing:.08em;background:linear-gradient(180deg,#3fc1c9,#0e9aa7);box-shadow:0 5px 0 #0a7480,0 10px 22px rgba(14,154,167,.35);display:flex;align-items:center;gap:8px;cursor:pointer}
 #bTitleLearn small{font-size:12px;letter-spacing:0;font-weight:700;opacity:.92;margin-left:4px}
 #bTitleLearn:active{transform:translateY(3px);box-shadow:0 2px 0 #0a7480}
-.lcourses{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.lcourses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
 .lcourse{position:relative;text-align:left;border:2px solid #e3e6ee;border-top:8px solid var(--lc);border-radius:14px;background:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit;color:#1f2a44;box-shadow:0 3px 0 #e3e6ee}
 .lcourse:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(31,42,68,.14)}
 .lcourse .ln{font-size:12px;font-weight:900;color:var(--lc)}
@@ -544,7 +544,7 @@ code.city{display:block;user-select:all;-webkit-user-select:all;overflow-x:auto;
 .lcourse b{font-size:19px}
 .lcourse span{font-size:13.5px;line-height:1.6}
 .lcourse small{font-size:12px;color:#55607a;font-weight:800}
-.lp{flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;padding:0;overflow:hidden;border:3px solid #0e9aa7;--fz:14.5px}
+.lp{flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;padding:0;overflow:hidden;border:3px solid #0e9aa7;--fz:14.5px;height:min(640px,calc(100vh - 100px));height:min(640px,calc(100dvh - 100px));min-height:440px;position:sticky;top:8px;align-self:flex-start}
 .lp[hidden]{display:none}
 .lp-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;background:#e7f7f8;border-bottom:1px solid #bfe6e9}
 #lpHead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:900}
@@ -557,7 +557,7 @@ code.city{display:block;user-select:all;-webkit-user-select:all;overflow-x:auto;
 .lp-dots{display:flex;gap:4px;padding:6px 12px 0}
 .lp-dots i{flex:1;height:6px;border-radius:3px;background:#e3e6ee}
 .lp-dots i.done{background:#7fd3d9}.lp-dots i.now{background:#0e9aa7}.lp-dots i.q{box-shadow:inset 0 0 0 2px #e8467c}
-.lp-body{padding:8px 14px 10px;overflow:auto;font-size:var(--fz);line-height:1.75}
+.lp-body{flex:1 1 auto;min-height:0;padding:8px 14px 10px;overflow:auto;overscroll-behavior:contain;font-size:var(--fz);line-height:1.75}
 .lp-body h2{margin:4px 0 6px;font-size:calc(var(--fz) + 4px);line-height:1.4}
 .lp-body p{margin:0 0 8px}
 .qtag{display:inline-block;background:#e8467c;color:#fff;border-radius:10px;padding:0 8px;font-size:calc(var(--fz) - 2px);margin-right:6px;vertical-align:2px}
@@ -581,11 +581,47 @@ code.city{display:block;user-select:all;-webkit-user-select:all;overflow-x:auto;
 .lmore p{font-size:calc(var(--fz) - 1px);margin:2px 0 2px!important}
 .lsrow{align-items:center;flex-wrap:wrap}
 #lsOther{font-size:17px;min-height:52px;padding:0 26px;box-shadow:0 4px 0 #b8325f,0 8px 18px rgba(232,70,124,.35)}
-.lp-ft{display:flex;justify-content:space-between;gap:8px;padding:8px 12px 10px;border-top:1px solid #e3e6ee;background:#fafbfd}
-.lp-ft .btn{min-height:42px;font-size:15px;flex:1}
+.lp-ft{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 10px;border-top:1px solid #e3e6ee;background:#fafbfd}
+.lp-ft .btn{min-height:42px;font-size:15px;flex:none}
+#lpBack{min-width:96px}
+#lpNext{min-width:160px}
 .lp.big{--fz:19px;max-width:520px;flex-basis:440px}
 .lp.big .lp-ft .btn{font-size:18px;min-height:50px}
-#lFuture{width:100%;margin-top:6px}
+#lFuture{margin-top:6px}
+.lfill{stroke:#fff;stroke-width:2;animation:lfp 1.3s ease-in-out infinite;pointer-events:none}
+.lfill.n{fill:#e8467c}.lfill.a{fill:#2f6fd6}.lfill.b{fill:#f08c00}
+@keyframes lfp{0%,100%{fill-opacity:.18}50%{fill-opacity:.5}}
+.ltagx.c-a rect,.ltagx.c-a .ltagx-ar{fill:#2f6fd6}.ltagx.c-b rect,.ltagx.c-b .ltagx-ar{fill:#f08c00}
+.ltag.on rect{fill:#e8467c;opacity:1}
+.ldrop{animation:ldrop .5s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes ldrop{0%{transform:translateY(-46px) scale(.7);opacity:0}55%{opacity:1}75%{transform:translateY(0) scale(1.08,.92)}100%{transform:none}}
+.lripple{fill:none;stroke:#fff;stroke-width:3;animation:lrip .6s ease-out forwards}
+@keyframes lrip{to{rx:34;ry:16;stroke-opacity:0}}
+@media (prefers-reduced-motion:reduce){.lfill,.ldrop,.lripple{animation:none}.lfill{fill-opacity:.35}}
+.lopt[data-la="0"]:not(:disabled) i{background:#2f6fd6}.lopt[data-la="1"]:not(:disabled) i{background:#f08c00}
+.lsec{margin:4px 0 8px}.lsec .sect{margin:0}.lsec .sect b{font-size:calc(var(--fz) - 2px)}
+.lex{background:#f4f9ff;border:2px solid #b9d3f5;border-radius:12px;padding:8px 10px;margin:4px 0 8px}
+.lexq{display:block;font-size:calc(var(--fz) - 1px);margin-bottom:6px}
+.lexb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.lexb.g2{grid-template-columns:repeat(2,1fr)}
+.lexbtn{min-height:40px;border:2px solid #9bbbe6;border-radius:10px;background:#fff;font:inherit;font-weight:900;font-size:calc(var(--fz) - 1px);color:#1f2a44;cursor:pointer;padding:2px 4px}
+.lexbtn.done{border-color:#2f9e44;color:#1f6e33;background:#eef9f0}
+.lexbtn.on{border-color:#e8467c;background:#ffe3ee;color:#b0245a}
+.lexd{margin-top:8px}.lexd>b{display:block;font-size:calc(var(--fz) + 1px);color:#b0245a}.lexd p{margin:2px 0 6px!important}.lexd .sect{margin:0}
+.lnote{border-radius:10px;padding:6px 10px;margin:0 0 8px;font-weight:900;font-size:calc(var(--fz) - .5px)}
+.lnote.aw{background:#fff6d6;border:2px solid #e8b931;color:#8a5a00}
+.lnote.pol{background:#e6f7ec;border:2px solid #2f9e44;color:#1f6e33}
+.lnote.pop{animation:lpop .5s ease-out}
+@keyframes lpop{0%{transform:scale(.85);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.lnote.pop{animation:none}}
+.ltagx rect{fill:#e8467c;stroke:#fff;stroke-width:3}
+.ltagx text{fill:#fff;font-weight:900}
+.ltagx-ar{fill:#e8467c}
+.ltagx{animation:ltagb 1.1s ease-in-out infinite}
+.ltagx.up{animation-name:ltagu}
+@keyframes ltagb{50%{transform:translateY(-5px)}}
+@keyframes ltagu{50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion:reduce){.ltagx{animation:none}}
 .lhl{fill:none;stroke:#ffd13b;stroke-width:4.5;animation:lpulse 1.2s ease-in-out infinite}
 .lhl.put{stroke:#ff6aa2}
 @keyframes lpulse{50%{stroke-opacity:.35}}
@@ -594,9 +630,27 @@ code.city{display:block;user-select:all;-webkit-user-select:all;overflow-x:auto;
 body.learning .app{pointer-events:none}
 body.learning #lp{pointer-events:auto}
 body.learning .left{display:none}
+body.learning .right{display:none!important}
+#lpNext.fut{background:linear-gradient(180deg,#ff7aa8,#e8467c);box-shadow:0 4px 0 #b8325f}
 body.learning header .btn,body.learning .right .btn{opacity:.45}
-body.compact .lp{order:2;max-width:none;flex:none;position:sticky;bottom:0;z-index:6;max-height:52vh;max-height:52dvh;box-shadow:0 -4px 12px rgba(31,42,68,.2)}
-body.compact .lp.big{max-height:62vh;max-height:62dvh;max-width:none}
+/* スマホ：上に地図、下に学習パネルを固定する */
+body.compact.learning{overflow:hidden}
+body.compact.learning header,body.compact.learning .right,body.compact.learning .layerbar,body.compact.learning .legend{display:none!important}
+body.compact.learning .main{padding-bottom:60vh}
+body.compact .lp{align-self:auto;position:fixed;left:0;right:0;bottom:0;top:calc((100vw - 24px) * .686 + 30px);z-index:8;max-width:none;width:auto;height:auto;min-height:0;border-radius:16px 16px 0 0;border-width:3px 0 0;box-shadow:0 -4px 14px rgba(31,42,68,.22);--fz:14px}
+body.compact .lp.big{--fz:16.5px;height:auto;max-width:none}
+body.compact .lp-hd{padding:5px 8px}
+body.compact .lpc{font-size:12px}
+body.compact .lp-tb{min-width:32px;height:30px}
+body.compact .lp-body{padding:4px 12px 8px}
+body.compact .lp-body h2{margin:2px 0 4px}
+body.compact .lp-ft{padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+body.compact .lp-ft .btn{min-height:40px;font-size:14.5px}
+body.compact #lpBack{min-width:80px}
+body.compact #lpNext{min-width:132px}
+body.compact #lFuture{font-size:16px;min-height:44px;padding:0 18px}
+body.compact .lopt{min-height:40px;padding:4px 10px}
+body.compact .lreveal{width:auto;padding:0 22px}
 .lsum-q{font-size:20px;font-weight:900;margin:4px 0 8px}
 .lsum-q b{font-size:30px;color:#e8467c}
 .lterms{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
@@ -610,13 +664,13 @@ body.compact .lp.big{max-height:62vh;max-height:62dvh;max-width:none}
     <div><b>考えてみよう</b><ul class="list"><li>駅前・住宅地・工業地・観光地をどこに？</li><li>ごみ処理施設などのNIMBY施設は？</li><li>大雨のとき、どこが水につかる？</li></ul></div>
   </div>
   <p style="font-size:14px;color:#55607a">何を置けばいいか迷ったら「街の課題」。地理で学んだまとまりをつくると「マチラボアワード」がもらえます。完成したら「30年後へ」でニュースを見て答え合わせ。気に入った施設には「調べる」で理由メモを書いておこう。</p>
-  <p style="margin:0;font-size:11.5px;color:#55607a;text-align:right">マチラボ v0.8.1（プロトタイプ・2026年12月19日）　© 2026 あらじお蔵（新井貴之）</p>
+  <p style="margin:0;font-size:11.5px;color:#55607a;text-align:right">マチラボ v0.8.7（プロトタイプ・2026年12月19日）　© 2026 あらじお蔵（新井貴之）</p>
   <div class="row"><button class="btn sub" id="bReset">白紙からやり直す</button><button class="btn sub" id="bLoad">都市コードを読み込む</button><button class="btn sub" id="bGuide">はじめてガイド（1分）</button><button class="btn sub" id="bLearn">学習モード</button><button class="btn primary" id="bStart">はじめる</button></div>
 </div></div>
 <div class="modal" id="mLearn"><div class="card" style="max-width:860px">
   <h1>学習モード　～読んで学ぶ・見て学ぶ～</h1>
   <p style="margin:0 0 4px;font-size:14.5px;line-height:1.7">「次へ」を押すたびに、解説といっしょに街が自動でできあがっていきます。ところどころに<b style="color:#e8467c">予想問題（2択）</b>があります。答えを選んでから「答えを見る」を押そう。</p>
-  <p style="margin:0 0 10px;font-size:12.5px;color:#55607a">おすすめの順番は コース1 → 2 → 3 です。学習モードを終えると、白紙の自由モードになります（学習の前につくっていた街は「ひとつ前に戻す」で戻せます）。</p>
+  <p style="margin:0 0 10px;font-size:12.5px;color:#55607a">おすすめの順番は コース1 → 2 → 3 → 4 → 5 です。学習モードを終えると、白紙の自由モードになります（学習の前につくっていた街は「ひとつ前に戻す」で戻せます）。</p>
   <div class="lcourses" id="learnList"></div>
   <div class="row"><button class="btn sub" id="bLearnClose">閉じる</button></div>
 </div></div>
@@ -1649,14 +1703,14 @@ var LEARN = [
     lead: '地形のでき方と、人がその土地をどう使ってきたかを学びます。',
     terms: ['扇状地', '扇央', '台地', '自然堤防', '後背湿地', '三角州', '微高地', '観光資源'],
     steps: [
-      { t: 'この街の地形を見てみよう', p: 'この街には、山間部・扇状地・台地・自然堤防・後背湿地・三角州の6つの地形があります。地形によって、水の得やすさや水につかりやすさがちがいます。', more: '扇状地は川が山から平野に出るところに土砂を積もらせてできた地形、台地は周りより一段高く平らな土地、自然堤防は洪水のたびに川沿いに砂が積もってできた少し高い土地、後背湿地はその背後の低く湿った土地、三角州は河口に細かい土砂が積もってできた低い土地です。', hlT: 'FTLBD' },
-      { t: '扇状地の使い方', p: '扇状地の真ん中あたり（扇央）は、砂や礫（小石）が厚く積もっています。', q: { q: '扇央に向いている土地の使い方は？', a: ['水田', '果樹園'], ok: 1, why: '扇央は水はけがよく、水が地下にしみこんでしまうので、水田には向きません。そのかわり、果樹園や畑に使われてきました。' }, place: [[2, 4, 'orchard'], [2, 5, 'orchard']], more: '山梨県の甲府盆地では、扇状地の斜面にぶどうやももの果樹園が広がっています。扇状地の末端（扇端）では、地下を流れてきた水がわき出すため、昔から集落や水田がつくられてきました。' },
-      { t: '台地は畑に', p: '台地は周りより高く、川の水を引きにくい土地です。そのため、水田ではなく畑として使われることが多くありました。', place: [[3, 1, 'field'], [4, 1, 'field']], focus: [4, 1], more: '台地は水が得にくいため、開発がおくれた地域もありました。用水路が引かれたり、茶や野菜の畑として開かれたりしてきました（例：静岡県の牧之原台地の茶畑）。' },
-      { t: '昔の人はどこに住んだ？', p: '洪水が多かった時代、人々は住む場所を慎重に選びました。', q: { q: '昔から人が住んできたのは、どちらの土地？', a: ['自然堤防', '後背湿地'], ok: 0, why: '自然堤防は周りより少し高い微高地なので、洪水でも水につかりにくい土地です。古い集落や神社、街道は自然堤防の上にあることが多いです。' }, place: [[3, 8, 'house'], [4, 8, 'house'], [5, 8, 'shrine']], focus: [5, 8], more: '地形図で川沿いを見ると、集落が細長く連なっていることがあります。それが自然堤防の上の集落です。' },
-      { t: '後背湿地は水田に', p: '自然堤防の背後にある後背湿地は、低く湿った土地です。水が得やすいので、水田として使われてきました。', place: [[4, 6, 'paddy'], [4, 7, 'paddy']], focus: [4, 7], more: '後背湿地は浸水しやすい土地でもあります。水田は大雨のとき、一時的に水をためる役わりも果たします。' },
-      { t: '山の自然は観光資源', p: '山間部は住宅地や工場には向きませんが、温泉や自然が観光資源になります。', place: [[0, 4, 'ryokan'], [0, 5, 'camp']], focus: [0, 4], more: '山あいの温泉地やキャンプ場は、都市に住む人が休日を過ごす場所になっています。' },
-      { t: '台地に新しい住宅地', p: '高くて平らな台地は、水害の心配が小さく、建物を建てやすい土地です。都市が大きくなると、台地の上に新しい住宅地がつくられました。', place: [[4, 2, 'house'], [4, 3, 'house'], [5, 3, 'house']], focus: [4, 3], more: '台地は浸水の心配が小さい一方で、台地のふち（崖）では、がけ崩れに注意が必要です。' },
-      { t: '下水処理場の置き場所', p: '家庭から出た生活排水は、下水道の管を通って下水処理場に集められます。', q: { q: '下水処理場をつくるなら、どちらがよい？', a: ['山の上', '低地（川の近く）'], ok: 1, why: '下水は、管の中を低いほうへ自然に流れていきます。そのため下水処理場は、街の中で低い場所につくられ、きれいにした水を川や海に流します。ただし低い土地なので、浸水への備えも欠かせません。' }, place: [[7, 8, 'sewage']], more: '下水処理場は、多くの場合、川の下流や海の近くの低い土地にあります。そのため大雨で浸水することもあり、設備を高い位置に移すなどの対策が進められています。' },
+      { t: 'この街の地形を見てみよう', p: 'この街には、山間部・扇状地・台地・自然堤防・後背湿地・三角州の6つの地形があります。まず、6つの地形のボタンを押して、地図のどこにあるか確かめよう。', explore: 'MFTLBD', more: '地形によって、水の得やすさや、水につかりやすさがちがいます。この学習では、それぞれの地形を人がどう使ってきたかを見ていきます。', hlT: 'FTLBD' },
+      { t: '扇状地の使い方', tag: '扇央に果樹園', p: '扇状地の真ん中あたり（扇央）は、砂や礫（小石）が厚く積もっています。', q: { q: '扇央に向いている土地の使い方は？', a: ['水田', '果樹園'], ok: 1, why: '扇央は水はけがよく、水が地下にしみこんでしまうので、水田には向きません。そのかわり、果樹園や畑に使われてきました。' }, place: [[2, 4, 'orchard'], [2, 5, 'orchard']], sec: 'F', qa: [{ cells: [[2, 3], [2, 4], [2, 5], [2, 6]], t: '扇央はここ', at: [2, 4], c: 'n' }], more: '山梨県の甲府盆地では、扇状地の斜面にぶどうやももの果樹園が広がっています。扇状地の末端（扇端）では、地下を流れてきた水がわき出すため、昔から集落や水田がつくられてきました。' },
+      { t: '台地は畑に', tag: '台地に畑', p: '台地は周りより高く、川の水を引きにくい土地です。そのため、水田ではなく畑として使われることが多くありました。', place: [[3, 1, 'field'], [4, 1, 'field']], focus: [4, 1], sec: 'T', more: '台地は水が得にくいため、開発がおくれた地域もありました。用水路が引かれたり、茶や野菜の畑として開かれたりしてきました（例：静岡県の牧之原台地の茶畑）。' },
+      { t: '昔の人はどこに住んだ？', tag: '自然堤防に集落', p: '洪水が多かった時代、人々は住む場所を慎重に選びました。', q: { q: '昔から人が住んできたのは、どちらの土地？', a: ['自然堤防', '後背湿地'], ok: 0, why: '自然堤防は周りより少し高い微高地なので、洪水でも水につかりにくい土地です。古い集落や神社、街道は自然堤防の上にあることが多いです。' }, place: [[3, 8, 'house'], [4, 8, 'house'], [5, 8, 'shrine']], focus: [5, 8], sec: 'L', qa: [{ hlT: 'L', t: 'A 自然堤防', at: [3, 10], c: 'a' }, { hlT: 'B', t: 'B 後背湿地', at: [7, 3], c: 'b' }], more: '地形図で川沿いを見ると、集落が細長く連なっていることがあります。それが自然堤防の上の集落です。' },
+      { t: '後背湿地は水田に', tag: '後背湿地に水田', p: '自然堤防の背後にある後背湿地は、低く湿った土地です。水が得やすいので、水田として使われてきました。', place: [[4, 6, 'paddy'], [4, 7, 'paddy']], focus: [4, 7], sec: 'B', more: '後背湿地は浸水しやすい土地でもあります。水田は大雨のとき、一時的に水をためる役わりも果たします。' },
+      { t: '山の自然は観光資源', tag: '山あいに温泉・キャンプ場', p: '山間部は住宅地や工場には向きませんが、温泉や自然が観光資源になります。', place: [[0, 4, 'ryokan'], [0, 5, 'camp']], focus: [0, 4], sec: 'M', more: '山あいの温泉地やキャンプ場は、都市に住む人が休日を過ごす場所になっています。' },
+      { t: '台地に新しい住宅地', tag: '台地に新しい住宅地', p: '高くて平らな台地は、水害の心配が小さく、建物を建てやすい土地です。都市が大きくなると、台地の上に新しい住宅地がつくられました。', place: [[4, 2, 'house'], [4, 3, 'house'], [5, 3, 'house']], focus: [4, 3], sec: 'T', more: '台地は浸水の心配が小さい一方で、台地のふち（崖）では、がけ崩れに注意が必要です。' },
+      { t: '下水処理場の置き場所', tag: '低地に下水処理場', p: '家庭から出た生活排水は、下水道の管を通って下水処理場に集められます。', q: { q: '下水処理場をつくるなら、どちらがよい？', a: ['山の上', '低地（川の近く）'], ok: 1, why: '下水は、管の中を低いほうへ自然に流れていきます。そのため下水処理場は、街の中で低い場所につくられ、きれいにした水を川や海に流します。ただし低い土地なので、浸水への備えも欠かせません。' }, place: [[7, 8, 'sewage']], sec: 'D', qa: [{ hlT: 'M', t: 'A 山の上', at: [0, 8], c: 'a' }, { hlT: 'D', t: 'B 低地', at: [8, 9], c: 'b' }], more: '下水処理場は、多くの場合、川の下流や海の近くの低い土地にあります。そのため大雨で浸水することもあり、設備を高い位置に移すなどの対策が進められています。' },
       { end: true, t: '答え合わせ', p: '地形に合わせて土地を使った街ができました。「30年後へ」を押して、この街のようすを見てみよう。' }
     ]
   },
@@ -1665,13 +1719,18 @@ var LEARN = [
     lead: '土地の危なさを知り、災害に強い街づくりを学びます。',
     terms: ['ハザードマップ', '浸水想定区域', '土砂災害警戒区域', '台地', '自然堤防', '扇頂', '防災拠点', 'ハード対策', 'ソフト対策', '流域治水'],
     steps: [
-      { t: '危ない土地を見てみよう', p: '地図を「ハザード」表示にしました。オレンジは大雨で水につかるおそれがある土地、むらさきは土砂災害のおそれがある土地です。', more: 'ハザードマップは、市町村が洪水・土砂災害・津波などの危険をまとめた地図です。国土交通省の「重ねるハザードマップ」で、全国の危険を調べることができます。', layer: 'hazard' },
-      { t: '住宅地はどこに？', p: '住宅は、人が毎日寝起きする場所です。災害のときも安全な土地を選びたいですね。', q: { q: '住宅地にするなら、どちらの土地？', a: ['台地', '後背湿地'], ok: 0, why: '台地は周りより高く、水につかりにくい土地です。後背湿地は低く、大雨のときに水が集まりやすい浸水想定区域です。' }, place: [[3, 2, 'house'], [4, 2, 'house'], [4, 3, 'house'], [5, 2, 'house']], focus: [4, 3] },
-      { t: '自然堤防にも住宅', p: '川沿いの自然堤防も、周りより少し高い土地です。昔から集落がつくられてきました。', place: [[3, 8, 'house'], [4, 8, 'house']], focus: [4, 8], more: '自然堤防は「少し」高いだけなので、大きな洪水では水につかることもあります。ゲームでも浸水は「浅い」想定にしています。' },
-      { t: '防災拠点は高い場所に', p: '市役所や消防署は、災害のときに救助や支援の指令を出す防災拠点です。水につかりにくい台地に置きます。小学校も台地に置きました。小学校は避難所にもなります。', place: [[3, 4, 'cityhall'], [5, 3, 'fire'], [4, 4, 'school']], focus: [4, 4], more: '多くの市町村では、小学校や中学校の体育館が指定避難所になっています。' },
-      { t: '扇状地の土砂災害', p: '扇状地は、山から流れ出た土砂が積もってできた地形です。地図のむらさきの土地を見てみよう。', layer: 'hazard', hl: [[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [2, 2]], q: { q: '扇状地で、土石流の危険がより高いのは？', a: ['山に近い谷の出口（扇頂）', '平野に近い扇端'], ok: 0, why: '土石流は谷から勢いよく流れ出るので、谷の出口の近くほど危険です。ただし扇状地は、もともと土石流がくり返し積もってできた土地です。扇端も安全とは言い切れません。' }, more: '2014年8月20日の広島市の土砂災害では、山のふもとの住宅地で、土石流が流れ下った先の家々も大きな被害を受けました。どこに住んでも、ハザードマップで確かめることが大切です。地理院地図の「自然災害伝承碑」や「土地条件図」でも、土地の成り立ちを調べられます。' },
-      { t: '低地は水田のまま残す', p: '後背湿地を水田のまま残しておくと、大雨のとき、田んぼが水を一時的にためてくれます。', place: [[7, 2, 'paddy'], [7, 3, 'paddy']], focus: [7, 3], more: '水田の排水口を小さくして、雨水をゆっくり流す「田んぼダム」に取り組む地域もあります。新潟県などで取り組みが広がっています。' },
-      { t: '堤防を強くする（ハード対策）', p: '政策「堤防の強化・河川改修」を可決しました。堤防や河川改修のように、施設で災害を防ぐ対策をハード対策といいます。', pol: ['teibo'], more: '堤防で洪水の危険は下がりますが、想定を超える大雨では水があふれたり、堤防が切れたりすることがあります。危険はゼロにはなりません。' },
+      { t: '危ない土地を見てみよう', p: '地図を「ハザード」表示にしました。色は、災害のおそれがある土地を表しています。4つのボタンを押して、どんな危険がどこにあるか確かめよう。', exq: 'ボタンを押して、危険のある場所を確かめよう', explore: [
+        { k: 'f2', n: '深く水につかるおそれ', haz: 'f2', sec: 'B', d: '濃いオレンジの土地。後背湿地や三角州のように低い土地は、大雨で川があふれると水が集まり、深く水につかるおそれがあります。海に近い三角州では、高潮や津波にも注意が必要です。' },
+        { k: 'f1', n: '浅く水につかるおそれ', haz: 'f1', sec: 'L', d: 'うすいオレンジの土地。自然堤防は周りより少し高い微高地ですが、大きな洪水では浅く水につかることがあります。' },
+        { k: 'sl', n: '土砂災害のおそれ', haz: 'sl', sec: 'F', d: 'むらさきの土地。山の斜面や、山に近い扇状地（扇頂）は、大雨のときに土石流やがけ崩れが起きるおそれがあります。' },
+        { k: 'sf', n: '災害の心配が小さい土地', haz: 'sf', sec: 'T', d: '白っぽい土地。台地や、山から離れた扇状地は、浸水や土砂災害の心配が小さい土地です。ただし、危険がゼロというわけではありません。' }
+      ], more: 'ハザードマップは、市町村が洪水・土砂災害・津波などの危険をまとめた地図です。国土交通省の「重ねるハザードマップ」で、全国の危険を調べることができます。', layer: 'hazard' },
+      { t: '住宅地はどこに？', tag: '台地に住宅地', p: '住宅は、人が毎日寝起きする場所です。災害のときも安全な土地を選びたいですね。', q: { q: '住宅地にするなら、どちらの土地？', a: ['台地', '後背湿地'], ok: 0, why: '台地は周りより高く、水につかりにくい土地です。後背湿地は低く、大雨のときに水が集まりやすい浸水想定区域です。' }, place: [[3, 2, 'house'], [4, 2, 'house'], [4, 3, 'house'], [5, 2, 'house']], focus: [4, 3], sec: 'T', qa: [{ hlT: 'T', t: 'A 台地', at: [3, 1], c: 'a' }, { hlT: 'B', t: 'B 後背湿地', at: [7, 4], c: 'b' }] },
+      { t: '自然堤防にも住宅', tag: '自然堤防にも住宅', p: '川沿いの自然堤防も、周りより少し高い土地です。昔から集落がつくられてきました。', place: [[3, 8, 'house'], [4, 8, 'house']], focus: [4, 8], sec: 'L', more: '自然堤防は「少し」高いだけなので、大きな洪水では水につかることもあります。ゲームでも浸水は「浅い」想定にしています。' },
+      { t: '防災拠点は高い場所に', tag: '台地に防災拠点', p: '市役所や消防署は、災害のときに救助や支援の指令を出す防災拠点です。水につかりにくい台地に置きます。小学校も台地に置きました。小学校は避難所にもなります。', place: [[3, 4, 'cityhall'], [5, 3, 'fire'], [4, 4, 'school']], focus: [4, 4], sec: 'T', more: '多くの市町村では、小学校や中学校の体育館が指定避難所になっています。' },
+      { t: '扇状地の土砂災害', tag: '谷の出口（扇頂）に注意', tagAt: [1, 5], p: '扇状地は、山から流れ出た土砂が積もってできた地形です。地図のむらさきの土地を見てみよう。', layer: 'hazard', hl: [[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [2, 2]], sec: 'F', qa: [{ cells: [[1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [2, 2]], t: 'A 扇頂', at: [1, 4], c: 'a', up: true }, { cells: [[2, 3], [2, 4], [2, 5], [2, 6]], t: 'B 扇端', at: [2, 5], c: 'b', up: false }], q: { q: '扇状地で、土石流の危険がより高いのは？', a: ['山に近い谷の出口（扇頂）', '平野に近い扇端'], ok: 0, why: '土石流は谷から勢いよく流れ出るので、谷の出口の近くほど危険です。ただし扇状地は、もともと土石流がくり返し積もってできた土地です。扇端も安全とは言い切れません。' }, more: '2014年8月20日の広島市の土砂災害では、山のふもとの住宅地で、土石流が流れ下った先の家々も大きな被害を受けました。どこに住んでも、ハザードマップで確かめることが大切です。地理院地図の「自然災害伝承碑」や「土地条件図」でも、土地の成り立ちを調べられます。' },
+      { t: '低地は水田のまま残す', tag: '低地の水田が水をためる', p: '後背湿地を水田のまま残しておくと、大雨のとき、田んぼが水を一時的にためてくれます。', place: [[7, 2, 'paddy'], [7, 3, 'paddy']], focus: [7, 3], sec: 'B', more: '水田の排水口を小さくして、雨水をゆっくり流す「田んぼダム」に取り組む地域もあります。新潟県などで取り組みが広がっています。' },
+      { t: '堤防を強くする（ハード対策）', tag: '堤防を強化', tagAt: [4, 9], p: '政策「堤防の強化・河川改修」を可決しました。堤防や河川改修のように、施設で災害を防ぐ対策をハード対策といいます。', pol: ['teibo'], more: '堤防で洪水の危険は下がりますが、想定を超える大雨では水があふれたり、堤防が切れたりすることがあります。危険はゼロにはなりません。' },
       { t: '堤防の次の一手', p: '堤防を強くしました。でも、想定を超える大雨では、水があふれることもあります。', q: { q: '次にするなら、どちら？', a: ['堤防をさらに高くする', 'ハザードマップを配り、避難訓練をする'], ok: 1, why: '堤防（ハード）だけに頼らず、早めの避難（ソフト対策）で命を守ります。ハードとソフトを組み合わせ、流域全体で水害に備える考え方を「流域治水」といいます。' }, pol: ['hazard'], more: '国は2020年から「流域治水」の考え方を進めています。堤防やダムだけでなく、田んぼや公園に雨水をためることや、住む場所・避難のしかたの工夫も含まれます。' },
       { end: true, t: '答え合わせ', p: 'ハード対策とソフト対策を組み合わせた街ができました。「30年後へ」を押して、記録的な大雨のときにどうなったか見てみよう。' }
     ]
@@ -1682,14 +1741,51 @@ var LEARN = [
     terms: ['臨海工業地域', 'インターチェンジ', '物流センター', '内陸の工業', '原料指向型', '労働力', '緩衝緑地', '企業誘致'],
     steps: [
       { t: '交通と原料の場所を見てみよう', p: 'この街には、港・高速道路のインターチェンジ（IC）・駅、そして山があります。工場の立地には、原料や製品をどう運ぶかが大きく関係します。', hl: [[8, 10], [5, 0], [6, 6], [3, 3]], more: '工場の立地は、原料・製品の輸送費や、働く人（労働力）、市場（売る相手）との距離などによって決まります。' },
-      { t: '重い原料を使う工場', p: '鉄鋼や石油化学の工場は、鉄鉱石や石油などの重い原料を、海外から大量に輸入して使います。', q: { q: '鉄鋼や石油化学の工場を置くなら？', a: ['港のとなり', '駅のとなり'], ok: 0, why: '重い原料は船で運ぶのがいちばん安く、大量に運べます。そのため、港に面した海沿いに工場が集まり、臨海工業地域がつくられました。' }, place: [[8, 6, 'factory'], [8, 7, 'factory']], focus: [8, 7], more: '日本では、関東から九州北部にかけての太平洋ベルトに、臨海工業地域が連なっています。' },
-      { t: '物流センターの立地', p: '物流センターは、商品を集めて仕分けし、トラックで各地のお店や家に届ける施設です。', q: { q: '物流センターを置くなら？', a: ['ICの近く', '山の奥'], ok: 0, why: '高速道路のICの近くなら、トラックで遠くまで速く運べます。ネット通販が広がり、ICの近くに大きな物流センターが増えています。' }, place: [[5, 1, 'logistics']], more: '神奈川県の厚木市や海老名市など、東名高速道路や圏央道のIC周辺には、大型の物流施設が集まっています。' },
-      { t: 'ICの近くに工場も', p: '高速道路ができると、港から離れた内陸にも工場が建つようになりました。製品をトラックで運べるからです。', place: [[4, 1, 'factory']], focus: [4, 1], more: '電子部品や機械のように、軽くて値段の高い製品は、トラックや飛行機で運んでも採算がとれます。そのため、高速道路や空港の近くに工場が立地します。' },
-      { t: '原料のある場所の工場', p: 'セメントや製材の工場は、原料の石灰石や木材がとれる山の近くに建つことがあります。', place: [[2, 1, 'factory']], focus: [2, 1], more: '原料が重く、製品になると軽くなる工業は、原料の産地の近くに立地します（原料指向型）。埼玉県秩父市や山口県のセメント工業が例です。' },
-      { t: '働く人が住む街', p: '工場や物流センターには、たくさんの働き手が必要です。工場の近くに住宅とマンションを置きました。', place: [[2, 3, 'house'], [3, 2, 'house'], [4, 3, 'apartment'], [2, 4, 'apartment']], focus: [3, 2], more: '働く人（労働力）が集めやすいことも、工場の立地の条件の1つです。このゲームでも、働く人が足りないと工場は営業できません。' },
-      { t: '工場と住宅の間に', p: '工場の煙や音は、近くの住宅に届いてしまいます。高度経済成長期には、公害が大きな問題になりました。', q: { q: '工場と住宅の間に置くとよいのは？', a: ['公園（緑地）', 'ショッピングモール'], ok: 0, why: '工場と住宅の間に緑地をはさむと、煙や騒音、事故の影響をやわらげられます。これを緩衝緑地といいます。ただし、煙や音が完全になくなるわけではありません。' }, place: [[2, 2, 'park'], [3, 1, 'park']], focus: [3, 1], more: '公害の反省から、臨海工業地帯などで、工場と住宅地の間に緑地帯をつくる取り組みが進められました。' },
+      { t: '重い原料を使う工場', tag: '港のとなりに工場', p: '鉄鋼や石油化学の工場は、鉄鉱石や石油などの重い原料を、海外から大量に輸入して使います。', q: { q: '鉄鋼や石油化学の工場を置くなら？', a: ['港のとなり', '駅のとなり'], ok: 0, why: '重い原料は船で運ぶのがいちばん安く、大量に運べます。そのため、港に面した海沿いに工場が集まり、臨海工業地域がつくられました。' }, place: [[8, 6, 'factory'], [8, 7, 'factory']], focus: [8, 7], qa: [{ near: [8, 10], t: 'A 港のとなり', at: [8, 10], c: 'a' }, { near: [6, 6], t: 'B 駅のとなり', at: [6, 6], c: 'b', up: true }], more: '日本では、関東から九州北部にかけての太平洋ベルトに、臨海工業地域が連なっています。' },
+      { t: '物流センターの立地', tag: 'ICの近くに物流センター', tagAt: [5, 1], p: '物流センターは、商品を集めて仕分けし、トラックで各地のお店や家に届ける施設です。', q: { q: '物流センターを置くなら？', a: ['ICの近く', '山の奥'], ok: 0, why: '高速道路のICの近くなら、トラックで遠くまで速く運べます。ネット通販が広がり、ICの近くに大きな物流センターが増えています。' }, place: [[5, 1, 'logistics']], qa: [{ near: [5, 0], t: 'A ICの近く', at: [5, 0], c: 'a' }, { hlT: 'M', t: 'B 山の奥', at: [0, 8], c: 'b' }], more: '神奈川県の厚木市や海老名市など、東名高速道路や圏央道のIC周辺には、大型の物流施設が集まっています。' },
+      { t: 'ICの近くに工場も', tag: 'ICの近くに工場', p: '高速道路ができると、港から離れた内陸にも工場が建つようになりました。製品をトラックで運べるからです。', place: [[4, 1, 'factory']], focus: [4, 1], more: '電子部品や機械のように、軽くて値段の高い製品は、トラックや飛行機で運んでも採算がとれます。そのため、高速道路や空港の近くに工場が立地します。' },
+      { t: '原料のある場所の工場', tag: '山のそばに工場', p: 'セメントや製材の工場は、原料の石灰石や木材がとれる山の近くに建つことがあります。', place: [[2, 1, 'factory']], focus: [2, 1], sec: 'M', more: '原料が重く、製品になると軽くなる工業は、原料の産地の近くに立地します（原料指向型）。埼玉県秩父市や山口県のセメント工業が例です。' },
+      { t: '働く人が住む街', tag: '働く人の住宅', p: '工場や物流センターには、たくさんの働き手が必要です。工場の近くに住宅とマンションを置きました。', place: [[2, 3, 'house'], [3, 2, 'house'], [4, 3, 'apartment'], [2, 4, 'apartment']], focus: [3, 2], more: '働く人（労働力）が集めやすいことも、工場の立地の条件の1つです。このゲームでも、働く人が足りないと工場は営業できません。' },
+      { t: '工場と住宅の間に', tag: '緩衝緑地', p: '工場の煙や音は、近くの住宅に届いてしまいます。高度経済成長期には、公害が大きな問題になりました。', q: { q: '工場と住宅の間に置くとよいのは？', a: ['公園（緑地）', 'ショッピングモール'], ok: 0, why: '工場と住宅の間に緑地をはさむと、煙や騒音、事故の影響をやわらげられます。これを緩衝緑地といいます。ただし、煙や音が完全になくなるわけではありません。' }, place: [[2, 2, 'park'], [3, 1, 'park']], focus: [3, 1], qa: [{ cells: [[2, 2], [3, 1]], t: 'ここに何を置く？', at: [3, 1], c: 'n' }], more: '公害の反省から、臨海工業地帯などで、工場と住宅地の間に緑地帯をつくる取り組みが進められました。' },
       { t: '会社を呼び込む', p: '政策「企業誘致条例」を可決しました。税金を減らしたり補助金を出したりして、工場や物流の会社を呼び込みます。', pol: ['kigyo'], more: '働く場所と税収が増える一方で、環境への配慮も必要になります。' },
       { end: true, t: '答え合わせ', p: '交通・原料・働き手を考えて工場を置いた街ができました。「30年後へ」を押して、この街のようすを見てみよう。' }
+    ]
+  }
+  ,
+  {
+    id: 'toshi', name: '都市の内部構造', icon: 'office', color: '#1c7ed6',
+    lead: 'CBD・官公庁地区・工業地区・住宅地区など、都市の中の地区の分かれ方を学びます。',
+    terms: ['CBD（中心業務地区）', '昼間人口', '中心商店街', '官公庁地区', '臨海工業地域', '物流センター', '住宅地区', 'ニュータウン', 'ドーナツ化現象', 'ジェントリフィケーション', 'ヒートアイランド現象'],
+    news: ['cbd_highrise', 'gentrification', 'donut', 'old_town', 'heat_island'],
+    steps: [
+      { t: '都市の中心はどこ？', p: '大きな都市の中には、役わりのちがう「地区」があります。地区の分かれ方を考えるときの手がかりは、交通です。地図の大型駅・小型駅・高速道路のIC・港を見てみよう。', hl: [[6, 6], [3, 3], [5, 0], [8, 10]], tag: '交通の結節点（大型駅）', tagAt: [6, 6], more: '鉄道や道路が集まり、人や物が乗りかえる場所を交通の結節点といいます。大きな駅のまわりは、市の内外から人が集まりやすい場所です。' },
+      { t: 'オフィスが集まる場所', p: '会社のオフィスや銀行は、たくさんの人が通勤し、取引先とも行き来します。', q: { q: '会社のオフィスが集まるのは、どちら？', a: ['大型駅のまわり', '高速道路ICの近く'], ok: 0, why: '大型駅のまわりは、市の内外から通勤しやすく、取引先とも会いやすい場所です。オフィスや銀行が集まった地区を、CBD（中心業務地区）といいます。' }, place: [[5, 5, 'office'], [5, 4, 'office'], [4, 5, 'office']], focus: [5, 5], tag: 'CBD（中心業務地区）', qa: [{ near: [6, 6], t: 'A 大型駅のまわり', at: [6, 6], c: 'a' }, { near: [5, 0], t: 'B ICの近く', at: [5, 0], c: 'b' }], more: 'CBDは地価が高いため、土地を有効に使える高層ビルが建ち並びます。昼間は通勤する人で人口がふくらみ、夜は人が少なくなります（昼間人口が夜間人口より多い）。東京の丸の内・大手町などが例です。' },
+      { t: '駅前の商業地区', p: '大型駅の前には、デパートやレストラン、映画館、本屋などが集まり、中心商店街ができます。遠くからも買い物客が来るからです。', place: [[6, 5, 'dept'], [6, 7, 'restaurant'], [7, 6, 'cinema'], [7, 5, 'book']], focus: [6, 5], tag: '駅前の中心商店街', more: '駅前の中心部は、川がつくった低い土地に広がっていることも多くあります。吹き出しのように、大雨のときの浸水への備えも大切です。' },
+      { t: '役所はどこに置く？', p: '市役所・税務署・法務局などの役所には、住民が手続きに訪れます。', q: { q: '役所の置き方として、便利なのはどちら？', a: ['1か所にまとめて置く', '街のあちこちに分けて置く'], ok: 0, why: '役所が1か所に集まっていると、住民は手続きをまとめて済ませられ、役所どうしの連絡もしやすくなります。このような地区を官公庁地区といいます。' }, place: [[4, 4, 'cityhall'], [4, 3, 'taxoffice'], [3, 4, 'legal']], focus: [4, 4], tag: '官公庁地区', more: '東京の霞が関には、国の省庁が集まっています。多くの都市では、交通の便がよいCBDの近くに官公庁地区があります。' },
+      { t: '港の近くの工業地区', p: '港のとなりには、重い原料を船で運び込む工場が集まり、工業地区ができます。都市の中心から離れた海沿いです。', place: [[8, 6, 'factory'], [8, 7, 'factory']], focus: [8, 7], tag: '臨海工業地区', more: '工場は広い土地が必要で、煙や音も出るため、住宅地や都心からは離れた場所に集まります。くわしくは「工業・物流」コースで学べます。' },
+      { t: 'ICの近くの物流地区', p: '高速道路のICの近くには、物流センターが集まります。商品をトラックで各地のお店や家に届けるのに便利だからです。', place: [[6, 0, 'logistics'], [6, 1, 'logistics']], focus: [6, 1], tag: '物流センターの集積', more: 'ネット通販が広がり、郊外のIC周辺に大型の物流施設が増えています。' },
+      { t: '都心の周りの住宅地', p: 'CBDや商業地区の周りには、住宅地が広がります。都心に近い場所は地価が高いので、高層のマンションが多く建ちます。', place: [[4, 2, 'apartment'], [5, 3, 'apartment']], focus: [5, 3], tag: '都心に近い住宅地区', more: '都心に近く地価が高い場所ほど、土地を有効に使うために建物が高層化します。都心から離れるほど、戸建て住宅が多くなります。' },
+      { t: '郊外のニュータウン', p: '都市の人口が増えた時代には、都心から離れた郊外の台地や丘陵に、大きな住宅地（ニュータウン）がつくられました。同じ時期に、同じ世代の家族がいっせいに入居しました。', place: [[3, 0, 'house'], [4, 0, 'house'], [4, 1, 'house'], [2, 6, 'house']], focus: [4, 1], tag: '郊外のニュータウン', more: '大阪府の千里ニュータウン（1962年にまちびらき）や、東京都の多摩ニュータウン（1971年に入居開始）が知られています。都心の人口が減って郊外の人口が増える現象を、ドーナツ化現象といいます。' },
+      { t: 'ニュータウンの30年後', p: 'ニュータウンには、同じ時期に、子育て中の同じ世代の家族がまとまって入居しました。', q: { q: '30年後のニュータウンで起こりやすいのは、どちら？', a: ['住民がいっせいに高齢になる', '子どもがどんどん増え続ける'], ok: 0, why: '同じ世代がいっせいに年をとるので、数十年後には住民の多くが高齢者になります。子どもたちは独立して家を出ていき、空き家が増えることもあります。これを「オールドタウン化」とよぶことがあります。' }, qa: [{ cells: [[3, 0], [4, 0], [4, 1], [2, 6]], t: '30年後は？', at: [4, 1], c: 'n' }], more: '高齢化が進んだニュータウンでは、建てかえや若い世代の呼びこみ、坂道や買い物の不便さへの対策が課題になっています。' },
+      { end: true, t: '答え合わせ', p: '役わりのちがう地区が分かれて並ぶ街ができました。「30年後へ」を押して、都市の中心と郊外がどう変わったか見てみよう。' }
+    ]
+  }
+  ,
+  {
+    id: 'kankyo', name: '環境問題', icon: 'solar', color: '#0ca678',
+    lead: '公害・NIMBY・山地開発など、街づくりと環境の関係を学びます。',
+    terms: ['公害', '四大公害病', '公害防止条例', 'NIMBY', '下水道', '山地開発', 'メガソーラー', '緑のダム', '再生可能エネルギー', 'ソーラーシェアリング'],
+    news: ['kogai', 'incinerator_pool', 'river_clean', 'solar_trouble', 'forest_water', 'solar_sharing'],
+    steps: [
+      { t: '環境問題を考えよう', p: '街が大きくなると、工場の煙、ごみや下水、山の開発など、環境への影響も大きくなります。このコースでは、公害・NIMBY・山地開発の3つを考えます。', hl: [[0, 3], [0, 4], [0, 5], [0, 6], [0, 7]], tag: '山林（森林）', tagAt: [0, 5], more: '環境問題は、地域の住民の健康や暮らしに関わる問題と、地球温暖化のように世界全体に関わる問題があります。街づくりでは、その両方を考える必要があります。' },
+      { t: '工場のとなりに住宅があると', p: '港の近くに工場を建て、そのすぐとなりに住宅を置きました。吹き出しを見てみよう。', place: [[8, 6, 'factory'], [8, 5, 'house'], [8, 4, 'house']], focus: [8, 5], tag: '工場のとなりの住宅', more: '高度経済成長期の日本では、工場の煙や排水が原因で、住民の健康がおかされる公害が各地で起こりました。水俣病（熊本県）、新潟水俣病、イタイイタイ病（富山県）、四日市ぜんそく（三重県）は四大公害病とよばれます。' },
+      { t: '公害を減らすには', p: '工場の煙や音に、住民から苦情が出ています。市として、どんな政策を進めればよいでしょう。', q: { q: '公害を減らすために進める政策は、どちら？', a: ['公害防止条例', '企業誘致条例'], ok: 0, why: '公害防止条例で、工場が出す煙や排水、騒音に基準を決めて規制します。企業誘致条例は会社を呼び込むための政策で、公害は減りません。' }, pol: ['kogai'], tagAt: [8, 6], tag: '公害防止条例', more: '国は1967年に公害対策基本法をつくり、1971年に環境庁（いまの環境省）を置きました。自治体も、公害防止条例や、企業と結ぶ公害防止協定（1964年の横浜市が先がけとされる）で規制を進めました。' },
+      { t: 'ごみ処理施設をどこに？', p: 'ごみ処理施設は、街の生活に欠かせません。でも、においやごみ収集車の出入りがあるため、「自分の家の近くには来てほしくない」と思われがちです。', q: { q: 'ごみ処理施設を置くなら、どちら？', a: ['住宅地のとなり', '住宅地から離れた場所'], ok: 1, why: '住宅地から離れた場所に置くと、においや車の出入りの影響が小さくなり、住民の反対も少なくなります。必要だけれど近くには来てほしくない施設を、NIMBY（ニンビー）施設といいます。' }, place: [[7, 10, 'incinerator']], focus: [7, 10], tag: 'ごみ処理施設', qa: [{ near: [8, 5], t: 'A 住宅地のとなり', at: [8, 5], c: 'a' }, { cells: [[7, 10], [7, 11], [6, 10], [6, 11]], t: 'B 住宅から離れた場所', at: [7, 10], c: 'b' }], more: 'NIMBYは「Not In My Back Yard（わたしの裏庭にはいらない）」の略です。施設をつくるときは、住民説明会などで話し合い、ごみを燃やす熱を温水プールや発電に生かすなど、地域に役立つ工夫もされています。' },
+      { t: '下水処理場で川をきれいに', p: '下水処理場も、住宅から離れた川の近くに置きました。家庭や工場から出た汚れた水をきれいにしてから、川に流します。', place: [[6, 10, 'sewage']], focus: [6, 10], tag: '下水処理場', more: '下水道が整う前は、生活排水がそのまま川に流れ、川がひどく汚れた時代がありました。下水道の整備が進むと、川の水質がよくなり、魚が戻ってきた川もあります。' },
+      { t: '山の斜面の開発', p: '電気を太陽光でつくるメガソーラーは、二酸化炭素を出さない再生可能エネルギーです。広い土地が必要なため、山の斜面の森を切りひらいてつくられることもあります。', q: { q: '山の斜面のメガソーラーに、反対する住民がいるのはなぜ？', a: ['森林が減り、土砂災害や景観の悪化が心配だから', '電気が使えなくなるから'], ok: 0, why: '森林を切りひらくと、大雨のときに土砂が流れ出しやすくなり、山の景色も変わってしまいます。環境によいはずの発電が、別の環境問題を生むことがあるのです。' }, place: [[0, 6, 'solar']], focus: [0, 6], tag: '山の斜面のメガソーラー', qa: [{ hlT: 'M', t: '山の斜面', at: [0, 4], c: 'n' }], more: 'ゴルフ場やスキー場、宅地の開発でも、山の森林が切りひらかれてきました。最近は、山の斜面へのメガソーラーの設置を、条例で制限する自治体も増えています。' },
+      { t: '残した山林のはたらき', p: 'この街では、山林の多くを開発せずに残しています。森林は雨水をたくわえて少しずつ川に流すので、「緑のダム」とよばれます。', hl: [[0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 7], [0, 8]], tag: '残した山林（緑のダム）', tagAt: [0, 3], more: '森林には、土砂くずれを防ぐ、二酸化炭素を吸収する、生き物のすみかになるといったはたらきもあります。森林を守るには、木を育てて手入れをする林業の担い手も必要です。' },
+      { t: '平地の再生可能エネルギー', p: 'メガソーラーは、山を切りひらかなくても、平らな台地につくることができます。畑のとなりや上にパネルを置き、農業と発電を両立させる取り組みもあります。', place: [[3, 1, 'field'], [4, 1, 'solar']], focus: [4, 1], tag: '畑とメガソーラー', more: '畑の上に間をあけてソーラーパネルを並べ、作物を育てながら発電することを、ソーラーシェアリング（営農型太陽光発電）といいます。' },
+      { end: true, t: '答え合わせ', p: '公害・NIMBY・山地開発を考えた街ができました。「30年後へ」を押して、環境がどう変わったか見てみよう。' }
     ]
   }
 ];
@@ -1935,6 +2031,7 @@ var LEARN = [
   // ---------- 学習モード（v0.8） ----------
   var L = null, lPrevJ = null, lBig = false, LTN = { M: '山間部', F: '扇状地', T: '台地', L: '自然堤防', B: '後背湿地', D: '三角州' };
   try { lBig = localStorage.getItem('machilabo-lbig') === '1'; } catch (e) {}
+  var EXD = { M: '山が連なる土地。斜面が急で、住宅や工場には向かないが、森林・温泉・キャンプなど自然を生かした使い方ができる。', F: '川が山から平野に出るところに、運んできた砂や礫（小石）が扇形に積もった地形。山側から扇頂・扇央・扇端と呼ぶ。扇央は水はけがよく、果樹園や畑に使われる。', T: '周りより一段高く、平らな土地。水害の心配が小さく地盤もよいので、住宅地や畑に使われる。川の水を引きにくく、昔は開発がおくれた所もある。', L: '洪水のたびに川沿いに砂が積もってできた、周りより少し高い土地（微高地）。水につかりにくいので、昔から集落や畑、街道がつくられてきた。', B: '自然堤防の背後にある、低く湿った土地。水が得やすく水田に使われるが、大雨のときは水が集まりやすい。', D: '川が運んだ細かい土砂が河口に積もってできた、低く平らな土地。港や工場に使われるが、地盤がやわらかく、浸水や高潮のおそれがある。' };
   function lClone(x) { return JSON.parse(JSON.stringify(x)); }
   function lAwIds() { return G.badges(S).map(function (a) { return a.id; }); }
   function setLayer(v) { layer = v; document.querySelectorAll('#bLayer [data-l]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === layer); }); $('bLayer').setAttribute('aria-checked', layer === 'hazard'); }
@@ -1952,34 +2049,65 @@ var LEARN = [
   function startLearn(ci) {
     show('mLearn', false); show('mLsum', false);
     if (!L) { var had = Object.keys(S.place).length > 0 || (S.pol || []).length > 0; L = { had: had }; if (had) { snapshot(); lPrevJ = hist[hist.length - 1]; } else lPrevJ = null; }
-    L.c = ci; L.snaps = []; L.ans = {}; L.rev = {}; L.seen = {};
+    L.c = ci; L.snaps = []; L.ans = {}; L.rev = {}; L.seen = {}; L.gain = {}; L.ex = {}; L.exSel = null;
     sel = null; tool = 'inspect'; msg('');
     document.body.classList.add('learning'); $('lp').hidden = false; $('lp').classList.toggle('big', lBig); $('lpBig').setAttribute('aria-pressed', lBig);
     lStep(0);
     window.scrollTo(0, 0);
+    setTimeout(function () { window.scrollTo(0, 0); }, 50);
   }
   function lApply(st) {
     (st.place || []).forEach(function (p) { G.place(S, p[0], p[1], p[2]); });
     (st.pol || []).forEach(function (id) { G.polDo(S, id); });
   }
+  function lExItems(st) {
+    if (typeof st.explore === 'string') return st.explore.split('').map(function (ch) { return { k: ch, n: LTN[ch], hlT: ch, sec: ch, d: EXD[ch] }; });
+    return st.explore || [];
+  }
+  function lHaz(h, r, c) { var f = G.flood(r, c), sl = G.slide(r, c); return h === 'f2' ? f === 2 : h === 'f1' ? f === 1 : h === 'sl' ? sl && !f : h === 'sf' ? !f && !sl && 'TF'.indexOf(G.t(r, c)) >= 0 : false; }
+  function lCells(spec) {
+    var out = [];
+    if (spec.haz) for (var r3 = 0; r3 < G.ROWS; r3++) for (var c3 = 0; c3 < G.COLS; c3++) if (lHaz(spec.haz, r3, c3) && !G.FIXED[G.key(r3, c3)] && !G.BLOCK[G.key(r3, c3)]) out.push([r3, c3]);
+    if (spec.hlT) for (var r = 0; r < G.ROWS; r++) for (var c = 0; c < G.COLS; c++) if (spec.hlT.indexOf(G.t(r, c)) >= 0 && !G.FIXED[G.key(r, c)] && !G.BLOCK[G.key(r, c)]) out.push([r, c]);
+    if (spec.near) for (var r2 = 0; r2 < G.ROWS; r2++) for (var c2 = 0; c2 < G.COLS; c2++) if (G.dist([r2, c2], spec.near) === 1 && !G.FIXED[G.key(r2, c2)] && !G.BLOCK[G.key(r2, c2)] && G.t(r2, c2) !== 'S' && G.t(r2, c2) !== 'R') out.push([r2, c2]);
+    (spec.cells || []).forEach(function (q) { out.push(q); });
+    return out;
+  }
   function lStep(i) {
-    var C = LEARN[L.c], st = C.steps[i]; L.i = i;
+    var C = LEARN[L.c], st = C.steps[i]; L.i = i; L.tok = (L.tok || 0) + 1; var tok = L.tok;
     S = i && L.snaps[i - 1] ? lClone(L.snaps[i - 1]) : G.newGame();
-    var shown = !st.q || !!L.rev[i], fresh = shown && !L.seen[i], gained = [];
+    var shown = !st.q || !!L.rev[i], fresh = shown && !L.seen[i], gained = [], anim = false, S0 = null;
     if (shown) {
-      var b0 = lAwIds(); lApply(st); L.snaps[i] = lClone(S); L.seen[i] = 1;
+      var b0 = lAwIds(); S0 = lClone(S); lApply(st); L.snaps[i] = lClone(S); L.seen[i] = 1;
       gained = lAwIds().filter(function (id) { return b0.indexOf(id) < 0; });
+      if (fresh) L.gain[i] = gained.length ? gained : null;
+      anim = fresh && st.place && st.place.length > 0;
+      if (anim) { S = S0; (st.pol || []).forEach(function (id) { G.polDo(S, id); }); }
     } else L.snaps.length = i;
     S.aw = lAwIds();
     setLayer(st.layer || C.layer || 'terrain');
-    watchSkip = true; render(); lDraw(st, shown); lPanel(st, shown);
-    var b = document.querySelector('.bubble'); if (b) b.remove();
-    if (shown && (st.focus || (st.place && st.place.length))) {
-      var fp = st.focus || st.place[st.place.length - 1];
-      setTimeout(function () { if (L && L.i === i) { bubble(G.key(fp[0], fp[1]), G.judge(S, fp[0], fp[1])); clearTimeout(bubbleTimer); } }, fresh ? 350 : 60);
+    watchSkip = true; render(); lDraw(st, shown && !anim); lPanel(st, shown, fresh);
+    var b = document.querySelector('.bubble'); if (b) b.remove(); var vo = document.querySelector('.voice'); if (vo) vo.remove();
+    function finish() {
+      if (!L || L.tok !== tok) return;
+      S = lClone(L.snaps[i]); S.aw = lAwIds(); watchSkip = true; render(); lDraw(st, true);
+      if (st.focus || (st.place && st.place.length)) { var fp = st.focus || st.place[st.place.length - 1]; bubble(G.key(fp[0], fp[1]), G.judge(S, fp[0], fp[1])); clearTimeout(bubbleTimer); }
     }
-    if (fresh && gained.length) setTimeout(function () { if (!L || L.i !== i) return; toast(gained.map(function (id) { var a = G.AWARDS.filter(function (x) { return x.id === id; })[0]; return '<b>🏆 アワード「' + a.name + '」獲得！</b>'; }).join('<br>'), 'gold', 4200); }, 700);
-    if (fresh && st.pol) setTimeout(function () { if (!L || L.i !== i) return; toast('<b>政策「' + st.pol.map(function (id) { return G.POLD[id].name; }).join('」「') + '」を可決しました</b>', 'green', 3600); }, gained.length ? 4800 : 300);
+    if (anim) {
+      st.place.forEach(function (pl, k) {
+        setTimeout(function () {
+          if (!L || L.tok !== tok) return;
+          G.place(S, pl[0], pl[1], pl[2]); S.aw = lAwIds(); watchSkip = true; render(); lDraw(st, false); lDrop(pl[0], pl[1]);
+          if (k === st.place.length - 1) setTimeout(finish, 520);
+        }, 250 + k * 480);
+      });
+    } else if (shown && (st.focus || (st.place && st.place.length))) setTimeout(finish, 60);
+  }
+  function lDrop(r, c) {
+    var p = center(r, c), x = String(p[0] - 31), y = String(p[1] - 40);
+    $('gIcons').querySelectorAll('use').forEach(function (u) { if (u.getAttribute('x') === x && u.getAttribute('y') === y) u.classList.add('ldrop'); });
+    var g = $('gLearn'), rp = el('ellipse', { cx: p[0], cy: p[1] + 8, rx: 10, ry: 5, 'class': 'lripple' }, g);
+    setTimeout(function () { if (rp.parentNode) rp.remove(); }, 700);
   }
   function lRep(letter) {
     var cells = []; for (var r = 0; r < G.ROWS; r++) for (var c = 0; c < G.COLS; c++) if (G.t(r, c) === letter && !G.FIXED[G.key(r, c)]) cells.push([r, c]);
@@ -1988,22 +2116,45 @@ var LEARN = [
     cells.sort(function (a, b) { var p = center(a[0], a[1]), q = center(b[0], b[1]); return (p[0] - cx) * (p[0] - cx) + (p[1] - cy) * (p[1] - cy) - ((q[0] - cx) * (q[0] - cx) + (q[1] - cy) * (q[1] - cy)); });
     return cells[0];
   }
+  function lFill(g, cells, cls) { cells.forEach(function (q) { var p = center(q[0], q[1]); el('polygon', { points: hexPts(p[0], p[1], 0.96), 'class': 'lfill ' + cls }, g); }); }
   function lDraw(st, shown) {
     var g = $('gLearn'); g.innerHTML = '';
-    (st.hl || []).forEach(function (q) { var p = center(q[0], q[1]); el('polygon', { points: hexPts(p[0], p[1], 0.98), 'class': 'lhl' }, g); });
+    if (st.explore && L.exSel) { var xi = lExItems(st).filter(function (x) { return x.k === L.exSel; })[0]; if (xi) lFill(g, lCells(xi), 'n'); }
+    if (st.q && !L.rev[L.i] && st.qa) st.qa.forEach(function (o) { lFill(g, lCells(o), o.c || 'n'); });
+    if (shown || !st.q) (st.hl || []).forEach(function (q) { var p = center(q[0], q[1]); el('polygon', { points: hexPts(p[0], p[1], 0.98), 'class': 'lhl' }, g); });
     if (shown) (st.place || []).forEach(function (q) { var p = center(q[0], q[1]); el('polygon', { points: hexPts(p[0], p[1], 0.98), 'class': 'lhl put' }, g); });
     if (st.hlT) ('M' + st.hlT).split('').forEach(function (ch) {
       var q = lRep(ch); if (!q) return; var p = center(q[0], q[1]), w = 16 + LTN[ch].length * 15;
-      var tg = el('g', { 'class': 'ltag' }, g); el('rect', { x: p[0] - w / 2, y: p[1] - 12, width: w, height: 24, rx: 12 }, tg);
+      var tg = el('g', { 'class': 'ltag' + (st.explore && L.exSel === ch ? ' on' : '') }, g); el('rect', { x: p[0] - w / 2, y: p[1] - 12, width: w, height: 24, rx: 12 }, tg);
       var tx = el('text', { x: p[0], y: p[1] + 5.5, 'text-anchor': 'middle' }, tg); tx.textContent = LTN[ch];
     });
+    if (st.q && !L.rev[L.i] && st.qa) st.qa.forEach(function (o) { if (o.at) lTag(g, o.at, o.t, o.c || 'n', o.up); });
+    var tp = st.tagAt || st.focus || (st.place && st.place[st.place.length - 1]) || (st.hl && st.hl[0]);
+    if (st.tag && tp && shown) lTag(g, tp, st.tag);
+  }
+  function lTag(g, q, text, cls, forceUp) {
+    var p = center(q[0], q[1]), up = forceUp != null ? forceUp : q[0] >= 7, fs = 18, w = 26 + text.length * fs, h = 34;
+    var x = Math.max(6, Math.min(700 - 6 - w, p[0] - w / 2)), y = up ? p[1] - 30 - 14 - h : p[1] + 30 + 14;
+    var tg = el('g', { 'class': 'ltagx' + (up ? ' up' : '') + (cls ? ' c-' + cls : '') }, g), ax = p[0], ay = up ? p[1] - 30 - 2 : p[1] + 30 + 2;
+    el('polygon', { points: up ? [ax - 10, y + h - 1, ax + 10, y + h - 1, ax, ay].join(',') : [ax - 10, y + 1, ax + 10, y + 1, ax, ay].join(','), 'class': 'ltagx-ar' }, tg);
+    el('rect', { x: x, y: y, width: w, height: h, rx: 17 }, tg);
+    var tx = el('text', { x: x + w / 2, y: y + h / 2 + fs * 0.36, 'text-anchor': 'middle', 'font-size': fs }, tg); tx.textContent = text;
   }
   function lQno(i) { var n = 0, st = LEARN[L.c].steps; for (var k = 0; k <= i; k++) if (st[k].q) n++; return n; }
-  function lPanel(st, shown) {
+  function lPanel(st, shown, fresh) {
     var C = LEARN[L.c], n = C.steps.length, i = L.i, h = '';
     $('lpHead').innerHTML = '<span class="lpc" style="background:' + C.color + '">学習モード：' + esc(C.name) + '</span><span class="lps">' + (i + 1) + ' / ' + n + '</span>';
     $('lpDots').innerHTML = C.steps.map(function (x, k) { return '<i class="' + (k < i ? 'done' : k === i ? 'now' : '') + (x.q ? ' q' : '') + '"></i>'; }).join('');
-    h += '<h2>' + (st.q ? '<span class="qtag">予想' + lQno(i) + '</span>' : '') + esc(st.t) + '</h2><p>' + esc(st.p) + '</p>';
+    var nt = '';
+    if (shown && st.pol) nt += '<div class="lnote pol' + (fresh ? ' pop' : '') + '">🏛 政策「' + st.pol.map(function (id) { return esc(G.POLD[id].name); }).join('」「') + '」を可決しました</div>';
+    if (shown && L.gain[i]) nt += L.gain[i].map(function (id) { var a = G.AWARDS.filter(function (x) { return x.id === id; })[0]; return '<div class="lnote aw' + (fresh ? ' pop' : '') + '">🏆 アワード「' + esc(a.name) + '」獲得！</div>'; }).join('');
+    h += '<h2>' + (st.q ? '<span class="qtag">予想' + lQno(i) + '</span>' : '') + esc(st.t) + '</h2>' + nt + '<p>' + esc(st.p) + '</p>';
+    if (st.explore) {
+      var xs = lExItems(st), nv = xs.filter(function (x) { return L.ex[x.k]; }).length, cur = xs.filter(function (x) { return x.k === L.exSel; })[0];
+      h += '<div class="lex"><b class="lexq">' + esc(st.exq || 'ボタンを押して、地図で場所を確かめよう') + '（' + nv + ' / ' + xs.length + '）</b><div class="lexb' + (xs.length === 4 ? ' g2' : '') + '">' + xs.map(function (x) { return '<button class="lexbtn' + (L.exSel === x.k ? ' on' : '') + (L.ex[x.k] ? ' done' : '') + '" data-ex="' + x.k + '">' + (L.ex[x.k] ? '✓ ' : '') + esc(x.n) + '</button>'; }).join('') + '</div>';
+      if (cur) h += '<div class="lexd"><b>' + esc(cur.n) + '</b><p>' + esc(cur.d) + '</p>' + (cur.sec ? sectionHtml(cur.sec) : '') + '</div>';
+      h += '</div>';
+    }
     if (st.q) {
       var a = L.ans[i];
       h += '<div class="lq"><b class="lqq">' + esc(st.q.q) + '</b><div class="lqa">' + st.q.a.map(function (t, k) {
@@ -2014,24 +2165,39 @@ var LEARN = [
       else h += '<div class="lres ' + (a === st.q.ok ? 'l-ok">' + '<b>⭕ 正解！</b>' : 'l-ng">' + '<b>正解は ' + 'AB'[st.q.ok] + '「' + esc(st.q.a[st.q.ok]) + '」</b>') + esc(st.q.why) + '</div>';
       h += '</div>';
     }
+    if (st.sec) h += '<div class="lsec">' + sectionHtml(shown ? st.sec : 'X') + '</div>';
     if (st.more && shown) h += '<div class="lmore"><b>くわしい解説</b><p>' + esc(st.more) + '</p></div>';
-    if (st.end) h += '<button class="btn primary big" id="lFuture"><span class="fx">▶</span>30年後へ<small>答え合わせ</small></button>';
     $('lpBody').innerHTML = h; $('lpBody').scrollTop = 0;
     $('lpBack').disabled = i === 0;
-    $('lpNext').disabled = !shown || !!st.end;
-    $('lpNext').textContent = st.end ? '次へ ▶' : (st.q && !shown ? '答えを見てから次へ' : '次へ ▶');
+    var exLeft = st.explore ? lExItems(st).filter(function (x) { return !L.ex[x.k]; }).length : 0;
+    $('lpNext').disabled = !shown || exLeft > 0;
+    $('lpNext').classList.toggle('fut', !!st.end);
+    $('lpNext').textContent = st.end ? '30年後へ ▶' : (st.q && !shown ? '答えを見てから次へ' : exLeft ? 'あと' + exLeft + (typeof st.explore === 'string' ? 'つの地形' : 'つ') : '次へ ▶');
   }
   $('lp').addEventListener('click', function (e) {
     if (!L) return;
     var st = LEARN[L.c].steps[L.i], o = e.target.closest('[data-la]');
     if (o && !L.rev[L.i]) { L.ans[L.i] = +o.getAttribute('data-la'); lPanel(st, false); var rb = $('lReveal'); if (rb) rb.focus(); return; }
+    var ex = e.target.closest('[data-ex]');
+    if (ex) { L.exSel = ex.getAttribute('data-ex'); L.ex[L.exSel] = 1; lDraw(st, true); lPanel(st, true, false); return; }
     if (e.target.closest('#lReveal')) { L.rev[L.i] = true; lStep(L.i); return; }
     if (e.target.closest('#lFuture')) { lFuture(); return; }
   });
-  $('lpNext').onclick = function () { if (L && L.i < LEARN[L.c].steps.length - 1) lStep(L.i + 1); };
+  $('lpNext').onclick = function () { if (!L) return; if (LEARN[L.c].steps[L.i].end) { lFuture(); return; } if (L.i < LEARN[L.c].steps.length - 1) lStep(L.i + 1); };
   $('lpBack').onclick = function () { if (L && L.i > 0) lStep(L.i - 1); };
   $('lpBig').onclick = function () { lBig = !lBig; $('lp').classList.toggle('big', lBig); this.setAttribute('aria-pressed', lBig); try { localStorage.setItem('machilabo-lbig', lBig ? '1' : '0'); } catch (x) {} };
   $('lpQuit').onclick = function () { ask('学習モードを終えて、白紙の自由モードに戻りますか？', lEnd); };
+  function lForce(nw, ids) {
+    var front = [];
+    ids.forEach(function (id) {
+      var k = nw.rumor.map(function (e) { return e.id; }).indexOf(id);
+      if (k >= 0) { front.push(nw.rumor.splice(k, 1)[0]); return; }
+      var j = nw.picked.map(function (e) { return e.id; }).indexOf(id);
+      if (j >= 0) front.push(nw.picked.splice(j, 1)[0]);
+    });
+    var n = Math.max(0, 6 - front.length);
+    nw.rumor = nw.rumor.concat(nw.picked.slice(n)); nw.picked = front.concat(nw.picked.slice(0, n));
+  }
   function lFuture() {
     $('bFuture').onclick();
     $('bPaperBack').textContent = '学習に戻る';
@@ -2046,7 +2212,7 @@ var LEARN = [
       '<div class="lsum-q">予想問題　<b>' + qs.length + '問中 ' + ok + '問</b> 正解' + (ok === qs.length ? '　すばらしい！' : '') + '</div>' +
       '<h2 style="font-size:16px;margin:6px 0 4px">今日の用語</h2><div class="lterms">' + C.terms.map(function (w) { return '<mark>' + esc(w) + '</mark>'; }).join('') + '</div>' +
       '<h2 style="font-size:16px;margin:6px 0 4px">この街でもらったアワード（' + aw.length + '）</h2>' + (aw.length ? '<div class="alist">' + aw.map(function (a) { return '<div class="aitem"><svg aria-hidden="true"><use href="#ic-' + a.icon + '"></use></svg><div><b>' + a.name + '</b>' + a.desc + '</div></div>'; }).join('') + '</div>' : '<p>なし</p>') +
-      '<p style="font-size:13px;color:#55607a;line-height:1.7;margin:10px 0 0">この街は「' + esc(C.name) + '」に注目してつくったので、ほかの施設はまだ足りません。総合点よりも、記事やアワードの内容に注目しよう。学んだことを生かして、次は自由モードで自分の街をつくってみよう。</p>' +
+      '<p style="font-size:13px;color:#55607a;line-height:1.7;margin:10px 0 0">この街は「' + esc(C.name) + '」に注目してつくったので、ほかの施設はまだ足りません。記事やアワードの内容から、地形や立地と街のようすの関係を確かめよう。学んだことを生かして、次は自由モードで自分の街をつくってみよう。</p>' +
       '<div class="row lsrow"><button class="btn sub" id="lsAgain">もう一度このコース</button><button class="btn sub" id="lsTop">TOPに戻る</button><button class="btn primary" id="lsOther">ほかのコースを選ぶ ▶</button></div>';
     show('mLsum');
     $('lsAgain').onclick = function () { startLearn(L.c); };
@@ -2204,7 +2370,7 @@ var LEARN = [
   }
   function summaryHtml(fu) {
     var e = fu.eval, pr = G.popRank(e.pop);
-    return '<article class="news"><div class="body"><div class="meta"><span class="cat" style="background:#1f2a44">まとめ</span><span>マチラボニュース・30年後</span></div><h2>30年後のあなたの街　総合' + e.total + '点・人口ランク' + pr.rank + '</h2><p>人口' + (e.pop / 10000).toFixed(1) + '万人（' + pr.name + '）。この30年をふり返ると――</p><ul>' + fu.articles.map(function (a) { return '<li>' + esc(a.title) + '</li>'; }).join('') + ((S.pol || []).length ? '<li>実施した政策：' + S.pol.map(function (id) { return G.POLD[id].name; }).join('、') + '</li>' : '') + '</ul><div class="ev"><span class="lb" style="background:#1f2a44">総合点</span>' + barHtml('bar2', '総合点', e.total, false) + '<b>' + e.total + '</b><span>点</span></div></div></article>';
+    return '<article class="news"><div class="body"><div class="meta"><span class="cat" style="background:#1f2a44">まとめ</span><span>マチラボニュース・30年後</span></div>' + (L ? '<h2>30年後のあなたの街</h2><p>人口' + (e.pop / 10000).toFixed(1) + '万人。この30年をふり返ると――</p>' : '<h2>30年後のあなたの街　総合' + e.total + '点・人口ランク' + pr.rank + '</h2><p>人口' + (e.pop / 10000).toFixed(1) + '万人（' + pr.name + '）。この30年をふり返ると――</p>') + '<ul>' + (L ? fu.articles.filter(function (a) { return !/\d+点/.test(a.title); }) : fu.articles).map(function (a) { return '<li>' + esc(a.title) + '</li>'; }).join('') + ((S.pol || []).length ? '<li>実施した政策：' + S.pol.map(function (id) { return G.POLD[id].name; }).join('、') + '</li>' : '') + '</ul>' + (L ? '' : '<div class="ev"><span class="lb" style="background:#1f2a44">総合点</span>' + barHtml('bar2', '総合点', e.total, false) + '<b>' + e.total + '</b><span>点</span></div>') + '</div></article>';
   }
   function openEp(id) {
     var ep = NEWS.DATA.filter(function (x) { return x.id === id; })[0]; if (!ep) return;
@@ -2234,7 +2400,7 @@ var LEARN = [
   updZk();
   $('bFuture').onclick = function () {
     if (Object.keys(S.place).length < 5) { msg('施設を5つ以上置いてから、30年後を見てみよう'); return; }
-    var fu = G.future(S), nw = NEWS.run(G, S);
+    var fu = G.future(S), nw = NEWS.run(G, S); if (L && LEARN[L.c].news) lForce(nw, LEARN[L.c].news);
     var newRumor = 0, newRead = 0;
     nw.rumor.forEach(function (e) { if (!ZK[e.id]) { ZK[e.id] = 1; newRumor++; } });
     nw.picked.forEach(function (e) { if (ZK[e.id] !== 2) { ZK[e.id] = 2; newRead++; } });
@@ -2334,7 +2500,7 @@ var LEARN = [
     return out;
   }
   function showVoice() {
-    if (!voiceOn || document.querySelector('.modal.show') || document.querySelector('.bubble') || document.hidden) return;
+    if (L || !voiceOn || document.querySelector('.modal.show') || document.querySelector('.bubble') || document.hidden) return;
     var list = voices(); if (!list.length) return;
     var v = list[Math.floor(Math.random() * list.length)], p = v[0].split(','), c = center(+p[0], +p[1]), sc = mapScale();
     var old = document.querySelector('.voice'); if (old) old.remove();
