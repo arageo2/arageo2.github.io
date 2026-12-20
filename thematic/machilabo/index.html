@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>まちラボ v0.9.2（プロトタイプ）｜あらじお蔵</title>
+<title>まちラボ v0.9.3（プロトタイプ）｜あらじお蔵</title>
 <meta name="claude:search" content="地理探究の授業で使う、箱庭型のまちづくりゲームの試作版。山・扇状地・台地・後背湿地・三角州のある地形図の六角形の区画に、コンビニや学校、工場、遊園地など約50種類の施設を置くと、立地の良し悪しが地理の用語つきの吹き出しで返ってくる。完成したら30年後のネットニュースで大雨や人口の変化を確かめ、地理の目バッジと理由メモ、都市コードの結果カードで振り返る。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
@@ -98,7 +98,7 @@ body:has(.modal.show) .arg-home:not(.inhdr){visibility:hidden}
   <button id="bTitleStart">わがまちモード<small class="tsub">いちから自分の街をつくる</small></button>
   <button id="bTitleLearn"><svg aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><path d="M3 6.5 12 3l9 3.5-9 3.5z" fill="#fff"/><path d="M6.5 9.2v4.6c0 1.6 2.5 3.2 5.5 3.2s5.5-1.6 5.5-3.2V9.2L12 11.4z" fill="#fff" opacity=".85"/><path d="M20 7v6" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>解説モード<small>解説と予想問題・5コース</small></button>
   <button id="bTitleOdai"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><rect x="4" y="3" width="16" height="18" rx="3" fill="#fff"/><path d="M8 9l2 2 4-4M8 15h8" stroke="#f08c00" stroke-width="2" fill="none" stroke-linecap="round"/></svg>ミッションモード<small>ミッション15・シナリオ6</small></button>
-  <div class="ver"><span>v0.9.2（プロトタイプ）</span>　<span>© 2026 あらじお蔵（新井貴之）</span></div>
+  <div class="ver"><span>v0.9.3（プロトタイプ）</span>　<span>© 2026 あらじお蔵（新井貴之）</span></div>
 </div>
 <div class="app">
 <header>
@@ -640,7 +640,8 @@ body.learning header .btn,body.learning .right .btn{opacity:.45}
 body.compact.learning{overflow:hidden}
 body.compact.learning header,body.compact.learning .right,body.compact.learning .layerbar,body.compact.learning .legend{display:none!important}
 body.compact.learning .main{padding-bottom:60vh}
-body.compact .lp{align-self:auto;position:fixed;left:0;right:0;bottom:0;top:calc((100vw - 24px) * .686 + 30px);z-index:8;max-width:none;width:auto;height:auto;min-height:0;border-radius:16px 16px 0 0;border-width:3px 0 0;box-shadow:0 -4px 14px rgba(31,42,68,.22);--fz:14px}
+body.compact.learning .mapbox{max-width:min(100%,calc((58vh - 40px) / .686))}
+body.compact .lp{align-self:auto;position:fixed;left:0;right:0;bottom:0;top:var(--lpTop,calc((100vw - 24px) * .686 + 30px));z-index:8;max-width:none;width:auto;height:auto;min-height:0;border-radius:16px 16px 0 0;border-width:3px 0 0;box-shadow:0 -4px 14px rgba(31,42,68,.22);--fz:14px}
 body.compact .lp.big{--fz:16.5px;height:auto;max-width:none}
 body.compact .lp-hd{padding:5px 8px}
 body.compact .lpc{font-size:12px}
@@ -718,7 +719,7 @@ body.compact .lreveal{width:auto;padding:0 22px}
     <div><b>考えてみよう</b><ul class="list"><li>駅前・住宅地・工業地・観光地をどこに？</li><li>ごみ処理施設などのNIMBY施設は？</li><li>大雨のとき、どこが水につかる？</li></ul></div>
   </div>
   <p style="font-size:14px;color:#55607a">何を置けばいいか迷ったら「街の課題」。地理で学んだまとまりをつくると「まちラボアワード」がもらえます。完成したら「30年後へ」でニュースを見て答え合わせ。気に入った施設には「調べる」で理由メモを書いておこう。</p>
-  <p style="margin:0;font-size:11.5px;color:#55607a;text-align:right">まちラボ v0.9.2（プロトタイプ・2026年12月20日）　© 2026 あらじお蔵（新井貴之）</p>
+  <p style="margin:0;font-size:11.5px;color:#55607a;text-align:right">まちラボ v0.9.3（プロトタイプ・2026年12月20日）　© 2026 あらじお蔵（新井貴之）</p>
   <p class="introm">解説モード・ミッションモード・都市コードの読み込みは、画面右上の「メニュー」から選べます。</p>
   <div class="row"><button class="btn sub" id="bGuide">はじめてガイド（1分）</button><button class="btn primary" id="bStart">はじめる</button></div>
 </div></div>
@@ -762,6 +763,54 @@ body.compact .lreveal{width:auto;padding:0 22px}
 .introm{font-size:13px;color:#55607a;margin:8px 0 0}
 @media (max-width:600px){.mgrid{grid-template-columns:1fr}}
 </style>
+<style>
+.mh{max-width:640px}
+.mh h1{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:24px}
+.mh h1 i{font-style:normal;color:#fff;border-radius:12px;padding:3px 12px;font-size:15px}
+.mh .mh-lead{margin:0 0 12px;font-size:15.5px;line-height:1.8}
+.mh ol.mh-flow{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;counter-reset:mh}
+.mh ol.mh-flow li{counter-increment:mh;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:#f6f8fc;border-radius:12px;padding:9px 12px;font-size:14.5px;line-height:1.7}
+.mh ol.mh-flow li::before{content:counter(mh);width:30px;height:30px;border-radius:50%;background:var(--mc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.mh ol.mh-flow b{display:block;font-size:15.5px}
+.mh .mh-kinds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.mh .mh-kinds div{border:2px solid #e3e6ee;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7}
+.mh .mh-kinds b{display:block;font-size:15.5px;color:var(--mc)}
+.mh .mh-tip{background:#fff8e1;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.7;margin:0 0 12px}
+.mh .mh-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mh .mh-ft label{font-size:13.5px;color:#55607a;display:flex;align-items:center;gap:6px;cursor:pointer}
+.mh .mh-ft label input{width:18px;height:18px}
+.mh .mh-go{min-height:48px;font-size:17px;padding:0 26px;border:0;border-radius:24px;color:#fff;font-weight:900;cursor:pointer;background:var(--mc);box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.mh .mh-go:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.mh-what{border:2px solid currentColor;background:#fff;border-radius:16px;padding:2px 12px;font-weight:800;font-size:13px;cursor:pointer;margin-left:auto}
+@media (max-width:560px){.mh .mh-kinds{grid-template-columns:1fr}.mh h1{font-size:20px}.mh .mh-go{width:100%}}
+</style>
+<div class="modal" id="mHelpL"><div class="card mh" style="--mc:#0e9aa7">
+  <h1><i style="background:#0e9aa7">解説モード</i>とは？</h1>
+  <p class="mh-lead">解説を読みながら、街が少しずつできていくようすを見て、<b>地理の基礎・基本</b>を学ぶモードです。施設は自分で置かなくてもだいじょうぶ。読んで、考えて、答え合わせをしよう。</p>
+  <ol class="mh-flow">
+    <li><span><b>コースを選ぶ</b>自然地形・防災・工業・都市の内部構造・環境問題の5コースがあります。</span></li>
+    <li><span><b>解説を読んで「次へ」</b>地図の光っているところを見ながら読もう。「次へ」を押すと、施設がひとつずつ置かれていきます。</span></li>
+    <li><span><b>予想問題に答える</b>ところどころに2択の問題が出ます。地図を見て考えてから選ぼう。</span></li>
+    <li><span><b>30年後で答え合わせ</b>最後に、30年後のニュースで街がどうなったかを確かめ、まとめを読みます。</span></li>
+  </ol>
+  <p class="mh-tip">💡 文字が小さいときは、解説の右上にある「AA」のボタンで大きくできます。読み返したいときは「前へ」で戻れます。終わったら、そのコースの<b>ミッション</b>にも挑戦できます。</p>
+  <div class="mh-ft"><label><input type="checkbox" id="mhLskip">次からは表示しない</label><button class="mh-go" id="mhLgo">コースを選ぶ ▶</button></div>
+</div></div>
+<div class="modal" id="mHelpO"><div class="card mh" style="--mc:#f08c00">
+  <h1><i style="background:#f08c00">ミッションモード</i>とは？</h1>
+  <p class="mh-lead">設定された<b>課題（条件）</b>を、自分の手で施設を置いて解決するモードです。「どこに・何を置けばいいか」を考えながら、立地やまちづくりの考え方を身につけよう。</p>
+  <div class="mh-kinds">
+    <div><b>ミッション（15枚）</b>条件をすべてそろえるとクリア。<span style="color:#c2410c;font-weight:800">まちなおし</span>のカードは、問題のある街からスタートして直します。</div>
+    <div><b>シナリオ（6枚）</b>「経済が元気な街」「災害に強い街」など、目標のちがう街をつくってくらべます。クリアしたら、問いについて考えよう。</div>
+  </div>
+  <ol class="mh-flow">
+    <li><span><b>カードを選ぶ</b>解説モードのコースと同じ5つの分野に分かれています。</span></li>
+    <li><span><b>条件を見ながら街をつくる</b>画面のチェックリストで、いまどこまでできているかがわかります。</span></li>
+    <li><span><b>こまったらヒント</b>ヒントは3段階。少しずつ開いて使おう。</span></li>
+    <li><span><b>クリアでスタンプ</b>何度でもやり直せます。スタンプを集めよう。</span></li>
+  </ol>
+  <div class="mh-ft"><label><input type="checkbox" id="mhOskip">次からは表示しない</label><button class="mh-go" id="mhOgo">カードを選ぶ ▶</button></div>
+</div></div>
 <div class="modal" id="mLoad"><div class="card">
   <h1>都市コードを読み込む</h1>
   <p>友だちや自分の都市コードを貼り付けると、その街を再現できます。</p>
@@ -2574,6 +2623,46 @@ var ODAI = (function () {
     });
   };
 
+  // ---------- モードの説明ポップアップ（v0.9.3） ----------
+  function mhSkip(k) { try { return localStorage.getItem('machilabo-mh-' + k) === '1'; } catch (e) { return false; } }
+  function mhOpen(k) {
+    if (mhSkip(k)) { if (k === 'L') openLearn(); else openOdai('odai'); return; }
+    document.querySelectorAll('.modal.show').forEach(function (m) { m.classList.remove('show'); });
+    $('mh' + k + 'skip').checked = false; show('mHelp' + k);
+  }
+  function mhGo(k) {
+    try { localStorage.setItem('machilabo-mh-' + k, $('mh' + k + 'skip').checked ? '1' : '0'); } catch (e) {}
+    show('mHelp' + k, false); if (k === 'L') openLearn(); else openOdai('odai');
+  }
+  $('mhLgo').onclick = function () { mhGo('L'); };
+  $('mhOgo').onclick = function () { mhGo('O'); };
+  $('bTitleLearn').onclick = function () { $('title').classList.add('hide'); mhOpen('L'); };
+  $('bLearn').onclick = function () { mhOpen('L'); };
+  $('bTitleOdai').onclick = function () { $('title').classList.add('hide'); mhOpen('O'); };
+  $('bOdai').onclick = function () { mhOpen('O'); };
+  (function () {
+    function addWhat(modalId, k, color) {
+      var h = document.querySelector('#' + modalId + ' h1'); if (!h) return;
+      h.style.display = 'flex'; h.style.alignItems = 'center'; h.style.gap = '8px';
+      var b = document.createElement('button'); b.className = 'mh-what'; b.type = 'button'; b.style.color = color;
+      b.textContent = '？ このモードについて';
+      b.onclick = function () { document.querySelectorAll('.modal.show').forEach(function (m) { m.classList.remove('show'); }); $('mh' + k + 'skip').checked = mhSkip(k); show('mHelp' + k); };
+      h.appendChild(b);
+    }
+    addWhat('mLearn', 'L', '#0e7c86'); addWhat('mOdai', 'O', '#c2410c');
+  })();
+  // スマホ表示の解説パネル：地図のすぐ下から始まるように、実際の地図の大きさに合わせる
+  function lpFit() {
+    var lp = $('lp'); if (!lp) return;
+    var mb = document.querySelector('.mapbox');
+    if (document.body.classList.contains('compact') && document.body.classList.contains('learning') && mb) {
+      var r = mb.getBoundingClientRect(), top = Math.round(r.bottom + 8), max = Math.round(innerHeight * 0.62);
+      lp.style.setProperty('--lpTop', Math.min(top, max) + 'px');
+    } else lp.style.removeProperty('--lpTop');
+  }
+  window.addEventListener('resize', function () { requestAnimationFrame(lpFit); });
+  new MutationObserver(function () { requestAnimationFrame(lpFit); setTimeout(lpFit, 120); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+
   // ---------- はじめてガイド ----------
   var GSTEP = 0, gSaved = null, gDemo = [];
   function demoOffices() {
@@ -2921,7 +3010,7 @@ var ODAI = (function () {
     render();
     var ol0 = Object.keys(S.overLimit || {}); if (ol0.length) { save(); msg('※設置の上限を超えていたため、' + ol0.map(function (id) { return G.F[id].name + S.overLimit[id] + 'か所'; }).join('、') + 'を読み込みませんでした'); }
     $('bTitleStart').onclick = function () { $('title').classList.add('hide'); show('mIntro'); };
-    $('bTitleLearn').onclick = function () { $('title').classList.add('hide'); openLearn(); };
+    $('bTitleLearn').onclick = function () { $('title').classList.add('hide'); mhOpen('L'); };
   })();
 }
 </script>
