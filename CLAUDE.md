@@ -1,0 +1,83 @@
+# あらじお蔵 作業ルール（Claude 向け）
+
+このリポジトリは GitHub Pages で公開している教材サイト「あらじお蔵」です。
+Claude Code でも、チャットの Claude でも、**作業を始める前にこのファイルを読み、ここに書かれたルールに従ってください。**
+
+## 1. 基本方針
+
+- 応答・コミットメッセージ・PR の説明は日本語で書く。
+- main に直接コミットしない。作業用ブランチを作り、PR を作成する。マージするかどうかは先生（リポジトリ所有者）が決める（「マージまで」と指示されたときだけ Claude がマージしてよい）。
+- 公開中の URL は変えない。版を上げるときは、同じ場所の `index.html` を上書きする。
+- PR がマージされたら、使い終わった作業用ブランチは削除する。
+
+## 2. フォルダ構成
+
+| 場所 | 内容 |
+|---|---|
+| `/index.html` | トップページ（教材カード一覧） |
+| `/thematic/<名前>/index.html` | 個別教材（1ページ完結） |
+| `/geography-basic/` | 地理総合 総合資料 |
+| `/geography-advanced/` | 地理探究（系統地理編 `systematic`／地誌編 `regional`） |
+| `/rekishi/` | 歴史総合 ラボ（サブサイト） |
+
+新しい個別教材は `/thematic/<英小文字とハイフンの名前>/index.html` に置く。
+
+## 3. ページの決まりごと
+
+1. **タイトル**：`<title>教材名｜あらじお蔵</title>`
+   - 末尾は必ず「｜あらじお蔵」。「地理総合 ラボ」「あらじお地理教材ラボ」などの旧名は使わない。
+   - 例外として、歴史総合のページは既存の表記に合わせる。
+2. **TOP へ戻るリンク**：リンク文言は「← TOPに戻る」、リンク先は `/`。
+   - 通常のページでは、`<body>` の直後に次のバーを置き、CSS は `</head>` の直前に置く。
+     ```html
+     <style>
+     .arg-home{background:#16271c;font:500 13px/1.4 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.04em}
+     .arg-home a{display:inline-flex;align-items:center;min-height:34px;padding:0 16px;color:#dbe6d6;text-decoration:none}
+     .arg-home a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+     .arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
+     @media print{.arg-home{display:none}}
+     </style>
+     ```
+     ```html
+     <div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a></div>
+     ```
+   - 全画面で動くアプリ（地図・3D・ゲームなど）では、バーが画面を隠すことがある。その場合は画面の隅のボタン群などに、同じ文言のリンクを置く。ほかの要素の下に隠れないことを必ず確かめる。
+   - 歴史総合のページは `/rekishi/` に戻る（「← 歴史総合 ラボ TOPに戻る」）。
+3. **サイト名の表記**：本文やフッターでは「あらじお蔵」と書く。
+4. **ライセンス表記**：フッターに「© 新井貴之　CC BY-NC 4.0」の形で書く。
+
+## 4. トップページのカード
+
+`/index.html` の `<div class="cards" id="cards">` の中に、次の形式で1枚追加する。置く位置はどこでもよい（表示は公開日の新しい順に自動で並ぶ）。
+
+```html
+<a class="card" href="/thematic/<名前>/" data-date="YYYY-MM-DD" data-field="自然環境">
+  <span class="kind">授業教材</span>
+  <h3>教材名</h3>
+  <p>紹介文（2〜3文。何ができる教材かを書く）</p>
+</a>
+```
+
+- `data-field`（分野）は次のどれか：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題
+- `kind`（形式）の例：授業教材／シミュレーター／ゲーム（試作版）／3D教材
+- 版を上げただけのときは、カードは基本的にそのままにする（内容が大きく変わったときだけ紹介文を直す）。
+- 巡検しおり・マイクラノートはトップページに載せない。
+
+## 5. 公開前の点検項目
+
+- [ ] タイトル末尾が「｜あらじお蔵」になっている
+- [ ] 「← TOPに戻る」リンクがあり、ほかの要素に隠れていない
+- [ ] 外部への送信がない：`fetch` / `XMLHttpRequest` / `sendBeacon` / `WebSocket` / アクセス解析タグ / 外部の `<script src>` / `<iframe>`
+  - Google Fonts の読み込みと、出典としての外部リンク（地理院地図など）は可。
+  - 外部リンクの `target="_blank"` には `rel="noopener"` を付ける。
+- [ ] `localStorage` を使う場合は、キー名を教材名で始める（例 `machilabo-…`）。個人情報は保存しない。
+- [ ] **著作権**：教科書・副教材・市販スライド・他人のサイトの図版や文章をそのまま載せない。
+  - リポジトリが公開なので、「URL を知っている人だけ」「noindex」にしても公開と同じ扱いになる（著作権法35条の授業目的の例外は、このサイトには当てはまらない）。
+  - 地図・統計・図は、出典（データ名・提供元）を明記したうえで、自作したものを使う。
+- [ ] 他の人が作った内容を含むファイルは、全体を読んでから公開する。
+- [ ] スマホ幅（375px）とPC幅（1280px）で、横にはみ出さず、エラーが出ない（Claude Code で確かめられる）。
+
+## 6. チャットの Claude と Claude Code の使い分け
+
+- チャットの Claude で十分な作業：教材1ページの新規追加＋カード1枚、既存ページの差し替え、文言の小さな修正。
+- Claude Code を勧める作業：1MBを超える大きなファイル（まちラボなど）、複数ページにまたがる修正や表記統一、ブラウザでの表示・動作の確認、著作権の点検。
