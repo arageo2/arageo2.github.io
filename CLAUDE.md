@@ -19,6 +19,7 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 | `/geography-basic/` | 地理総合 総合資料 |
 | `/geography-advanced/` | 地理探究（系統地理編 `systematic`／地誌編 `regional`） |
 | `/rekishi/` | 歴史総合 ラボ（サブサイト） |
+| `/vendor/` | 教材で使うプログラム部品（three.js・D3.js など）。一覧は `/vendor/README.md` |
 
 新しい個別教材は `/thematic/<英小文字とハイフンの名前>/index.html` に置く。
 
@@ -111,6 +112,7 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 - [ ] 「← TOPに戻る」リンクがあり、ほかの要素に隠れていない
 - [ ] 外部への送信がない：`fetch` / `XMLHttpRequest` / `sendBeacon` / `WebSocket` / アクセス解析タグ / 外部の `<script src>` / `<iframe>`
   - Google Fonts の読み込みと、出典としての外部リンク（地理院地図など）は可。
+  - three.js・D3.js などのプログラム部品は、cdnjs・jsDelivr などから読み込まず、`/vendor/` に置いたものを使う（例 `<script src="/vendor/three-0.128.0/three.min.js"></script>`）。学校のネットワークで外部の配信サービスが止められていても動くようにするため。チャットの Claude が作った教材は CDN を使っていることが多いので、公開前に置き換える。`/vendor/` にない部品や版は、npm の公式パッケージから取り出して追加し、`/vendor/README.md` の表に足す。
   - 外部リンクの `target="_blank"` には `rel="noopener"` を付ける。
 - [ ] アニメーションを使う教材に `arg-motion v1` のブロックが入っている（3-3）
 - [ ] `localStorage` を使う場合は、キー名を教材名で始める（例 `machilabo-…`。サイト共通の設定は `arageo-…`）。個人情報は保存しない。
