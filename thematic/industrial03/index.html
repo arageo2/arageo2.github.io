@@ -2,6 +2,79 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!-- あらじお蔵 共通：動きの設定（arg-motion v1）
+     端末の「アニメーションを減らす」設定がオンでも、再生ボタンなどで動かすアニメーションは表示する。
+     飾りのCSSアニメーションは止めたまま。画面左下の案内から「すべての動きを止める」を選べる（この端末に保存）。 -->
+<script>
+(function(){
+  var KEY = 'arageo-motion', NOTE = 'arageo-motion-note', mm = window.matchMedia, os = false, mode = 'auto';
+  try { mode = localStorage.getItem(KEY) === 'off' ? 'off' : 'auto'; } catch (e) {}
+  try { os = !!(mm && mm.call(window, '(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  window.ARG_MOTION = { os: os, mode: mode };
+  if (!os) return;  // 端末の設定がオフなら、何もしない
+  function save(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  if (mode === 'auto') {
+    // ページのプログラムには「減らす設定はオフ」と答える（この問い合わせだけ）
+    window.matchMedia = function(q){
+      var r = mm.apply(window, arguments), s = String(q);
+      if (!/prefers-reduced-motion/i.test(s)) return r;
+      var m = !/reduce\s*\)/i.test(s);
+      return { matches: m, media: r.media, onchange: null,
+        addListener: function(){}, removeListener: function(){},
+        addEventListener: function(){}, removeEventListener: function(){}, dispatchEvent: function(){ return false; } };
+    };
+  }
+  function relax(){
+    // 「減らす」用のCSSのうち、transition（ボタン操作に応じた変化）を止める指定だけ外す
+    if (mode !== 'auto') return;
+    var walk = function(rules, inReduce){
+      for (var i = 0; i < rules.length; i++) {
+        var r = rules[i];
+        if (r.media && r.cssRules) walk(r.cssRules, inReduce || /prefers-reduced-motion\s*:\s*reduce/i.test(r.media.mediaText));
+        else if (inReduce && r.style && r.style.getPropertyValue('transition') !== '' ) r.style.removeProperty('transition');
+        else if (inReduce && r.style && r.style.getPropertyValue('transition-duration') !== '') r.style.removeProperty('transition-duration');
+      }
+    };
+    for (var i = 0; i < document.styleSheets.length; i++) {
+      try { walk(document.styleSheets[i].cssRules, false); } catch (e) {}
+    }
+  }
+  function note(){
+    relax();
+    try { if (localStorage.getItem(NOTE) === 'hide') return; } catch (e) {}
+    var d = document.createElement('div');
+    d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'アニメーションの設定');
+    d.style.cssText = 'position:fixed;left:10px;bottom:10px;z-index:2147483000;max-width:min(340px,calc(100vw - 20px));' +
+      'background:#16271c;color:#e8efe4;border-radius:12px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.3);' +
+      'font:500 12.5px/1.6 "Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;letter-spacing:.02em';
+    var t = document.createElement('p'); t.style.margin = '0 0 8px';
+    t.textContent = mode === 'auto'
+      ? 'この端末は「アニメーションを減らす」設定です。教材の動き（再生ボタンなど）は表示しています。'
+      : 'この端末の設定に合わせて、アニメーションを止めています。';
+    var bs = 'font:inherit;font-weight:700;cursor:pointer;border-radius:8px;padding:5px 10px;min-height:32px;margin:0 6px 0 0;';
+    var b = document.createElement('button'); b.type = 'button';
+    b.textContent = mode === 'auto' ? 'すべての動きを止める' : '動きを表示する';
+    b.style.cssText = bs + 'background:#e8efe4;color:#16271c;border:0';
+    b.onclick = function(){ save(KEY, mode === 'auto' ? 'off' : 'auto'); location.reload(); };
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '閉じる';
+    x.title = 'この案内を今後表示しない（設定はそのまま）';
+    x.style.cssText = bs + 'background:transparent;color:#e8efe4;border:1px solid rgba(232,239,228,.5)';
+    x.onclick = function(){ save(NOTE, 'hide'); d.remove(); };
+    d.appendChild(t); d.appendChild(b); d.appendChild(x);
+    document.body.appendChild(d);
+    // 「TOPに戻る」リンクと重なるときは、重ならない隅へ動かす
+    var home = document.querySelector('a[href="/"], a[href="/rekishi/"]');
+    var spots = [['left','bottom'],['right','bottom'],['left','top'],['right','top']];
+    for (var i = 0; home && i < spots.length; i++) {
+      d.style.left = d.style.right = d.style.top = d.style.bottom = 'auto';
+      d.style[spots[i][0]] = '10px'; d.style[spots[i][1]] = '10px';
+      var a = home.getBoundingClientRect(), r = d.getBoundingClientRect();
+      if (!a.width || a.right < r.left || a.left > r.right || a.bottom < r.top || a.top > r.bottom) break;
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', note); else note();
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>グローバル工業ラボ ― R&D・特許・国際分業で読み解く現代の工業</title>
 <style>
