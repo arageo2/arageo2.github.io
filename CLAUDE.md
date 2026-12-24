@@ -19,6 +19,7 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 | `/geography-basic/` | 地理総合 総合資料 |
 | `/geography-advanced/` | 地理探究（系統地理編 `systematic`／地誌編 `regional`） |
 | `/rekishi/` | 歴史総合 ラボ（サブサイト） |
+| `/vendor/` | 教材で使うプログラム部品（three.js・D3.js など）。一覧は `/vendor/README.md` |
 
 新しい個別教材は `/thematic/<英小文字とハイフンの名前>/index.html` に置く。
 
@@ -97,6 +98,7 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 
 - `data-date`：公開日。新着欄（新しい順に3件）と、公開から30日間の「NEW」に使う。
 - `data-field`（分野・カードの色）：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題
+  - ツールのカードには分野の名前（タグ）も出る。授業教材のカードはテーマで分けているので、タグは出さず色だけに使う。
 - 版を上げただけのときは、カードは基本的にそのままにする（内容が大きく変わったときだけ紹介文を直す）。
 - 巡検しおり・マイクラノートはトップページに載せない。
 
@@ -111,6 +113,7 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 - [ ] 「← TOPに戻る」リンクがあり、ほかの要素に隠れていない
 - [ ] 外部への送信がない：`fetch` / `XMLHttpRequest` / `sendBeacon` / `WebSocket` / アクセス解析タグ / 外部の `<script src>` / `<iframe>`
   - Google Fonts の読み込みと、出典としての外部リンク（地理院地図など）は可。
+  - three.js・D3.js などのプログラム部品は、cdnjs・jsDelivr などから読み込まず、`/vendor/` に置いたものを使う（例 `<script src="/vendor/three-0.128.0/three.min.js"></script>`）。学校のネットワークで外部の配信サービスが止められていても動くようにするため。チャットの Claude が作った教材は CDN を使っていることが多いので、公開前に置き換える。`/vendor/` にない部品や版は、npm の公式パッケージから取り出して追加し、`/vendor/README.md` の表に足す。
   - 外部リンクの `target="_blank"` には `rel="noopener"` を付ける。
 - [ ] アニメーションを使う教材に `arg-motion v1` のブロックが入っている（3-3）
 - [ ] `localStorage` を使う場合は、キー名を教材名で始める（例 `machilabo-…`。サイト共通の設定は `arageo-…`）。個人情報は保存しない。
