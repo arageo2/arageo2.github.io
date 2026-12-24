@@ -1880,7 +1880,20 @@ function showPage(id){
 }
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showPage(firstOf[t.dataset.u])));
 document.querySelectorAll('.pagechip').forEach(c=>c.addEventListener('click',()=>showPage(c.dataset.page)));
-showPage('p111');
+/* ===== #リンク：URLの「#」で単元を直接開く（例 #p143）。タブ（章）は #u1〜#u5 ===== */
+(function(){
+  const _show=showPage;
+  function pageFromHash(){
+    const h=decodeURIComponent(location.hash.slice(1));
+    if(h&&document.querySelector('.pagechip[data-page="'+h+'"]'))return h;
+    const m=h.match(/^u(\d+)$/);
+    if(m){const c=document.querySelector('#chips'+m[1]+' .pagechip');if(c)return c.dataset.page;}
+    return null;
+  }
+  showPage=function(id){_show(id);const h='#'+id;if(location.hash!==h)history.replaceState(null,'',h);};
+  window.addEventListener('hashchange',()=>{const id=pageFromHash();if(id)_show(id);});
+  _show(pageFromHash()||'p111');
+})();
 
 /* ================= 再利用関数 ================= */
 function makeQuiz(containerId,questions){
