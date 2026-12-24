@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>あらじお蔵 ｜ 高校地理のインタラクティブ教材</title>
-<meta name="description" content="日々の授業から生まれた、体験型の高校地理教材サイト。シミュレーター・地図・3D・ゲームなどの個別教材と、地理総合・地理探究の総合資料を公開しています。">
+<meta name="description" content="日々の授業から生まれた、体験型の高校地理教材サイト。授業教材・ツール・地理ゲームと、地理総合・地理探究の総合資料を公開しています。">
 
 <!-- OGP（SNS・検索で共有されたときの表示） -->
 <meta property="og:type" content="website">
@@ -24,9 +24,9 @@
 <style>
 /* =========================================================
    あらじお蔵 ─ トップページ
-   ・構成は「個別教材（メイン）」と「総合資料」の2本立て
-   ・個別教材はカードを1ブロック複製するだけで追加できる
-     （並び順・NEW表示・分野の絞り込みは自動）
+   ・構成：冒頭 → 地理ゲーム → 授業教材 → ツール → 総合資料 → このサイトについて
+   ・教材カードは「カード置き場（#pool）」に1ブロック複製するだけで追加できる
+     （科目・テーマへの振り分け、番号、関連ツール、新着、NEW表示は自動）
    ========================================================= */
 
 :root{
@@ -56,9 +56,9 @@
   font-size:16px;
 }
 
-/* 個別教材の分野色（--c：帯の色／--ct：文字の色）
+/* 教材カードの分野色（--c：帯の色／--ct：文字の色）
    新しい分野を使うときは、ここに1行足すと色が付きます（無ければ緑） */
-:where(.card, .filter button){--c:var(--pine);--ct:var(--forest)}
+:where(.card){--c:var(--pine);--ct:var(--forest)}
 [data-field="自然環境"]  {--c:#3e7d54;--ct:#2c5e3d}
 [data-field="資源・産業"]{--c:#9a6a2c;--ct:#74501f}
 [data-field="交通・通信"]{--c:#6a5a8c;--ct:#534574}
@@ -149,7 +149,7 @@ header.site{
 .btn.ghost{background:var(--surface);color:var(--forest);border:1px solid var(--line)}
 .btn.ghost:hover{background:#fff}
 
-/* 新着ボックス（個別教材カードから自動生成） */
+/* 新着ボックス（カード置き場から自動生成） */
 .latest{
   background:rgba(255,253,247,.92);border:1px solid var(--line);border-radius:var(--radius);
   padding:20px 22px 12px;box-shadow:var(--shadow);
@@ -170,23 +170,58 @@ header.site{
 .sec-head h2{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:clamp(1.6rem,3.4vw,2.1rem);margin:.4rem 0 .5rem;letter-spacing:.02em}
 .sec-head p{color:var(--muted);font-size:.98rem}
 
-/* ===== 個別教材 ===== */
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.filter[hidden]{display:none}
-.filter button{
-  font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
-  min-height:40px;padding:.35em 1em;border-radius:999px;
-  background:var(--surface);color:var(--ct);border:1px solid var(--line);
-  display:inline-flex;align-items:center;gap:.45em;transition:background .2s,border-color .2s;
+/* ===== 地理ゲーム ===== */
+.game{
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;
+  background:var(--surface);border:1px solid var(--line);border-top:5px solid #3b6e8f;
+  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
 }
-.filter button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
-.filter button[data-all]::before{display:none}
-.filter button:hover{border-color:var(--c)}
-.filter button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
-.filter button[aria-pressed="true"]::before{background:#fff}
-.filter .n{font-weight:500;opacity:.85}
-.count{font-size:.86rem;color:var(--muted);margin-bottom:18px;min-height:1.6em}
+.game .shot{display:block;background:#dfe9f2;border-right:1px solid var(--line)}
+.game .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.game .gbody{padding:24px 26px 22px;display:flex;flex-direction:column;gap:12px}
+.game .gkind{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:#2b5670}
+.game .proto{font-size:.74rem;font-weight:700;color:#7a3d1f;background:#fdf3ec;border:1px solid #e7c4ad;border-radius:6px;padding:.05em .6em;letter-spacing:.04em}
+.game h3{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--forest);line-height:1.4}
+.game .glead{font-size:.93rem;color:#46554a;line-height:1.85}
+.game .modes{display:grid;gap:8px}
+.game .modes li{background:var(--paper);border:1px solid var(--line-soft);border-radius:10px;padding:8px 12px;font-size:.86rem;line-height:1.7;color:#46554a}
+.game .modes b{display:block;font-size:.95rem;color:var(--forest)}
+.game .play{align-self:flex-start;margin-top:4px}
 
+/* ===== 授業教材 ===== */
+.subj-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.subj-switch button{
+  font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
+  min-height:48px;padding:.45em 1.4em;border-radius:12px;
+  background:var(--surface);color:var(--forest);border:1.5px solid var(--line);
+  display:inline-flex;align-items:center;gap:.5em;transition:background .2s,border-color .2s;
+}
+.subj-switch button:hover{border-color:var(--pine)}
+.subj-switch button[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.subj-switch .n{font-size:.8rem;font-weight:500;opacity:.85}
+.subject[hidden]{display:none}
+.themes{display:grid;gap:22px}
+.theme{background:rgba(255,253,247,.6);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 16px}
+.theme-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;margin-bottom:14px}
+.theme-head .tno{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;font-family:var(--serif);font-weight:800;font-size:1.05rem;flex:none}
+.theme-head h3{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:1.25rem;line-height:1.4}
+.theme-head .term{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--paper-deep);border:1px solid var(--line);border-radius:6px;padding:.05em .6em}
+.theme-head .self{margin-left:auto;font-size:.8rem;color:var(--muted);padding:4px 6px}
+.theme-head .self:hover{color:var(--pine);text-decoration:underline}
+.theme .cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card .no{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 .35em;border-radius:7px;background:var(--c);color:#fff;font-size:.82rem;letter-spacing:0}
+.related{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.9}
+.related b{color:var(--forest);margin-right:.4em}
+.related a{color:#2f5d7a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.related .sep{margin:0 .35em;color:var(--line)}
+.related[hidden]{display:none}
+.empty{font-size:.9rem;color:#46554a;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;line-height:1.85}
+.empty a{color:#2f5d7a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== ツール ===== */
+#pool{display:none}
+
+/* ===== 教材カード（共通） ===== */
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .card{
   position:relative;display:flex;flex-direction:column;gap:8px;
@@ -194,7 +229,7 @@ header.site{
   border-radius:var(--radius);padding:18px 20px 16px;box-shadow:var(--shadow);
   transition:transform .2s, box-shadow .2s;
 }
-.card[hidden]{display:none}
+.card[hidden],.cards[hidden]{display:none}
 .card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px rgba(29,58,40,.55)}
 .card .kind{display:flex;align-items:center;gap:.6em;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ct)}
 .card .new{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--new);padding:.1em .55em;border-radius:5px}
@@ -276,6 +311,8 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
 @media(max-width:900px){
   .hero-inner{grid-template-columns:1fr;gap:28px;padding:40px 24px 44px}
   .labs{grid-template-columns:1fr}
+  .game{grid-template-columns:1fr}
+  .game .shot{border-right:none;border-bottom:1px solid var(--line)}
 }
 @media(max-width:720px){
   .site-inner{padding:8px 16px 4px}
@@ -285,7 +322,11 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
   .wrap{padding:0 16px}
   .hero-inner{padding:32px 16px 36px}
   .band{padding:52px 0}
-  .cards{grid-template-columns:1fr}
+  .cards,.theme .cards{grid-template-columns:1fr}
+  .theme{padding:14px 14px 12px}
+  .theme-head .self{margin-left:0}
+  .game .gbody{padding:18px 16px}
+  .subj-switch button{flex:1 1 0;justify-content:center;padding:.45em .8em}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -293,7 +334,7 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
 </style>
 </head>
 <body>
-<a class="skip" href="#materials">個別教材へスキップ</a>
+<a class="skip" href="#lessons">授業教材へスキップ</a>
 
 <!-- ===================== ヘッダー ===================== -->
 <header class="site">
@@ -308,7 +349,9 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
       <span class="name">あらじお蔵</span>
     </a>
     <nav class="site-nav" aria-label="サイト内">
-      <a href="#materials">個別教材</a>
+      <a href="#game">地理ゲーム</a>
+      <a href="#lessons">授業教材</a>
+      <a href="#tools">ツール</a>
       <a href="#labs">総合資料</a>
       <a href="#about">このサイトについて</a>
     </nav>
@@ -340,14 +383,16 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
       <h1>高校地理の基本を、<br><em>楽しく</em>学ぶ。</h1>
       <p class="lead">日々の授業のために作った、シミュレーター・地図・3D・ゲームなどの体験型教材を公開しています。手を動かしながら、地理の「なぜ？」を確かめてみてください。授業・自習・教材研究にどうぞ。</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#materials">個別教材を見る
+        <a class="btn primary" href="#sogo">地理総合の教材
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
-        <a class="btn ghost" href="#labs">総合資料</a>
+        <a class="btn primary" href="#tankyu">地理探究の教材
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
       </div>
     </div>
 
-    <!-- 新着：個別教材カードの公開日から自動で3件表示 -->
+    <!-- 新着：カード置き場（#pool）の公開日から自動で3件表示 -->
     <aside class="latest" id="latest" hidden aria-labelledby="latestTitle">
       <h2 id="latestTitle">新着の教材</h2>
       <ol id="latestList"></ol>
@@ -355,175 +400,261 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
   </div>
 </section>
 
-<!-- ===================== 個別教材（メイン） ===================== -->
-<section class="band" id="materials">
+<!-- ===================== 地理ゲーム ===================== -->
+<section class="band" id="game">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">MATERIALS</span>
-      <h2>個別教材</h2>
-      <p>授業のテーマごとに作った、1ページで完結する教材です。新しい教材は、ここに順次追加していきます。</p>
+      <span class="eyebrow">GAME</span>
+      <h2>地理ゲーム</h2>
     </div>
 
-    <div class="filter" id="filter" role="group" aria-label="分野で絞り込む" hidden></div>
-    <p class="count" id="count" aria-live="polite"></p>
-
-    <div class="cards" id="cards">
-      <!-- ▼ 個別教材カードの追加方法
-           下の <a class="card" ...> 〜 </a> を1つ複製して、次の4か所を書きかえるだけです。
-             href       … 教材ページのURL
-             data-date  … 公開日（例 2026-10-16）。新しい順に自動で並び、公開から30日間は「NEW」が付きます
-             data-field … 分野（自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題 など）
-                          分野ごとの色と、上の絞り込みボタンに自動で反映されます
-             kind・h3・p … 教材の形式・タイトル・紹介文
-           カードを置く位置はどこでもかまいません（表示は公開日の新しい順）。 -->
-
-      <a class="card" href="/thematic/kyumen-sekai/" data-date="2026-12-24" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>球面上の世界 ― 緯度と経度で、くらしはどう変わる？</h3>
-        <p>地球儀を回しながら、緯度と経度、季節と昼の長さ、時差のしくみを確かめます。白夜と極夜の空の24時間、北極の真上から見た時差、世界の標準時の地図、時差計算のトレーニングを収録。「アルゼンチンの人は今、何を着て、何をしている？」を最後に説明できるようになります。</p>
+    <article class="game" aria-labelledby="gameTitle">
+      <a class="shot" href="/thematic/machilabo/" tabindex="-1" aria-hidden="true">
+        <img src="/thematic/machilabo/screen-play.jpg" width="1600" height="950" loading="lazy" decoding="async"
+             alt="">
       </a>
+      <div class="gbody">
+        <span class="gkind" id="gameKind">ゲーム <span class="proto">試作版</span></span>
+        <h3 id="gameTitle">まちラボ ― まちづくり学習ゲーム</h3>
+        <p class="glead">山・扇状地・台地・後背湿地・三角州のある地形の上に、63種類の施設を置いて街をつくります。立地の良し悪しが地理の用語つきで返ってきて、完成したら30年後のネットニュースで答え合わせ。</p>
+        <ul class="modes">
+          <li><b>わがまちモード</b>いちから自分の街をつくる</li>
+          <li><b>解説モード</b>解説と予想問題で学ぶ5コース（自然地形と土地利用／防災／工業・物流／都市の内部構造／環境問題）</li>
+          <li><b>ミッションモード</b>街の課題を解決する（ミッション15・シナリオ6）</li>
+        </ul>
+        <a class="btn primary play" href="/thematic/machilabo/">まちラボで遊ぶ
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+</section>
 
-      <a class="card" href="/thematic/kokka-kokkagun/" data-date="2026-12-24" data-field="地球的課題">
-        <span class="kind">授業教材</span>
-        <h3>国家と国家群 ― なぜ国境はなくならないのだろう？</h3>
-        <p>ベルギーとオランダが入り組むまち「バールレ」を歩いて国境を数え、世界の国境を種類ごとに光らせ、島を消して日本の排他的経済水域の変化を確かめます。産油国ゲームやEUの旅を通して、国境の役割と、国どうしが手を結ぶ理由を考えます。</p>
-      </a>
+<!-- ===================== 授業教材 ===================== -->
+<section class="band alt" id="lessons">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">LESSONS</span>
+      <h2>授業教材</h2>
+      <p>授業のテーマごとに作った、1ページで完結する教材です。科目を選ぶと、テーマが授業の順に並びます。</p>
+    </div>
 
-      <a class="card" href="/thematic/shochikei/" data-date="2026-12-23" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>地域規模の小地形（河川地形）― 川をたどれば、くらしが見える</h3>
-        <p>Ｖ字谷・河岸段丘・扇状地・自然堤防と後背湿地・三日月湖・三角州・台地と谷戸のでき方を、時間を進めて動かせる立体図でたどります。石・砂・泥を流す実験、洪水のシミュレーション、井戸くらべを通して、「水」と「土砂」から土地の使い方のちがいを考えます。</p>
-      </a>
+    <div class="subj-switch" role="tablist" aria-label="科目を選ぶ">
+      <button type="button" role="tab" id="tab-sogo" aria-controls="sogo" aria-selected="true" data-subj="sogo">地理総合 <span class="n"></span></button>
+      <button type="button" role="tab" id="tab-tankyu" aria-controls="tankyu" aria-selected="false" data-subj="tankyu">地理探究 <span class="n"></span></button>
+    </div>
 
-      <a class="card" href="/thematic/chizu-sekai/" data-date="2026-12-24" data-field="人口・都市">
-        <span class="kind">授業教材</span>
-        <h3>地図の世界 ― なぜ、いろいろな地図を使い分けるのだろう？</h3>
-        <p>地図の図法・統計地図・GIS（地理情報システム）の特徴を、自分で動かしながらくらべます。グリーンランドを赤道まで動かす実寸くらべ、2つの航路の競争、神奈川県のデータと6種類の統計地図の組み合わせ、架空のまちに情報を重ねる場所選びを通して、目的に合った地図の選び方を考えます。</p>
-      </a>
+    <!-- ▼ テーマの枠。教材カードはカード置き場（#pool）から自動で入ります。
+         id（例 sogo-1）は「#リンク」になるので、変えないでください。 -->
+    <div class="subject" id="sogo" role="tabpanel" aria-labelledby="tab-sogo">
+      <div class="themes">
+        <section class="theme" id="sogo-1" aria-labelledby="sogo-1-t">
+          <div class="theme-head"><span class="tno">1</span><h3 id="sogo-1-t">グローバルにつながる世界</h3><span class="term">前期中間</span><a class="self" href="#sogo-1" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+        <section class="theme" id="sogo-2" aria-labelledby="sogo-2-t">
+          <div class="theme-head"><span class="tno">2</span><h3 id="sogo-2-t">世界の人々のくらし</h3><span class="term">前期期末</span><a class="self" href="#sogo-2" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+        <section class="theme" id="sogo-3" aria-labelledby="sogo-3-t">
+          <div class="theme-head"><span class="tno">3</span><h3 id="sogo-3-t">地球的課題の解決</h3><span class="term">後期中間</span><a class="self" href="#sogo-3" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+        <section class="theme" id="sogo-4" aria-labelledby="sogo-4-t">
+          <div class="theme-head"><span class="tno">4</span><h3 id="sogo-4-t">自然環境と防災</h3><span class="term">後期期末</span><a class="self" href="#sogo-4" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+      </div>
+    </div>
 
-      <a class="card" href="/thematic/deeptime/" data-date="2026-12-21" data-field="自然環境">
-        <span class="kind">シミュレーター</span>
-        <h3>ディープタイム ― 地形シミュレーター</h3>
-        <p>雨・川・氷河・溶岩・波が土地を削り、運び、積もらせるようすを、ブラウザ上でリアルタイムに計算する3Dシミュレーター。グランドキャニオン、アパラチア山脈、ミシシッピ川デルタ、ソグネフィヨルド、ストロンボリ島、ジュラシック・コーストの6つの場所で、雨を降らせたりダムを築いたり断面を切ったりしながら、何万年もの地形の変化を確かめます。（WebGL2対応のブラウザが必要です）</p>
-      </a>
-
-      <a class="card" href="/thematic/kazan-bousai/" data-date="2026-12-21" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>火山とともに暮らす ― 命を守る・生活を守る</h3>
-        <p>火山ができる3つの場所のアニメーション、日本の火山マップ、噴火タイムライン、降灰シミュレーター、桜島の風向き、温泉・地熱・カルデラの図解まで。噴火直後に「命を守る」ことと、その後「生活を守る」ことを、富士山と神奈川を例に考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/machilabo/" data-date="2026-12-16" data-field="人口・都市">
-        <span class="kind">ゲーム（試作版）</span>
-        <h3>まちラボ ― まちづくり学習ゲーム</h3>
-        <p>山・扇状地・台地・後背湿地・三角州のある地形の上に、60種類以上の施設を置いて街をつくるゲーム。立地の良し悪しが地理の用語つきで返ってきて、完成したら30年後のネットニュースで答え合わせ。いちから街をつくる「わがまちモード」、解説と予想問題で学ぶ「解説モード」（自然地形・防災・工業・都市の内部構造・環境問題の5コース）、課題を解決する「ミッションモード」（ミッション15・シナリオ6）の3つのモードで遊べます。</p>
-      </a>
-
-      <a class="card" href="/thematic/jishin-bousai/" data-date="2026-12-14" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>地震と防災 ― しくみを知り、過去の震災から備えを考える</h3>
-        <p>プレートと震源の断面、プレート境界地震と活断層地震のちがい、田老の津波と防潮堤、関東大震災の火災と帝都復興、首都直下地震の新しい被害想定まで、地図と模式図で考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/kotsu-tsushin/" data-date="2026-12-24" data-field="交通・通信">
-        <span class="kind">授業教材</span>
-        <h3>交通・通信 ― なぜ「世界は縮んだ」といえるのだろう？</h3>
-        <p>移動にかかる「時間」で日本列島や地球をかき直し、世界が縮んでいくようすを確かめます。運河や海峡を閉じて船の道を変えるシミュレーター、ハブ空港のパズル、貨物を運ぶミッション、電話のない村に通信を届けるゲームを収録。人・モノ・情報の結び付きが、くらしをどう変えたかを考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/nimby/" data-date="2026-12-11" data-field="人口・都市">
-        <span class="kind">授業教材</span>
-        <h3>必要なのに「うちの近くはイヤ」？ ― NIMBYから考えるまちづくり</h3>
-        <p>施設の仕分け、受益地と負担地の図（東京ごみ戦争・原発・メガソーラー）、厚木市のごみ処理と火葬場の事例から、NIMBYが起こる理由を考えます。最後は予算内で工夫を選ぶ「まちづくり会議」で合意形成に挑戦します。</p>
-      </a>
-
-      <a class="card" href="/thematic/daichikei/" data-date="2026-12-09" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>地球規模の大地形 ― プレートの動きがつくる地形</h3>
-        <p>山で採れる塩のなぞから、ウェゲナーの大陸移動説とプレートテクトニクス、プレート境界と大地形、造山帯と安定陸塊まで。大西洋のジグソーパズル、境界・侵食のシミュレーター、地震と火山の分布地図で学びます。確認クイズ9問つき。</p>
-      </a>
-
-      <a class="card" href="/thematic/sonraku-toshi/" data-date="2026-11-18" data-field="人口・都市">
-        <span class="kind">授業教材</span>
-        <h3>人はなぜ“そこ”に集まる？ ― 村落から大都市圏へ</h3>
-        <p>集落ができやすい場所を「水」と「水害」から判定し、村落の形、厚木が都市に育った理由、都市の内部構造、大都市圏の発展段階まで、身近な地域を例に学びます。</p>
-      </a>
-
-      <a class="card" href="/thematic/toshi-mondai/" data-date="2026-11-18" data-field="人口・都市">
-        <span class="kind">授業教材</span>
-        <h3>同じ“都会に人が集まる”なのに、問題が違うのはなぜ？</h3>
-        <p>プッシュ要因・プル要因の仕分け、2つの都市のシミュレーション、ニュータウンの比較、インナーシティ問題の連鎖から、発展途上国と先進国の都市問題の違いを考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/gentrification/" data-date="2026-11-18" data-field="人口・都市">
-        <span class="kind">授業教材</span>
-        <h3>衰退した都心を再生するためには？ ― 都心に戻ってきたのは誰？</h3>
-        <p>ロンドン・ドックランズと東京・月島の比較、都心回帰、都市再開発の型、ニュータウンの高齢化、本厚木駅前の再開発、コンパクトシティまで。都心の再生で誰が得をし誰が困るのかを考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/urban-structure/" data-date="2026-11-16" data-field="人口・都市">
-        <span class="kind">3D教材</span>
-        <h3>都市の内部構造を3Dで旅する</h3>
-        <p>中心業務地区（CBD）から郊外団地まで。東京の9つの地区を番組形式の3Dでたどり、都市の内部がなぜ「分かれて」いるのかを学びます（約5分・音声つき）。</p>
-      </a>
-
-      <a class="card" href="/thematic/rain-temp-chart/" data-date="2026-07-16" data-field="自然環境">
-        <span class="kind">地図教材</span>
-        <h3>世界の雨温図・ハイサーグラフ マップ</h3>
-        <p>気象庁の平年値（1991〜2020年）による219地点の雨温図・ハイサーグラフを、地図から呼び出して表示。最大4地点を同じ目盛りで比べられ、緯線や主な海流も重ねて表示できます。</p>
-      </a>
-
-      <a class="card" href="/geography-basic/sdgs_people/" data-date="2026-10-14" data-field="地球的課題">
-        <span class="kind">授業ワーク</span>
-        <h3>SDGs「People」― 貧困の悪循環を断ち切る</h3>
-        <p>絶対的貧困・相対的貧困をデータで確かめ、「貧困の悪循環」を断ち切る手立てを考えます。水くみシミュレーター、調べ学習ワーク、確認クイズつき。</p>
-      </a>
-
-      <a class="card" href="/geography-basic/K%C3%B6ppen/" data-date="2026-07-16" data-field="自然環境">
-        <span class="kind">授業教材</span>
-        <h3>世界の気候と人々のくらし</h3>
-        <p>気温と降水のしくみから、ケッペンの気候区分の判定フローチャート、雨の帯が季節で動くようすのシミュレーター、雨温図の比較まで。気候の成り立ちを順を追って学べます。</p>
-      </a>
-
-      <a class="card" href="/thematic/industrial02/" data-date="2026-07-15" data-field="資源・産業">
-        <span class="kind">企業事例</span>
-        <h3>工業の知識集約化ラボ</h3>
-        <p>東レ・任天堂・富士フイルムの3社の100年をたどり、「労働集約 → 資本集約 → 知識集約」という工業の変化を体験的に学びます。</p>
-      </a>
-
-      <a class="card" href="/thematic/industrial03/" data-date="2026-07-15" data-field="資源・産業">
-        <span class="kind">企業事例</span>
-        <h3>グローバル工業ラボ</h3>
-        <p>スマイルカーブ、スマートフォンの国際分業、自動車の生産移転、知的財産の収支、TSMCの熊本進出などから、現代の工業をR&amp;D・特許の視点で読み解きます。</p>
-      </a>
-
-      <a class="card" href="/thematic/butsuryu-ido/" data-date="2026-12-24" data-field="交通・通信">
-        <span class="kind">授業教材</span>
-        <h3>物流と人の移動 ― なぜ、モノも人も国境をこえて動くのだろう？</h3>
-        <p>社長になってTシャツ工場の場所を決めたり、コンテナ船と手作業の積みおろしをくらべたり、地球儀で運河や海峡を止めて船の遠回りを調べたり。2026年のホルムズ海峡と日本の原油輸入、ドバイの人口ピラミッド、旅行者のグラフも動かしながら、世界を動くモノと人のしくみと、つながりが生む課題を考えます。</p>
-      </a>
-
-      <a class="card" href="/thematic/noritsugi-master/" data-date="2026-07-08" data-field="交通・通信">
-        <span class="kind">ゲーム</span>
-        <h3>ノリツギマスター 全国乗り継ぎレース</h3>
-        <p>限られた予算で公共交通を乗り継ぎ、ゴールまでの速さを競うゲーム。交通網の密度や海峡の影響などを「移動の意思決定」を通して体感できます。</p>
-      </a>
-
-      <a class="card" href="/thematic/industrial01/" data-date="2026-07-05" data-field="資源・産業">
-        <span class="kind">3D教材</span>
-        <h3>工業立地論を3Dで学ぶ</h3>
-        <p>ウェーバーの工業立地論をもとに、原料・労働力・市場・臨海・臨空港・集積の6つの立地指向を、3Dの番組形式でたどります。</p>
-      </a>
-
-      <a class="card" href="/thematic/urban-problems/" data-date="2026-07-05" data-field="人口・都市">
-        <span class="kind">シミュレーター</span>
-        <h3>都市問題シミュレーター</h3>
-        <p>発展途上国のプッシュ型と先進国のプル型、2つの人口移動モデルを左右で比較。スラムの形成やジェントリフィケーションのちがいを可視化します。</p>
-      </a>
-
+    <div class="subject" id="tankyu" role="tabpanel" aria-labelledby="tab-tankyu" hidden>
+      <div class="themes">
+        <section class="theme" id="tankyu-1" aria-labelledby="tankyu-1-t">
+          <div class="theme-head"><span class="tno">1</span><h3 id="tankyu-1-t">農林水産業</h3><span class="term">前期</span><a class="self" href="#tankyu-1" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+          <p class="empty">このテーマの教材は準備中です。学習内容は総合資料で確かめられます：<a href="/geography-advanced/#p121">農林水産業</a>／<a href="/geography-advanced/#p122">食料問題</a></p>
+        </section>
+        <section class="theme" id="tankyu-2" aria-labelledby="tankyu-2-t">
+          <div class="theme-head"><span class="tno">2</span><h3 id="tankyu-2-t">鉱工業</h3><span class="term">前期</span><a class="self" href="#tankyu-2" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+        <section class="theme" id="tankyu-3" aria-labelledby="tankyu-3-t">
+          <div class="theme-head"><span class="tno">3</span><h3 id="tankyu-3-t">第三次産業・観光</h3><span class="term">後期</span><a class="self" href="#tankyu-3" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+          <p class="empty">このテーマの教材は準備中です。学習内容は総合資料で確かめられます：<a href="/geography-advanced/#p124">工業と第三次産業</a>／<a href="/geography-advanced/#p133">観光</a></p>
+        </section>
+        <section class="theme" id="tankyu-4" aria-labelledby="tankyu-4-t">
+          <div class="theme-head"><span class="tno">4</span><h3 id="tankyu-4-t">村落・都市と都市問題</h3><span class="term">後期</span><a class="self" href="#tankyu-4" aria-label="このテーマへのリンク">#リンク</a></div>
+          <div class="cards"></div>
+        </section>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- ===================== ツール ===================== -->
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">TOOLS</span>
+      <h2>ツール</h2>
+      <p>単元をまたいで使える地図・シミュレーター・3D教材・ゲームです。<a class="self" href="#tools" style="color:var(--muted);font-size:.86rem">#リンク</a></p>
+    </div>
+    <div class="cards" id="toolCards"></div>
+  </div>
+</section>
+
+<!-- ===================== カード置き場 =====================
+     すべての教材カードをここに置きます（この場所には表示されません）。
+     属性に従って、授業教材の各テーマ・ツール欄・関連ツール・新着へ自動で振り分けます。
+     書き方は CLAUDE.md の「4. トップページのカード」を見てください。
+       data-role    … lesson（授業教材）／tool（ツール）／game（地理ゲーム）
+       data-theme   … 授業教材のテーマ（sogo-1〜sogo-4、tankyu-1〜tankyu-4）
+       data-order   … テーマ内・ツール欄での順番（小さい順。カードの番号になります）
+       data-type    … ツールの種類（地図／シミュレーター／3D／ゲーム）
+       data-related … 「関連ツール」として名前を出すテーマ（空白区切りで複数可）
+       data-name    … 関連ツールのリンクに使う短い名前
+       data-date    … 公開日（新着と、公開から30日間の「NEW」に使います）
+       data-field   … 分野（カードの色）：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題 -->
+<div id="pool" hidden>
+
+  <!-- ===== 地理総合 1 グローバルにつながる世界 ===== -->
+  <a class="card" href="/thematic/kyumen-sekai/" data-role="lesson" data-theme="sogo-1" data-order="1" data-date="2026-12-24" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>球面上の世界 ― 緯度と経度で、くらしはどう変わる？</h3>
+    <p>地球儀を回して、緯度・経度、季節と昼の長さ、時差のしくみを確かめます。</p>
+  </a>
+  <a class="card" href="/thematic/chizu-sekai/" data-role="lesson" data-theme="sogo-1" data-order="2" data-date="2026-12-24" data-field="人口・都市">
+    <span class="kind">授業教材</span>
+    <h3>地図の世界 ― なぜ、いろいろな地図を使い分けるのだろう？</h3>
+    <p>図法・統計地図・GISを動かしてくらべ、目的に合った地図の選び方を考えます。</p>
+  </a>
+  <a class="card" href="/thematic/kokka-kokkagun/" data-role="lesson" data-theme="sogo-1" data-order="3" data-date="2026-12-24" data-field="地球的課題">
+    <span class="kind">授業教材</span>
+    <h3>国家と国家群 ― なぜ国境はなくならないのだろう？</h3>
+    <p>国境の町バールレや排他的経済水域から、国境の役割と国家群を考えます。</p>
+  </a>
+  <a class="card" href="/thematic/kotsu-tsushin/" data-role="lesson" data-theme="sogo-1" data-order="4" data-date="2026-12-24" data-field="交通・通信">
+    <span class="kind">授業教材</span>
+    <h3>交通・通信 ― なぜ「世界は縮んだ」といえるのだろう？</h3>
+    <p>移動時間で地図をかき直し、「世界が縮んだ」ようすを確かめます。</p>
+  </a>
+  <a class="card" href="/thematic/butsuryu-ido/" data-role="lesson" data-theme="sogo-1" data-order="5" data-date="2026-12-24" data-field="交通・通信">
+    <span class="kind">授業教材</span>
+    <h3>物流と人の移動 ― なぜ、モノも人も国境をこえて動くのだろう？</h3>
+    <p>工場の場所選びや運河・海峡を止める地球儀で、モノと人の動きを考えます。</p>
+  </a>
+
+  <!-- ===== 地理総合 2 世界の人々のくらし ===== -->
+  <a class="card" href="/geography-basic/K%C3%B6ppen/" data-role="lesson" data-theme="sogo-2" data-order="1" data-date="2026-07-16" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>世界の気候と人々のくらし</h3>
+    <p>気温と降水のしくみから、ケッペンの気候区分の判定までを学びます。</p>
+  </a>
+
+  <!-- ===== 地理総合 3 地球的課題の解決 ===== -->
+  <a class="card" href="/geography-basic/sdgs_people/" data-role="lesson" data-theme="sogo-3" data-order="1" data-date="2026-10-14" data-field="地球的課題">
+    <span class="kind">授業ワーク</span>
+    <h3>SDGs「People」― 貧困の悪循環を断ち切る</h3>
+    <p>貧困をデータで確かめ、「貧困の悪循環」を断ち切る手立てを考えます。</p>
+  </a>
+
+  <!-- ===== 地理総合 4 自然環境と防災 ===== -->
+  <a class="card" href="/thematic/daichikei/" data-role="lesson" data-theme="sogo-4" data-order="1" data-date="2026-12-09" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>地球規模の大地形 ― プレートの動きがつくる地形</h3>
+    <p>大陸移動説とプレートテクトニクスから、大地形のでき方を学びます。</p>
+  </a>
+  <a class="card" href="/thematic/shochikei/" data-role="lesson" data-theme="sogo-4" data-order="2" data-date="2026-12-23" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>地域規模の小地形（河川地形）― 川をたどれば、くらしが見える</h3>
+    <p>扇状地や三角州のでき方を立体図でたどり、土地の使い方を考えます。</p>
+  </a>
+  <a class="card" href="/thematic/jishin-bousai/" data-role="lesson" data-theme="sogo-4" data-order="3" data-date="2026-12-14" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>地震と防災 ― しくみを知り、過去の震災から備えを考える</h3>
+    <p>地震が起こるしくみと過去の震災から、これからの備えを考えます。</p>
+  </a>
+  <a class="card" href="/thematic/kazan-bousai/" data-role="lesson" data-theme="sogo-4" data-order="4" data-date="2026-12-21" data-field="自然環境">
+    <span class="kind">授業教材</span>
+    <h3>火山とともに暮らす ― 命を守る・生活を守る</h3>
+    <p>火山ができる場所や降灰シミュレーターから、命と生活を守る方法を考えます。</p>
+  </a>
+
+  <!-- ===== 地理探究 2 鉱工業 ===== -->
+  <a class="card" href="/thematic/industrial02/" data-role="lesson" data-theme="tankyu-2" data-order="1" data-date="2026-07-15" data-field="資源・産業">
+    <span class="kind">企業事例</span>
+    <h3>工業の知識集約化ラボ</h3>
+    <p>東レ・任天堂・富士フイルムの100年から、工業の知識集約化をたどります。</p>
+  </a>
+  <a class="card" href="/thematic/industrial03/" data-role="lesson" data-theme="tankyu-2" data-order="2" data-date="2026-07-15" data-field="資源・産業">
+    <span class="kind">企業事例</span>
+    <h3>グローバル工業ラボ</h3>
+    <p>スマートフォンの国際分業から、R&amp;D・特許の視点で工業を読み解きます。</p>
+  </a>
+
+  <!-- ===== 地理探究 4 村落・都市と都市問題 ===== -->
+  <a class="card" href="/thematic/sonraku-toshi/" data-role="lesson" data-theme="tankyu-4" data-order="1" data-date="2026-11-18" data-field="人口・都市">
+    <span class="kind">授業教材</span>
+    <h3>人はなぜ“そこ”に集まる？ ― 村落から大都市圏へ</h3>
+    <p>集落ができやすい場所の判定から、村落の形や大都市圏の発展までを学びます。</p>
+  </a>
+  <a class="card" href="/thematic/toshi-mondai/" data-role="lesson" data-theme="tankyu-4" data-order="2" data-date="2026-11-18" data-field="人口・都市">
+    <span class="kind">授業教材</span>
+    <h3>同じ“都会に人が集まる”なのに、問題が違うのはなぜ？</h3>
+    <p>2つの都市のシミュレーションから、途上国と先進国の都市問題をくらべます。</p>
+  </a>
+  <a class="card" href="/thematic/gentrification/" data-role="lesson" data-theme="tankyu-4" data-order="3" data-date="2026-11-18" data-field="人口・都市">
+    <span class="kind">授業教材</span>
+    <h3>衰退した都心を再生するためには？ ― 都心に戻ってきたのは誰？</h3>
+    <p>ロンドンと東京・月島から、都心の再生で誰が得をし誰が困るかを考えます。</p>
+  </a>
+  <a class="card" href="/thematic/nimby/" data-role="lesson" data-theme="tankyu-4" data-order="4" data-date="2026-12-11" data-field="人口・都市">
+    <span class="kind">授業教材</span>
+    <h3>必要なのに「うちの近くはイヤ」？ ― NIMBYから考えるまちづくり</h3>
+    <p>必要なのに近くには来てほしくない施設から、NIMBYと合意形成を考えます。</p>
+  </a>
+
+  <!-- ===== ツール ===== -->
+  <a class="card" href="/thematic/rain-temp-chart/" data-role="tool" data-type="地図" data-order="1" data-name="世界の雨温図・ハイサーグラフ マップ" data-related="sogo-2" data-date="2026-07-16" data-field="自然環境">
+    <span class="kind">地図</span>
+    <h3>世界の雨温図・ハイサーグラフ マップ</h3>
+    <p>気象庁の平年値による219地点の雨温図・ハイサーグラフを、地図から比べられます。</p>
+  </a>
+  <a class="card" href="/thematic/deeptime/" data-role="tool" data-type="シミュレーター" data-order="2" data-name="ディープタイム" data-related="sogo-4" data-date="2026-12-21" data-field="自然環境">
+    <span class="kind">シミュレーター</span>
+    <h3>ディープタイム ― 地形シミュレーター</h3>
+    <p>雨・川・氷河・溶岩・波が地形をつくるようすを3Dで計算します（WebGL2が必要）。</p>
+  </a>
+  <a class="card" href="/thematic/urban-problems/" data-role="tool" data-type="シミュレーター" data-order="3" data-name="都市問題シミュレーター" data-related="sogo-3 tankyu-4" data-date="2026-07-05" data-field="人口・都市">
+    <span class="kind">シミュレーター</span>
+    <h3>都市問題シミュレーター</h3>
+    <p>途上国のプッシュ型と先進国のプル型、2つの人口移動モデルを左右でくらべます。</p>
+  </a>
+  <a class="card" href="/thematic/urban-structure/" data-role="tool" data-type="3D" data-order="4" data-name="都市の内部構造を3Dで旅する" data-related="tankyu-4" data-date="2026-11-16" data-field="人口・都市">
+    <span class="kind">3D</span>
+    <h3>都市の内部構造を3Dで旅する</h3>
+    <p>東京の9つの地区を3Dでたどり、都市の内部構造を学びます（約5分・音声つき）。</p>
+  </a>
+  <a class="card" href="/thematic/industrial01/" data-role="tool" data-type="3D" data-order="5" data-name="工業立地論を3Dで学ぶ" data-related="tankyu-2" data-date="2026-07-05" data-field="資源・産業">
+    <span class="kind">3D</span>
+    <h3>工業立地論を3Dで学ぶ</h3>
+    <p>ウェーバーの工業立地論をもとに、6つの立地指向を3Dでたどります。</p>
+  </a>
+  <a class="card" href="/thematic/noritsugi-master/" data-role="tool" data-type="ゲーム" data-order="6" data-name="ノリツギマスター" data-related="sogo-1" data-date="2026-07-08" data-field="交通・通信">
+    <span class="kind">ゲーム</span>
+    <h3>ノリツギマスター 全国乗り継ぎレース</h3>
+    <p>限られた予算で公共交通を乗り継ぎ、ゴールまでの速さを競うゲームです。</p>
+  </a>
+
+  <!-- ===== 地理ゲーム（上の「地理ゲーム」欄に大きく表示。ここは新着・関連ツール用） ===== -->
+  <a class="card" href="/thematic/machilabo/" data-role="game" data-type="ゲーム" data-name="まちラボ" data-related="sogo-4 tankyu-2 tankyu-4" data-date="2026-12-16" data-field="人口・都市">
+    <span class="kind">ゲーム（試作版）</span>
+    <h3>まちラボ ― まちづくり学習ゲーム</h3>
+    <p>地形の上に63種類の施設を置いて街をつくる、3つのモードのまちづくりゲーム。</p>
+  </a>
+
+</div>
 
 <!-- ===================== 総合資料 ===================== -->
 <section class="band alt" id="labs">
@@ -657,7 +788,9 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     <div class="foot-inner">
       <span class="foot-name">あらじお蔵</span>
       <nav class="foot-links" aria-label="フッター">
-        <a href="#materials">個別教材</a>
+        <a href="#game">地理ゲーム</a>
+        <a href="#lessons">授業教材</a>
+        <a href="#tools">ツール</a>
         <a href="#labs">総合資料</a>
         <a href="#site-policy">サイトポリシー</a>
         <a href="#privacy">プライバシーポリシー</a>
@@ -674,50 +807,41 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
 <script>
 (function(){
   const NEW_DAYS = 30;  // 公開から何日間「NEW」を付けるか
-  const FIELD_ORDER = ['自然環境','資源・産業','交通・通信','人口・都市','生活文化','地球的課題'];
+  const SUBJECTS = ['sogo', 'tankyu'];  // 科目の切り替え（#sogo-1 などのテーマidの前半）
 
-  const grid = document.getElementById('cards');
-  const cards = Array.from(grid.querySelectorAll('.card'));
+  const pool = document.getElementById('pool');
+  const items = Array.from(pool.querySelectorAll('.card'));
   const today = new Date(); today.setHours(0,0,0,0);
   const dotted = d => d.replace(/-/g, '.');
+  const byOrder = (a, b) => (+a.dataset.order || 999) - (+b.dataset.order || 999);
+  const isNew = card => {
+    const days = (today - new Date((card.dataset.date || '') + 'T00:00:00')) / 864e5;
+    return days >= 0 && days <= NEW_DAYS;
+  };
+  const shortName = card => card.dataset.name || card.querySelector('h3').textContent.split('―')[0].trim();
+  const newBadge = () => { const b = document.createElement('span'); b.className = 'new'; b.textContent = 'NEW'; return b; };
 
-  // 公開日の新しい順に並べ替え
-  cards.sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || ''));
-
-  cards.forEach(card => {
-    grid.appendChild(card);
-    const date = card.dataset.date || '';
-    const field = card.dataset.field || '';
-
-    // NEW バッジ
-    const pub = new Date(date + 'T00:00:00');
-    const days = (today - pub) / 864e5;
-    if (days >= 0 && days <= NEW_DAYS) {
-      const badge = document.createElement('span');
-      badge.className = 'new';
-      badge.textContent = 'NEW';
-      card.querySelector('.kind').appendChild(badge);
-    }
-
-    // 分野タグと公開日
+  // カードの飾り（NEW・分野タグ・公開日）
+  items.forEach(card => {
+    if (isNew(card)) card.querySelector('.kind').appendChild(newBadge());
     const meta = document.createElement('span');
     meta.className = 'meta';
     const tag = document.createElement('span');
     tag.className = 'ftag';
-    tag.textContent = field;
+    tag.textContent = card.dataset.field || '';
     meta.appendChild(tag);
-    if (date) {
+    if (card.dataset.date) {
       const t = document.createElement('time');
-      t.dateTime = date;
-      t.textContent = dotted(date) + ' 公開';
+      t.dateTime = card.dataset.date;
+      t.textContent = dotted(card.dataset.date) + ' 公開';
       meta.appendChild(t);
     }
     card.appendChild(meta);
   });
 
-  // 新着ボックス（上位3件）
+  // 新着ボックス（すべてのカードから公開日の新しい順に3件）
   const list = document.getElementById('latestList');
-  cards.slice(0, 3).forEach(card => {
+  items.slice().sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || '')).slice(0, 3).forEach(card => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = card.getAttribute('href');
@@ -731,60 +855,87 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     li.appendChild(a);
     list.appendChild(li);
   });
-  if (cards.length) document.getElementById('latest').hidden = false;
+  if (items.length) document.getElementById('latest').hidden = false;
 
-  // 分野の絞り込み
-  const filter = document.getElementById('filter');
-  const count = document.getElementById('count');
-  const fields = [...new Set(cards.map(c => c.dataset.field).filter(Boolean))]
-    .sort((a, b) => {
-      const ia = FIELD_ORDER.indexOf(a), ib = FIELD_ORDER.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-    });
+  // 地理ゲーム欄の NEW
+  const game = items.find(c => c.dataset.role === 'game');
+  if (game && isNew(game)) document.getElementById('gameKind').appendChild(newBadge());
 
-  function makeButton(label, value, n){
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-pressed', value === '' ? 'true' : 'false');
-    if (value) b.dataset.field = value; else b.dataset.all = '';
-    b.append(label + ' ');
-    const s = document.createElement('span');
-    s.className = 'n';
-    s.textContent = n;
-    b.appendChild(s);
-    b.addEventListener('click', () => apply(value));
-    filter.appendChild(b);
-  }
-  function apply(value){
-    let shown = 0;
-    cards.forEach(c => {
-      const hit = !value || c.dataset.field === value;
-      c.hidden = !hit;
-      if (hit) shown++;
+  // 授業教材：テーマごとに順番どおりに並べ、番号を付ける
+  document.querySelectorAll('.theme').forEach(theme => {
+    const box = theme.querySelector('.cards');
+    const lessons = items.filter(c => c.dataset.role === 'lesson' && c.dataset.theme === theme.id).sort(byOrder);
+    lessons.forEach((card, i) => {
+      const no = document.createElement('span');
+      no.className = 'no';
+      no.textContent = i + 1;
+      no.setAttribute('aria-label', (i + 1) + '番目');
+      card.querySelector('.kind').prepend(no);
+      box.appendChild(card);
     });
-    filter.querySelectorAll('button').forEach(b => {
-      const v = b.hasAttribute('data-all') ? '' : b.dataset.field;
-      b.setAttribute('aria-pressed', v === value ? 'true' : 'false');
+    box.hidden = !lessons.length;
+
+    // 関連ツール（カードにせず、文字のリンクで）
+    const rel = items.filter(c => c.dataset.role !== 'lesson' && (c.dataset.related || '').split(/\s+/).includes(theme.id)).sort(byOrder);
+    if (rel.length) {
+      const p = document.createElement('p');
+      p.className = 'related';
+      const b = document.createElement('b');
+      b.textContent = '関連ツール：';
+      p.appendChild(b);
+      rel.forEach((card, i) => {
+        if (i) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '／'; s.setAttribute('aria-hidden', 'true'); p.appendChild(s); }
+        const a = document.createElement('a');
+        a.href = card.getAttribute('href');
+        a.textContent = shortName(card);
+        p.append(a, '（' + (card.dataset.type || '') + '）');
+      });
+      const empty = theme.querySelector('.empty');
+      theme.insertBefore(p, empty || null);
+    }
+  });
+
+  // ツール欄
+  const toolBox = document.getElementById('toolCards');
+  items.filter(c => c.dataset.role === 'tool').sort(byOrder).forEach(card => toolBox.appendChild(card));
+
+  // 科目の切り替え
+  const tabs = Array.from(document.querySelectorAll('.subj-switch [data-subj]'));
+  tabs.forEach(t => {
+    t.querySelector('.n').textContent = items.filter(c => c.dataset.role === 'lesson' && (c.dataset.theme || '').startsWith(t.dataset.subj + '-')).length + '件';
+    t.addEventListener('click', () => {
+      showSubject(t.dataset.subj);
+      history.replaceState(null, '', '#' + t.dataset.subj);
     });
-    count.textContent = (value ? value + 'の教材：' : '全') + shown + '件';
+  });
+  function showSubject(subj){
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.subj === subj ? 'true' : 'false'));
+    SUBJECTS.forEach(s => { document.getElementById(s).hidden = s !== subj; });
   }
-  makeButton('すべて', '', cards.length);
-  fields.forEach(f => makeButton(f, f, cards.filter(c => c.dataset.field === f).length));
-  filter.hidden = false;
-  apply('');
+
+  // #リンク：#sogo・#tankyu-4 などで科目を切り替えて、その場所を開く
+  function openHash(scroll){
+    const id = decodeURIComponent(location.hash.slice(1));
+    const subj = SUBJECTS.find(s => id === s || id.startsWith(s + '-'));
+    if (subj) {
+      showSubject(subj);
+      const el = document.getElementById(id === subj ? 'lessons' : id);
+      if (el && scroll) el.scrollIntoView();
+      return;
+    }
+    const el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') { el.open = true; if (scroll) el.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', () => openHash(true));
+  openHash(true);
 
   // #site-policy / #privacy へのリンクで該当ポリシーを開く
-  function openDetails(id){
-    const el = id && document.getElementById(decodeURIComponent(id));
-    if (el && el.tagName === 'DETAILS') el.open = true;
-    return el;
-  }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
-    if (a) openDetails(a.getAttribute('href').slice(1));
+    if (!a) return;
+    const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (el && el.tagName === 'DETAILS') el.open = true;
   });
-  const initial = openDetails(location.hash.slice(1));
-  if (initial && initial.tagName === 'DETAILS') initial.scrollIntoView();
 })();
 </script>
 </body>

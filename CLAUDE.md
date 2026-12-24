@@ -48,20 +48,57 @@ Claude Code でも、チャットの Claude でも、**作業を始める前に�
 
 ## 4. トップページのカード
 
-`/index.html` の `<div class="cards" id="cards">` の中に、次の形式で1枚追加する。置く位置はどこでもよい（表示は公開日の新しい順に自動で並ぶ）。
+トップページの構成：冒頭（地理総合・地理探究へのボタン、新着の教材）→ 地理ゲーム → 授業教材 → ツール → 総合資料 → このサイトについて
+
+すべてのカードは `/index.html` の **カード置き場 `<div id="pool" hidden>`** に置く。置く位置はどこでもよい。JavaScript が属性を読んで、授業教材の各テーマ・ツール欄・関連ツール・新着へ自動で振り分ける。
+
+### 授業教材（テーマの中に番号付きカードで並ぶ）
 
 ```html
-<a class="card" href="/thematic/<名前>/" data-date="YYYY-MM-DD" data-field="自然環境">
+<a class="card" href="/thematic/<名前>/" data-role="lesson" data-theme="sogo-1" data-order="6" data-date="YYYY-MM-DD" data-field="交通・通信">
   <span class="kind">授業教材</span>
   <h3>教材名</h3>
-  <p>紹介文（2〜3文。何ができる教材かを書く）</p>
+  <p>紹介文（1〜2行。何ができる教材かを短く書く）</p>
 </a>
 ```
 
-- `data-field`（分野）は次のどれか：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題
-- `kind`（形式）の例：授業教材／シミュレーター／ゲーム（試作版）／3D教材
+- `data-theme`（テーマ）：
+  - 地理総合：`sogo-1` グローバルにつながる世界（前期中間）／`sogo-2` 世界の人々のくらし（前期期末）／`sogo-3` 地球的課題の解決（後期中間）／`sogo-4` 自然環境と防災（後期期末）
+  - 地理探究：`tankyu-1` 農林水産業（前期）／`tankyu-2` 鉱工業（前期）／`tankyu-3` 第三次産業・観光（後期）／`tankyu-4` 村落・都市と都市問題（後期）
+- `data-order`：テーマ内の授業の順番。小さい順に並び、カードの番号（1, 2, 3…）になる。
+- 教材のないテーマ（`tankyu-1`・`tankyu-3`）には「準備中」の枠があり、総合資料の該当単元へリンクしている。教材を入れたら、その `<p class="empty">` は消してよい。
+- テーマを増やす・名前を変えるときは、授業教材欄の `<section class="theme" id="…">` を編集する。テーマの `id` は #リンク（例 `/#sogo-4`）なので、むやみに変えない。
+
+### ツール（ツール欄にカードで並び、関連するテーマの下に文字リンクで出る）
+
+```html
+<a class="card" href="/thematic/<名前>/" data-role="tool" data-type="シミュレーター" data-order="7" data-name="短い名前" data-related="sogo-4 tankyu-4" data-date="YYYY-MM-DD" data-field="自然環境">
+  <span class="kind">シミュレーター</span>
+  <h3>ツール名</h3>
+  <p>紹介文（1〜2行）</p>
+</a>
+```
+
+- `data-type` と `kind`（種類）は次のどれか：地図／シミュレーター／3D／ゲーム
+- `data-related`：「関連ツール」として名前を出すテーマの id（空白区切りで複数可）。`data-name` がそのリンクの文字になる。
+- `data-order`：ツール欄での順番。
+
+### 地理ゲーム（まちラボ）
+
+- まちラボは「地理ゲーム」欄に大きく表示している（画像は `/thematic/machilabo/screen-play.jpg`）。カード置き場にも `data-role="game"` のカードがあり、新着と関連ツールに使う。
+- まちラボの施設数・モードの内容が変わったら、地理ゲーム欄の文と、まちラボ本体の `description`・OGP の文をそろえて直す。
+
+### 共通
+
+- `data-date`：公開日。新着欄（新しい順に3件）と、公開から30日間の「NEW」に使う。
+- `data-field`（分野・カードの色）：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題
 - 版を上げただけのときは、カードは基本的にそのままにする（内容が大きく変わったときだけ紹介文を直す）。
 - 巡検しおり・マイクラノートはトップページに載せない。
+
+### #リンク
+
+- トップページ：`/#sogo`・`/#tankyu`（科目）、`/#sogo-1`〜`/#tankyu-4`（テーマ）、`/#game`・`/#tools`・`/#labs`
+- 総合資料：単元のボタンの `data-page` がそのまま #リンクになる（例 `/geography-basic/#p222`、`/geography-advanced/#p143`、`/geography-advanced/regional/#r6b`）。タブ（編・章・地域）は `#u1`・`#u2`…で開ける。
 
 ## 5. 公開前の点検項目
 
