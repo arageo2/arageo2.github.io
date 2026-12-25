@@ -189,17 +189,20 @@ header.site{
 .game .play{align-self:flex-start;margin-top:4px}
 
 /* ===== 授業教材 ===== */
-.subj-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
-.subj-switch button{
+.subj-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.subj-switch a{
   font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
   min-height:48px;padding:.45em 1.4em;border-radius:12px;
   background:var(--surface);color:var(--forest);border:1.5px solid var(--line);
   display:inline-flex;align-items:center;gap:.5em;transition:background .2s,border-color .2s;
 }
-.subj-switch button:hover{border-color:var(--pine)}
-.subj-switch button[aria-selected="true"]{background:var(--pine);border-color:var(--pine);color:#fff}
+.subj-switch a:hover{border-color:var(--pine);background:var(--pine);color:#fff}
+.subj-switch svg{width:16px;height:16px;flex:none}
 .subj-switch .n{font-size:.8rem;font-weight:500;opacity:.85}
-.subject[hidden]{display:none}
+.subject + .subject{margin-top:44px}
+.subj-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em .8em;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--forest)}
+.subj-title h3{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:clamp(1.35rem,2.6vw,1.6rem);letter-spacing:.04em}
+.subj-title .n{font-size:.85rem;font-weight:700;color:var(--muted)}
 .themes{display:grid;gap:22px}
 .theme{background:rgba(255,253,247,.6);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 16px}
 .theme-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;margin-bottom:14px}
@@ -326,7 +329,7 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
   .theme{padding:14px 14px 12px}
   .theme-head .self{margin-left:0}
   .game .gbody{padding:18px 16px}
-  .subj-switch button{flex:1 1 0;justify-content:center;padding:.45em .8em}
+  .subj-switch a{flex:1 1 0;justify-content:center;padding:.45em .8em}
 }
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -350,7 +353,8 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     </a>
     <nav class="site-nav" aria-label="サイト内">
       <a href="#game">地理ゲーム</a>
-      <a href="#lessons">授業教材</a>
+      <a href="#sogo">地理総合</a>
+      <a href="#tankyu">地理探究</a>
       <a href="#tools">ツール</a>
       <a href="#labs">総合資料</a>
       <a href="#about">このサイトについて</a>
@@ -436,17 +440,18 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     <div class="sec-head">
       <span class="eyebrow">LESSONS</span>
       <h2>授業教材</h2>
-      <p>授業のテーマごとに作った、1ページで完結する教材です。科目を選ぶと、テーマが授業の順に並びます。</p>
+      <p>授業のテーマごとに作った、1ページで完結する教材です。地理総合・地理探究の順に、テーマを授業の順に並べています。</p>
     </div>
 
-    <div class="subj-switch" role="tablist" aria-label="科目を選ぶ">
-      <button type="button" role="tab" id="tab-sogo" aria-controls="sogo" aria-selected="true" data-subj="sogo">地理総合 <span class="n"></span></button>
-      <button type="button" role="tab" id="tab-tankyu" aria-controls="tankyu" aria-selected="false" data-subj="tankyu">地理探究 <span class="n"></span></button>
-    </div>
+    <nav class="subj-switch" aria-label="科目へ移動">
+      <a href="#sogo">地理総合 <span class="n" data-subj="sogo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a href="#tankyu">地理探究 <span class="n" data-subj="tankyu"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </nav>
 
     <!-- ▼ テーマの枠。教材カードはカード置き場（#pool）から自動で入ります。
          id（例 sogo-1）は「#リンク」になるので、変えないでください。 -->
-    <div class="subject" id="sogo" role="tabpanel" aria-labelledby="tab-sogo">
+    <div class="subject" id="sogo" role="region" aria-labelledby="sogo-title">
+      <div class="subj-title"><h3 id="sogo-title">地理総合</h3><span class="n" data-subj="sogo"></span></div>
       <div class="themes">
         <section class="theme" id="sogo-1" aria-labelledby="sogo-1-t">
           <div class="theme-head"><span class="tno">1</span><h3 id="sogo-1-t">グローバルにつながる世界</h3><span class="term">前期中間</span><a class="self" href="#sogo-1" aria-label="このテーマへのリンク">#リンク</a></div>
@@ -467,7 +472,8 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
       </div>
     </div>
 
-    <div class="subject" id="tankyu" role="tabpanel" aria-labelledby="tab-tankyu" hidden>
+    <div class="subject" id="tankyu" role="region" aria-labelledby="tankyu-title">
+      <div class="subj-title"><h3 id="tankyu-title">地理探究</h3><span class="n" data-subj="tankyu"></span></div>
       <div class="themes">
         <section class="theme" id="tankyu-1" aria-labelledby="tankyu-1-t">
           <div class="theme-head"><span class="tno">1</span><h3 id="tankyu-1-t">農林水産業</h3><span class="term">前期</span><a class="self" href="#tankyu-1" aria-label="このテーマへのリンク">#リンク</a></div>
@@ -858,7 +864,6 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
 <script>
 (function(){
   const NEW_DAYS = 30;  // 公開から何日間「NEW」を付けるか
-  const SUBJECTS = ['sogo', 'tankyu'];  // 科目の切り替え（#sogo-1 などのテーマidの前半）
 
   const pool = document.getElementById('pool');
   const items = Array.from(pool.querySelectorAll('.card'));
@@ -952,32 +957,19 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
   const toolBox = document.getElementById('toolCards');
   items.filter(c => c.dataset.role === 'tool').sort(byOrder).forEach(card => toolBox.appendChild(card));
 
-  // 科目の切り替え
-  const tabs = Array.from(document.querySelectorAll('.subj-switch [data-subj]'));
-  tabs.forEach(t => {
-    t.querySelector('.n').textContent = items.filter(c => c.dataset.role === 'lesson' && (c.dataset.theme || '').startsWith(t.dataset.subj + '-')).length + '件';
-    t.addEventListener('click', () => {
-      showSubject(t.dataset.subj);
-      history.replaceState(null, '', '#' + t.dataset.subj);
-    });
+  // 科目ごとの教材数（科目へ移動するボタンと、科目の見出しの横）
+  document.querySelectorAll('#lessons .n[data-subj]').forEach(n => {
+    n.textContent = items.filter(c => c.dataset.role === 'lesson' && (c.dataset.theme || '').startsWith(n.dataset.subj + '-')).length + '件';
   });
-  function showSubject(subj){
-    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.subj === subj ? 'true' : 'false'));
-    SUBJECTS.forEach(s => { document.getElementById(s).hidden = s !== subj; });
-  }
 
-  // #リンク：#sogo・#tankyu-4 などで科目を切り替えて、その場所を開く
+  // #リンク：ポリシー（<details>）を開く。科目・テーマはふつうのページ内リンクで移動する
   function openHash(scroll){
     const id = decodeURIComponent(location.hash.slice(1));
-    const subj = SUBJECTS.find(s => id === s || id.startsWith(s + '-'));
-    if (subj) {
-      showSubject(subj);
-      const el = document.getElementById(id === subj ? 'lessons' : id);
-      if (el && scroll) el.scrollIntoView();
-      return;
-    }
     const el = id && document.getElementById(id);
-    if (el && el.tagName === 'DETAILS') { el.open = true; if (scroll) el.scrollIntoView(); }
+    if (!el) return;
+    if (el.tagName === 'DETAILS') el.open = true;
+    // カードは読み込み後に入るので、開いたときは改めてその場所へ移動する
+    if (scroll) el.scrollIntoView();
   }
   window.addEventListener('hashchange', () => openHash(true));
   openHash(true);
