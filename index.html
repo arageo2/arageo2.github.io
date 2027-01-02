@@ -451,9 +451,9 @@ footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underlin
 #author .gp-intro .gp-inner>div>div:first-child{font:800 46px/1.5 var(--min);letter-spacing:.06em}
 #author .gp-intro span{font:500 18px var(--zen);letter-spacing:.03em}
 #author .gp-intro .gp-inner>div>div+div{font-size:19px;letter-spacing:.07em;margin-top:12px}
-#author .gp-row,#author .gp-map,#author .return{width:var(--width);margin:auto;padding:30px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:22% 1fr;align-items:start}
-#author .gp-row>div:first-child,#author .gp-map>div:first-child{font:800 25px/1.4 var(--min);display:flex;align-items:center;gap:14px}
-#author .gp-row>div:first-child:before,#author .gp-map>div:first-child:before{content:'';width:26px;height:2px;background:#40795b}
+#author .gp-row,#author .return{width:var(--width);margin:auto;padding:30px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:22% 1fr;align-items:start}
+#author .gp-row>div:first-child{font:800 25px/1.4 var(--min);display:flex;align-items:center;gap:14px}
+#author .gp-row>div:first-child:before{content:'';width:26px;height:2px;background:#40795b}
 #author .gp-row>div:nth-child(2){font-size:17px;line-height:2.05}
 #author .gp-one>div:nth-child(2){display:grid;grid-template-columns:auto 1fr;column-gap:40px;row-gap:12px}
 #author .gp-one>div:nth-child(2)>div:first-child{font-weight:700}
@@ -461,7 +461,6 @@ footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underlin
 #author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){display:flex;gap:42px;flex-wrap:wrap}
 #author .gp-row a,#author .return a{color:#23583e;font-weight:700;text-decoration:underline;text-decoration-color:#91aa94;text-underline-offset:5px}
 #author .gp-row a:after{content:' ↗';font:16px Arial}
-#author .gp-row a[href^=mailto]:after{content:''}
 #author .gp-row a:hover,#author .return a:hover{color:#07673f;text-decoration-color:currentColor}
 #author .gp-project{grid-template-columns:22% 1fr 13% 17%;align-items:center}
 #author .gp-project>div:first-child{align-self:start}
@@ -469,11 +468,10 @@ footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underlin
 #author .twologos img{display:block;width:74%;margin:auto}
 #author .twologos img+img{margin-top:12px}
 #author .gp-project>div:nth-child(2)>div+div{margin-top:9px}
-#author .gp-map iframe{height:330px;width:100%;border:0;background:#e6ecdf}
 #author .return{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border:none;font-size:15px}
 @media(max-width:960px){
   #author .gp-one>div:nth-child(2){display:block}
-  #author .gp-row,#author .gp-map{grid-template-columns:24% 1fr}
+  #author .gp-row{grid-template-columns:24% 1fr}
   #author .gp-project>img{grid-column:2;width:120px;margin-top:18px}
   #author .twologos{grid-column:2;grid-row:2;margin:18px 0 0 150px;width:160px}
   #author .gp-project>img{grid-row:2}
@@ -482,8 +480,8 @@ footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underlin
   #author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){gap:24px}
 }
 @media(max-width:720px){
-  #author .gp-row,#author .gp-map{display:block;padding:21px 0}
-  #author .gp-row>div:first-child,#author .gp-map>div:first-child{font-size:22px;margin-bottom:12px}
+  #author .gp-row{display:block;padding:21px 0}
+  #author .gp-row>div:first-child{font-size:22px;margin-bottom:12px}
   #author .gp-intro .gp-inner{height:226px;padding-top:48px}
   #author .gp-intro .gp-inner:after{display:none}
   #author .gp-intro .gp-inner>div>div:first-child{font-size:32px}
@@ -498,10 +496,9 @@ footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underlin
   #author .gp-project>img{display:inline-block;vertical-align:middle;width:34%;max-width:130px}
   #author .twologos{display:inline-block;vertical-align:middle;margin:18px 0 0 7%;width:53%;max-width:195px}
   #author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){gap:10px 20px}
-  #author .gp-map iframe{height:230px}
   #author .return{font-size:14px}
 }
-#author .gp-row>div:first-child,#author .gp-map>div:first-child{font-size:clamp(18px,1.8vw,22px);gap:10px}
+#author .gp-row>div:first-child{font-size:clamp(18px,1.8vw,22px);gap:10px}
 #author .gp-one .introcopy:first-child{grid-column:1/-1;font-weight:500;max-width:42em;margin-bottom:6px}
 #author .outreach p{font-size:14px;margin:4px 0;color:#486350;line-height:1.7}
 #author .gp-intro .subject{font:inherit;white-space:nowrap;display:inline-block}
@@ -577,9 +574,6 @@ header,main,#catalog,footer{max-width:1700px;margin-inline:auto}
 .card:hover{border-color:#548363;background:#f3f7eb}
 #lessons:focus,.theme:focus{outline:none}
 #author .gp-intro .subject{font:inherit}
-#author .gp-inner .mapopen{background:#e7eee1;width:100%;padding:25px 12px;color:var(--ink);font-weight:700;border:1px solid var(--line);border-radius:4px}
-.mapopen small{display:block;margin-top:6px}
-.mapopen:hover{outline:2px solid #346248}
 [hidden]{display:none!important}
 #author .gp-intro .gp-inner>div{max-width:62%}
 #author .gp-intro .gp-inner>div>div:first-child{font-size:clamp(32px,3.45vw,46px)}
@@ -649,17 +643,33 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:570px){
   header nav{display:flex;justify-content:space-between;gap:0;font-size:clamp(12px,3.45vw,15px)}
-  header nav button{padding:0;min-height:40px;letter-spacing:0;white-space:nowrap}
+  header nav>*{padding:0;min-height:40px;letter-spacing:0;white-space:nowrap}
 }
 @media(max-width:359px){
   header nav{display:grid;grid-template-columns:repeat(6,1fr);font-size:14px}
-  header nav button{grid-column:span 2}
-  header nav button:nth-child(4){grid-column:2/span 2}
+  header nav>*{grid-column:span 2}
 }
+
+/* 分野の色（--c：カード上の帯／--ct：分野タグの文字）。新しい分野はここに1行足す（無ければ緑） */
+.card{--c:#427453;--ct:#2d5b3d;border-top-color:var(--c)}
+.card:hover{border-top-color:var(--c)}
+.card[data-field="自然環境"]{--c:#3e7d54;--ct:#2c5e3d}
+.card[data-field="資源・産業"]{--c:#9a6a2c;--ct:#74501f}
+.card[data-field="交通・通信"]{--c:#6a5a8c;--ct:#534574}
+.card[data-field="人口・都市"]{--c:#3b6e8f;--ct:#2b5670}
+.card[data-field="生活文化"]{--c:#8a5a7a;--ct:#6c4560}
+.card[data-field="地球的課題"]{--c:#b35a3c;--ct:#8a3f27}
+.card .ftag{font-size:12px;font-weight:700;line-height:1.5;color:var(--ct);background:color-mix(in srgb,var(--c) 9%,#fffdf7);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);padding:1px 8px;border-radius:6px;white-space:nowrap}
+/* 単元の関連ツール */
+.related{margin:16px 0 0;font-size:15px;line-height:1.9;color:#46554a}
+.related b{color:#1d3a28;margin-right:.3em}
+.related a{color:#1c6141;font-weight:700;text-decoration:underline;text-decoration-color:#91aa94;text-underline-offset:4px}
+.related a:hover{text-decoration-color:currentColor}
+.related .sep{margin:0 .4em;color:#a9bfb3}
 </style>
 </head>
 <body>
-<header id="top"><a href="#top" class=logo><svg width=37 height=37 viewBox="0 0 40 40"><circle cx=20 cy=20 r=18 stroke="#074d3b" stroke-width=2 fill=none /><path fill="#074d3b" d="M2 20L16 16L20 2L24 16L38 20L24 24L20 38L16 24Z"/><circle cx=20 cy=20 r=3 fill="#f8f9ec"/></svg>あらじお蔵</a><nav><button onclick="go(0)">地理総合</button><button onclick="go(1)">地理探究</button><button onclick="go(2)">地理ゲーム</button><button onclick="go(3)">ツール</button><button onclick="go(4)">総合資料</button></nav><button class=search aria-label="教材名・用語で検索" onclick="searchAll()"><svg width=21 height=21 fill=none stroke=currentColor stroke-width=2><circle cx=9 cy=9 r=7 /><path d="M14 14L20 20"/></svg>教材名・用語で検索</button></header>
+<header id="top"><a href="#top" class=logo><svg width=37 height=37 viewBox="0 0 40 40"><circle cx=20 cy=20 r=18 stroke="#074d3b" stroke-width=2 fill=none /><path fill="#074d3b" d="M2 20L16 16L20 2L24 16L38 20L24 24L20 38L16 24Z"/><circle cx=20 cy=20 r=3 fill="#f8f9ec"/></svg>あらじお蔵</a><nav><button onclick="go(0)">地理総合</button><button onclick="go(1)">地理探究</button><button onclick="go(2)">地理ゲーム</button><button onclick="go(3)">ツール</button><button onclick="go(4)">総合資料</button><a href="/rekishi/">歴史総合</a></nav><button class=search aria-label="教材名・用語で検索" onclick="searchAll()"><svg width=21 height=21 fill=none stroke=currentColor stroke-width=2><circle cx=9 cy=9 r=7 /><path d="M14 14L20 20"/></svg>教材名・用語で検索</button></header>
 <div class=hero><article><h1>高校地理の基本を、<br>楽しく学ぶ。</h1><p>地図やシミュレーション、ゲームを通して、<br><span style="white-space:nowrap">地理の「なぜ？」</span>を自分の手で確かめられる<br>インタラクティブ教材サイトです。</p><a href="#lessons" class=btn>教材を探す <span class=arrow>→</span></a></article>
 <a class=preview target=_blank rel=noopener href="/thematic/machilabo/"><div class=scene></div><div class="caption flex"><div><b>まちラボ</b><small>地形を読んで、街をつくる</small></div><span>遊ぶ　↗</span></div></a></div><main id=lessons tabindex="-1"><div class=left><div class="flex title"><h2>授業から探す</h2><small>単元を選ぶと教材一覧へ</small></div><div id=subjects></div><div class="flex all"><small>教材名が分からないときは</small><button onclick="searchAll()">キーワードで探す　→</button></div></div>
 <div class=right id=latest><div class="flex title"><h2>新着の教材</h2><select aria-label="新着教材の絞り込み" onchange="recent()"><option value="">すべての教材</option><option value=sogo>地理総合</option><option value=tankyu>地理探究</option><option value=game>地理ゲーム</option><option value=tool>ツール</option></select></div><div id=list tabindex=-1 aria-live=polite></div><div class=pagination></div></div></main>
@@ -672,58 +682,52 @@ body:has(dialog[open]){overflow:hidden}
 <div class="gp-inner gp-row"><div>著書・出演</div><div><div>・<a href="https://www.amazon.co.jp/%E6%96%B0%E4%BA%95-%E8%B2%B4%E4%B9%8B/e/B096LZD8ZJ/ref=dp_byline_cont_pop_book_3" target="_blank" rel="noopener noreferrer">書籍</a></div><div>・<a href="http://halohalo-online.blog.jp/archives/1078537024.html" target="_blank" rel="noopener noreferrer">メディア出演</a></div></div></div>
 <div class="gp-inner gp-row outreach"><div>発信・連絡</div><div>
 <div><a href="https://x.com/geographica21" target="_blank" rel="noopener noreferrer">地理教育の発信をXで見る</a><p>授業のアイデアや教材を紹介しています。</p></div>
-<div><a href="mailto:geovoyager2002@gmail.com">メールで問い合わせる</a><p>教材や授業についてのご質問はこちらへ。</p></div>
 </div></div>
-<div class="gp-inner gp-map"><div>地図</div><div><button class="mapopen" onclick="let f=this.nextElementSibling;f.src=f.dataset.url;f.hidden=false;this.hidden=true">地図を表示する<small>Google マップに接続します</small></button><iframe hidden title="勤務校周辺の地図" loading="lazy" data-url="https://maps-api-ssl.google.com/maps?hl=ja&amp;ll=35.43101,139.361012&amp;output=embed&amp;z=17" allowfullscreen></iframe></div></div>
-<div class=return><a href="#top">← あらじお蔵に戻る</a><a href="https://www.google.com/maps/@35.43101,139.361012,17z" target="_blank" rel="noopener noreferrer">Google マップで開く</a></div>
+<div class=return><a href="#top">← あらじお蔵に戻る</a></div>
 </section>
-<div class="rules" id="site-policy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#site-policy">ご利用案内</a><h1 tabindex="-1">サイトポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#site-policy-1"><i>01</i>使い方とライセンスについて</a><a href="#site-policy-2"><i>02</i>内容の正確さについて</a><a href="#site-policy-3"><i>03</i>外部リンクについて</a><a href="#site-policy-4"><i>04</i>免責について</a></aside><div class="reading"><p class="lead-p">このウェブ教材サイト「あらじお蔵」は、高校地理を学ぶみなさんの<b>学習の手助け</b>と、先生方の<b>授業づくり・教材研究</b>のお役に立つことを目的に作られています。<b>信頼してお渡ししますので、学びのために気持ちよく使ってください。</b></p>
-
+<div class="rules" id="site-policy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#site-policy">ご利用案内</a><h1 tabindex="-1">サイトポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#site-policy-1"><i>01</i>使い方とライセンスについて</a><a href="#site-policy-2"><i>02</i>内容の正確さについて</a><a href="#site-policy-3"><i>03</i>外部リンクについて</a><a href="#site-policy-4"><i>04</i>免責について</a></aside><div class="reading"><p class="lead-p">このウェブ教材サイト「あらじお蔵」は、高校地理を学ぶみなさんの<b>学習の手助け</b>と、先生方の<b>授業づくり・教材研究</b>のお役に立つことを目的に作られています。細かい規約でガチガチに縛るつもりはありません。<b>信頼してお渡ししますので、学びのために気持ちよく使ってください。</b>それがこのサイトのいちばんのお願いです。</p>
         <section id="site-policy-1" tabindex="-1"><h2><i>01</i>使い方とライセンスについて</h2>
-        <p>授業での利用、家庭学習、リンクの共有、印刷、学校の実情に合わせた手直しも歓迎です。作者が制作した教材は、別途表示があるものを除き、<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0（表示–非営利）</a>で公開しています。</p>
-<p>非営利の目的で教材を共有・改変できます。共有するときは、<b>作者名（Takayuki Arai）、教材の出典、ライセンスへのリンク</b>を添え、変更した場合はその内容も示してください。第三者の写真・地図・ロゴなどは、それぞれの利用条件をご確認ください。</p>
-<div class="example"><b>クレジットの記載例</b><p>「<a href="https://arageo2.github.io/thematic/machilabo/" target="_blank" rel="noopener">まちラボ</a>」あらじお蔵、Takayuki Arai、<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0</a>。授業用に一部改変。</p></div>
-
-        </section><section id="site-policy-2" tabindex="-1"><h2><i>02</i>内容の正確さについて</h2>
+        <p>授業での利用、家庭学習、リンクの共有、印刷、学校の実情に合わせた手直し ─ どれも歓迎です。ライセンスは <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0</a>（クレジット：Takayuki Arai）です。むずかしく聞こえますが、要するに「<b>作者名を書いてくれれば、お金もうけ以外には自由に使ってOK</b>」という意味です。営利目的での販売・再配布だけはご遠慮ください。</p>
+        </section>
+        <section id="site-policy-2" tabindex="-1"><h2><i>02</i>内容の正確さについて</h2>
         <p>内容はできるだけ正確に作っていますが、教材の性質上、統計には<b>概数やモデル値</b>（学習用に単純化した数値）が含まれます。また、世界の状況は日々変わります。レポートや探究で使うときは、各ページに示した出典やリンク先（政府機関などの一次情報）、教科書・資料集で最新の数値を確かめてください。それ自体が大切な地理の学習です。もし誤りを見つけたら、それはあなたの読み取る力が育った証拠。先生やまわりの人と共有してもらえたらうれしいです。</p>
 
-        <div class="policy-note"><p><b>防災に関する大切なお願い</b><br>このサイトの防災コンテンツは「学ぶため」のものです。実際に災害が迫っているときの避難の判断は、必ずお住まいの<b>市町村の避難情報</b>と<b>気象庁の最新情報</b>（<a href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">キキクル</a>・警報など）にもとづいて行ってください。</p></div>
-
-        </section><section id="site-policy-3" tabindex="-1"><h2><i>03</i>外部リンクについて</h2>
+        <div class="policy-note"><p>⚠️ <b>防災に関する大切なお願い：</b>このサイトの防災コンテンツは「学ぶため」のものです。実際に災害が迫っているときの避難の判断は、必ずお住まいの<b>市町村の避難情報</b>と<b>気象庁の最新情報</b>（キキクル・警報など）にもとづいて行ってください。</p></div>
+        </section>
+        <section id="site-policy-3" tabindex="-1"><h2><i>03</i>外部リンクについて</h2>
         <p>リンク先は政府機関・国際機関・公共放送など信頼できるサイトを中心に選んでいますが、リンク先の内容はそれぞれの運営者に属します。ページの移転などでリンクが切れていたら、サイト名で検索してみてください。</p>
-
-        </section><section id="site-policy-4" tabindex="-1"><h2><i>04</i>免責について</h2>
-        <p>この教材は善意で公開している学習用コンテンツであり、利用にともなって生じた不都合について責任を負うことはできません。ただし、よりよい教材にしていく努力はこれからも続けます。</p></section><small>改訂案　2027年1月2日　／　文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#site-policy">ページの先頭へ ↑</a></div></div></div><div class="rules" id="privacy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#privacy">ご利用案内</a><h1 tabindex="-1">プライバシーポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#privacy-1"><i>01</i>入力した内容の扱い</a><a href="#privacy-2"><i>02</i>端末に保存される内容（一部の教材のみ）</a><a href="#privacy-3"><i>03</i>外部サービスとの通信</a><a href="#privacy-4"><i>04</i>お問い合わせと外部リンク</a><a href="#privacy-5"><i>05</i>学校で使うとき</a></aside><div class="reading"><p class="lead-p">あらじお蔵の教材は、<b>会員登録やログインなし</b>で利用できます。教材を探すために、名前やメールアドレスを入力する必要はありません。ここでは、端末に残る情報と、外部サービスとの通信について説明します。</p>
-
+        </section>
+        <section id="site-policy-4" tabindex="-1"><h2><i>04</i>免責について</h2>
+        <p>この教材は善意で公開している学習用コンテンツであり、利用にともなって生じた不都合について責任を負うことはできません。ただし、よりよい教材にしていく努力はこれからも続けます。</p>
+        </section>
+        <small>最終更新：2026年12月24日｜文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#site-policy">ページの先頭へ ↑</a></div></div></div><div class="rules" id="privacy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#privacy">ご利用案内</a><h1 tabindex="-1">プライバシーポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#privacy-1"><i>01</i>入力した内容の扱い</a><a href="#privacy-2"><i>02</i>端末に保存される内容（一部の教材のみ）</a><a href="#privacy-3"><i>03</i>外部サービスとの通信</a><a href="#privacy-4"><i>04</i>外部リンクについて</a><a href="#privacy-5"><i>05</i>学校で使うとき</a></aside><div class="reading"><p class="lead-p">結論からいうと、<b>このサイトは、名前やメールアドレスなどの個人情報を集めません。</b>会員登録やログインもなく、アクセス解析ツールやCookieも使っていません。安心して使ってください。</p>
         <section id="privacy-1" tabindex="-1"><h2><i>01</i>入力した内容の扱い</h2>
-        <p>教材検索のキーワードはブラウザの中で照合し、作者に送信しません。クイズの解答、シミュレーターの操作、記述欄への入力も、基本的に<b>端末のブラウザ内</b>で処理します。多くの教材では、ページを閉じたり再読み込みしたりすると入力内容が消えます。</p>
-<p>教材一覧と作者紹介には、運営者によるアクセス解析ツールや追跡用のCookieを設置していません。外部サービスによる情報の取り扱いは下記をご覧ください。</p>
-
-        </section><section id="privacy-2" tabindex="-1"><h2><i>02</i>端末に保存される内容（一部の教材のみ）</h2>
+        <p>クイズの解答、シミュレーターの操作、記述欄への入力などは、すべて<b>あなたの端末（ブラウザ）の中だけ</b>で処理されます。このサイトや作者に送信されることはありません。多くの教材では、ページを閉じたり再読み込みしたりすると、入力した内容は消えます。</p>
+        </section>
+        <section id="privacy-2" tabindex="-1"><h2><i>02</i>端末に保存される内容（一部の教材のみ）</h2>
         <p>続きから学べるように、一部の教材では、入力した内容をブラウザの保存領域（localStorage）に保存します。保存先は<b>あなたの端末の中だけ</b>で、外部には送信されません。</p>
         <ul>
           <li>記述欄・メモ欄がある教材：書いた内容や、表示の設定など（例：SDGs「People」）</li>
           <li>自分でデータを追加できる教材：追加したデータ（例：世界の雨温図・ハイサーグラフ マップで追加した地点）</li>
-          <li>端末が「アニメーションを減らす」設定のとき：画面左下の案内で選んだ、アニメーションの表示の設定</li>
+          <li>端末が「アニメーションを減らす」設定のとき：画面左下の案内で選んだ、アニメーションの表示の設定（全教材共通）</li>
         </ul>
         <p>保存した内容は、記述欄を空にする・教材内の削除ボタンを使う・ブラウザの設定でこのサイトの「サイトデータ」を削除する、のいずれかで消せます。<b>学校の共用端末で使うときは、使い終わったら消しておきましょう。</b></p>
-
-        </section><section id="privacy-3" tabindex="-1"><h2><i>03</i>外部サービスとの通信</h2>
-        <p>ウェブサイトの表示や地図の読み込みに伴い、ブラウザが外部のサーバーと通信します。<b>IPアドレス、ブラウザの種類、参照元のページのURL</b>などが、ブラウザの設定や通信先に応じて送られることがあります。</p>
+        </section>
+        <section id="privacy-3" tabindex="-1"><h2><i>03</i>外部サービスとの通信</h2>
+        <p>このサイトは GitHub Pages（GitHub社のサービス）で公開しており、表示のために次の外部サービスからデータを読み込んでいます。ページを開くと、ブラウザがこれらのサーバーと通信し、その際に<b>IPアドレスやブラウザの種類、閲覧しているページのURLなど</b>が各事業者に送られます。これらの情報は、各事業者のプライバシーポリシーにもとづいて取り扱われます。</p>
         <ul>
           <li><b>GitHub Pages</b>（サイトの配信）：GitHubは、セキュリティのために訪問者のIPアドレスを記録すると公表しています（<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Docs</a>）。</li>
-          <li><b>Google Fonts</b>　公開ページでウェブフォントを読み込む場合はGoogleと通信します。端末内のフォントや同梱のフォントだけで表示する場合、この通信はありません。<a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts のFAQ</a></li>
-<li><b>Google マップ</b>　「作者について」で「地図を表示する」を押すと、Googleと通信します。Cookieなどを利用する場合があります。詳しくは<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>をご覧ください。</li>
+          <li><b>Google Fonts</b>（文字のデザイン）：Googleは、ここで受け取った情報を利用者のプロフィール作成や広告に使わないと公表しています（<a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts のFAQ</a>）。</li>
         </ul>
-        <p>このサイト内に置いて配信している3D表示・地図描画用のプログラム部品（three.js・D3.js など）については、部品の取得のために別の配信サービスへ接続する必要はありません。</p>
-
-        </section><section id="privacy-4" tabindex="-1"><h2><i>04</i>お問い合わせと外部リンク</h2><p>「作者について」のメールリンクからご自身でメールを送信すると、送信元アドレス、本文、添付ファイルなどが作者に届きます。生徒の氏名や成績などを含めないようお願いします。</p>
+        <p>3D表示や地図の描画などに使うプログラム部品（three.js・D3.js など）は、外部のサービスから読み込まず、このサイトの中に置いて配信しています。</p>
+        </section>
+        <section id="privacy-4" tabindex="-1"><h2><i>04</i>外部リンクについて</h2>
         <p>ページ内のリンクから移動した先のサイトでは、それぞれのサイトのプライバシーポリシーが適用されます。</p>
-
-        </section><section id="privacy-5" tabindex="-1"><h2><i>05</i>学校で使うとき</h2>
-        <p>先生が記述欄の回答などを提出物として集める場合は、各学校のルール（学習支援システムやフォームの利用方針）に従ってください。</p>
-
-        </section><small>改訂案　2027年1月2日　／　文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#privacy">ページの先頭へ ↑</a></div></div></div><footer><div class=footnav><a href="#profile">作者について</a><a href="#site-policy">サイトポリシー</a><a href="#privacy">プライバシーポリシー</a><a href="#top">トップに戻る</a></div><span class=onlyhome>NEW は公開から30日以内の教材です。教材は別タブで開きます。</span><span class="credit">あらじお蔵　© 新井貴之　CC BY-NC 4.0</span></footer>
+        </section>
+        <section id="privacy-5" tabindex="-1"><h2><i>05</i>学校で使うとき</h2>
+        <p>先生が記述欄の回答などを提出物として集める場合は、各学校のルール（学習支援システムやフォームの利用方針）に従ってください。このサイトの作者が、誰が・いつ・どう使ったかを知ることはありません。</p>
+        </section>
+        <small>最終更新：2026年12月24日｜文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#privacy">ページの先頭へ ↑</a></div></div></div><footer><div class=footnav><a href="#profile">作者について</a><a href="#site-policy">サイトポリシー</a><a href="#privacy">プライバシーポリシー</a><a href="#top">トップに戻る</a></div><span class=onlyhome>NEW は公開から30日以内の教材です。教材は別タブで開きます。</span><span class="credit">あらじお蔵　© Takayuki Arai　CC BY-NC 4.0</span></footer>
 <dialog aria-labelledby="heading"><div class=flex><h2 id=heading></h2><button onclick="box.close()">閉じる ×</button></div><input type=search id=query placeholder="例　河川 地形、地理探究、都市" aria-label="教材を検索"><div id=items></div></dialog>
 
 <!-- =========================================================
@@ -1043,7 +1047,8 @@ const items = [...document.querySelectorAll('#pool .card')].map((a, k) => {
               : d.role;
   return {href:a.getAttribute('href'), group, order:+d.order || 999, k, date:d.date || '',
           title:a.querySelector('h3').textContent.trim(), summary:a.querySelector('p').textContent.trim(),
-          keywords:d.keywords || ''};
+          keywords:d.keywords || '', field:d.field || '', type:d.type || '', name:d.name || '',
+          related:(d.related || '').split(/\s+/).filter(Boolean)};
 });
 const byOrder = (x, y) => x.order - y.order || x.k - y.k;
 const lessons = items.filter(r => themeIds.includes(r.group))
@@ -1075,17 +1080,25 @@ function theme(i, j) {
 
 // ---- 教材一覧（カード）
 function card(r, i) {
-  return `<a class=card ${open(r)}><div class=kind><i>${i + 1}</i>${kindName(r)}${isNew(r) ? '<b class=new>NEW</b>' : ''}</div><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><div class=meta>${r.date ? dotted(r.date) + ' 公開' : ''}<span>開く　↗</span></div></a>`;
+  // 分野の色はすべてのカードに、分野タグは授業教材以外のカードに付ける
+  const tag = r.field && !themeIds.includes(r.group) ? `<span class=ftag>${esc(r.field)}</span>` : '';
+  return `<a class=card ${open(r)}${r.field ? ` data-field="${esc(r.field)}"` : ''}><div class=kind><i>${i + 1}</i>${kindName(r)}${tag}${isNew(r) ? '<b class=new>NEW</b>' : ''}</div><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><div class=meta>${r.date ? dotted(r.date) + ' 公開' : ''}<span>開く　↗</span></div></a>`;
 }
 const grid = a => '<div class=grid>' + a.map(card).join('') + '</div>';
 const group = (id, title, a) => `<div class=catalogTitle id="${id}"><h2>${title}</h2><small>${a.length} 件</small><a href="#lessons">授業から探す ↑</a></div>`;
+// 単元の関連ツール（ツール・ゲームのカードの data-related に単元の id があるもの）
+const shortName = r => r.name || r.title.split('―')[0].trim();
+const related = id => {
+  const a = tools.concat(games).filter(r => r.related.includes(id)).sort(byOrder);
+  return a.length ? '<p class=related><b>関連ツール：</b>' + a.map(r => `<a ${open(r)}>${esc(shortName(r))}</a>（${esc(r.type)}）`).join('<span class=sep aria-hidden=true>／</span>') + '</p>' : '';
+};
 const emptyNote = (s, t) => '授業教材は準備中です。総合資料で学べます。' +
   (t.empty || [[s.lab, s.name + ' 総合資料']]).map(([href, name]) => `　<a href="${href}" target=_blank rel=noopener>${name} ↗</a>`).join('');
 
 $('#catalog').innerHTML =
   SUBJECTS.map(s => group(s.key, s.name, lessons.filter(r => r.group.startsWith(s.key + '-'))) + s.themes.map((t, j) => {
     const id = s.key + '-' + (j + 1), a = lessons.filter(r => r.group === id);
-    return `<section class=theme id="${id}" tabindex=-1><div class=flex><span class=id>${j + 1}</span><h3>${t.name}</h3><small>${t.term}</small><a class=back href="#lessons">単元を選ぶ ↑</a></div>${a.length ? grid(a) : emptyNote(s, t)}</section>`;
+    return `<section class=theme id="${id}" tabindex=-1><div class=flex><span class=id>${j + 1}</span><h3>${t.name}</h3><small>${t.term}</small><a class=back href="#lessons">単元を選ぶ ↑</a></div>${a.length ? grid(a) : emptyNote(s, t)}${related(id)}</section>`;
   }).join('')).join('') +
   [['game', games], ['tools', tools], ['labs', labs]].map(([id, a]) =>
     group(id, GROUP_NAME[id === 'tools' ? 'tool' : id === 'labs' ? 'lab' : 'game'], a) + '<section class=theme>' + grid(a) + '</section>').join('');
