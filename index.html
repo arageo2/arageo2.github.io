@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>あらじお蔵 ｜ 高校地理のインタラクティブ教材</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>あらじお蔵｜高校地理のインタラクティブ教材</title>
 <meta name="description" content="日々の授業から生まれた、体験型の高校地理教材サイト。授業教材・ツール・地理ゲームと、地理総合・地理探究の総合資料を公開しています。">
 
 <!-- OGP（SNS・検索で共有されたときの表示） -->
@@ -17,510 +17,721 @@
 
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='%23fffdf7' stroke='%232d5b3d' stroke-width='2.4'/%3E%3Cpath d='M20 7l4.5 13L20 33l-4.5-13z' fill='%232d5b3d'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>@font-face{font-display:swap;font-family:"Shippori Mincho B1";font-weight:800;src:url(/vendor/shippori-mincho-b1-3.110/ShipporiMinchoB1-ExtraBold.woff2) format("woff2")}/*Copyright 2021 The Shippori Mincho Project Authors (https://github.com/fontdasu/ShipporiMincho)
 
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-display:swap;font-family:"Zen Kaku Gothic New";font-weight:500;src:url(/vendor/zen-kaku-gothic-new-1.002/ZenKakuGothicNew-Medium.woff2) format("woff2")}/*Copyright 2022 The Zen Kaku Gothic Project Authors (https://github.com/googlefonts/zen-kakugothic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/@font-face{font-display:swap;font-family:"Zen Kaku Gothic New";font-weight:700;src:url(/vendor/zen-kaku-gothic-new-1.002/ZenKakuGothicNew-Bold.woff2) format("woff2")}</style>
 <style>
 /* =========================================================
-   あらじお蔵 ─ トップページ
-   ・構成：冒頭 → 地理ゲーム → 授業教材 → ツール → 総合資料 → このサイトについて
-   ・教材カードは「カード置き場（#pool）」に1ブロック複製するだけで追加できる
-     （科目・テーマへの振り分け、番号、関連ツール、新着、NEW表示は自動）
+   あらじお蔵 ─ トップページ（2027年1月 刷新版）
+   ・教材の一覧・新着・検索・件数は、すべて下の「カード置き場（#pool）」から自動で作る
+   ・作者について（#profile）、サイトポリシー（#site-policy）、プライバシーポリシー（#privacy）も
+     このページの中で切り替えて表示する
    ========================================================= */
-
-:root{
-  /* 基調（子ページと共通の「紙＋緑」） */
-  --paper:#f4f1e8;
-  --paper-deep:#ece7d8;
-  --surface:#fffdf7;
-  --ink:#26302a;
-  --muted:#56645a;
-  --forest:#1d3a28;
-  --pine:#2d5b3d;
-  --line:#d7dcc8;
-  --line-soft:#e6e4d6;
-
-  /* 総合資料の識別色 */
-  --c-basic:#3e7d54;     /* 地理総合 */
-  --c-sys:#9a6a2c;       /* 系統地理 */
-  --c-reg:#2f6d6a;       /* 地誌 */
-
-  --new:#b4472a;
-
-  --maxw:1100px;
-  --serif:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
-  --sans:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",system-ui,sans-serif;
-  --radius:14px;
-  --shadow:0 10px 30px -18px rgba(29,58,40,.45);
-  font-size:16px;
-}
-
-/* 教材カードの分野色（--c：帯の色／--ct：文字の色）
-   新しい分野を使うときは、ここに1行足すと色が付きます（無ければ緑） */
-:where(.card){--c:var(--pine);--ct:var(--forest)}
-[data-field="自然環境"]  {--c:#3e7d54;--ct:#2c5e3d}
-[data-field="資源・産業"]{--c:#9a6a2c;--ct:#74501f}
-[data-field="交通・通信"]{--c:#6a5a8c;--ct:#534574}
-[data-field="人口・都市"]{--c:#3b6e8f;--ct:#2b5670}
-[data-field="生活文化"]  {--c:#8a5a7a;--ct:#6c4560}
-[data-field="地球的課題"]{--c:#b35a3c;--ct:#8a3f27}
-
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{
-  font-family:var(--sans);
-  background:var(--paper);
-  color:var(--ink);
-  line-height:1.85;
-  -webkit-font-smoothing:antialiased;
-}
+*{box-sizing:border-box}
+body{margin:0;font:17px 'Noto Sans CJK JP';color:#153c30;background:#fafaf4}
+header,nav,.flex,.logo,.search,.btn{display:flex;align-items:center}
+header,.flex,.btn{justify-content:space-between}
+header,main{padding:0 6%}
+header{height:90px}
+nav{gap:34px;font-weight:700;font-size:16px}
+.logo,h1,h2,.subject{font-family:'Noto Serif CJK JP';font-weight:bold;margin:0}
+.logo{font-size:29px;letter-spacing:.08em;gap:13px}
+.search{background:white;border:1px solid #a5b7ac;border-radius:5px;padding:11px 15px;gap:12px;width:262px;color:#50695d;font-size:15px}
+.hero{display:grid;grid-template-columns:48% 52%;height:482px;color:#fffef5;background:#064938}
+article{padding:51px 0 0 12.5%}
+h1{font-size:54px;letter-spacing:.03em;line-height:1.42}
+p{font-size:18px;line-height:1.94;margin:22px 0 30px;letter-spacing:.02em}
+.btn{background:#e4f793;color:#103b2c;padding:15px 21px;width:220px;border-radius:4px;font-weight:bold}
+.arrow{font:24px Arial}
+.preview{display:grid;grid-template-rows:406px 76px}
+.scene{background:url(/thematic/machilabo/screen-play.jpg) no-repeat 50% 85%;background-size:184% auto}
+.caption{background:#07392e;padding:0 31px;gap:20px}
+.caption b{font-size:20px}
+.caption small{font-size:15px;color:#dceee3;margin-left:15px}
+main{display:grid;grid-template-columns:45% 48%;justify-content:space-between;margin-top:35px}
+h2{font-size:26px}
+.title{padding-bottom:15px;border-bottom:2px solid #164735}
+.subject{font-size:25px}
+.title small{color:#4b665a;font-weight:400;font-size:15px}
+button,select,input{color:inherit;font:inherit;background:none;border:none;padding:0}
+button,select,summary,a{cursor:pointer}
 a{color:inherit;text-decoration:none}
-ul,ol{list-style:none}
-h1,h2,h3,.lt{word-break:auto-phrase}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-:focus-visible{outline:3px solid #6fa8c9;outline-offset:3px;border-radius:4px}
-
-.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--forest);color:#fff;padding:.5em 1em;border-radius:8px;font-weight:700}
-.skip:focus{top:12px}
-
-.eyebrow{
-  display:inline-flex;align-items:center;gap:.7em;
-  font-size:.78rem;font-weight:700;letter-spacing:.22em;
-  color:var(--pine);
+button:hover,a:hover,summary:hover{color:#077752;background-color:#e9f3e7}
+*:focus-visible{outline:3px solid #bb6906;outline-offset:2px}
+nav{gap:25px}
+nav button,.btn{font-weight:bold}
+.search{font-size:15px}
+.scene{background-color:#d2e9cb}
+.caption:hover{background:#07392e;color:#e4f793}
+.caption{padding-inline:32px}
+.title{height:58px}
+.title select{font-size:15px;color:#09563e;font-weight:bold;border:1px solid #a6bbad;padding:6px 10px;border-radius:4px}
+details{border-bottom:1px solid #a9bfb3}
+summary{display:flex;align-items:center;gap:22px;list-style:none;padding:20px 15px}
+summary::-webkit-details-marker{display:none}
+summary small,.topic small{margin-left:auto}
+summary:after{content:'＋';font:24px Arial}
+details[open] summary:after{content:'−'}
+details[open] summary{color:white;background:#084c39}
+details[open] summary small{color:#e8f5e8}
+.topics{padding:0 16px;background:#edf3e9}
+.topic,.news{display:flex;align-items:center;gap:16px;width:100%;text-align:left;border-bottom:1px solid #ccd9cd;font-weight:bold}
+.topic{min-height:70px}
+.topic:last-child{border:0}
+.topic i{font:italic 21px Georgia;color:#1c7251}
+.topic small{white-space:nowrap}
+.topic span,.news span{font-size:21px;color:#177358}
+.news{min-height:55px;padding:10px 0;font-size:16px}
+.news small{font:16px Georgia;color:#496958}
+.news span{margin-left:auto}
+.all{margin-top:15px}
+.all button{font-size:15px;font-weight:bold;color:#106749}
+.all small{font-size:14px}
+footer{margin:40px 6% 0;border-top:1px solid #cdd8ce;padding:22px 0;color:#50695d;font-size:13px}
+dialog{width:min(700px,94%);max-height:84vh;border:0;border-radius:6px;color:#143b30;background:#fafaf4;padding:0}
+dialog::backdrop{background:#06271ec2}
+dialog .flex{background:#064938;color:white;position:sticky;top:0;padding:15px 22px}
+dialog .flex button{padding:4px 10px}
+dialog h2{font-size:21px}
+#items{padding:12px 22px 28px}
+#items a{display:block;padding:15px 0;border-bottom:1px solid #b9cebe}
+#items small{display:block;margin-top:6px}
+#query{border:1px solid #90a99b;padding:12px;width:calc(100% - 44px);margin:18px 22px 0;background:white}
+@media(max-width:1200px){
+  nav{gap:13px;font-size:14px}
+  .hero h1{font-size:4vw}
+  article p{font-size:1.35vw}
+  .hero{height:39vw}
+  .preview{grid-template-rows:calc(39vw - 68px) 68px}
+  .scene{background-size:190% auto}
+  .caption small{display:none}
+  article{padding-top:3vw}
+  .topic{gap:9px;font-size:15px}
+  .logo{font-size:23px}
+  .search{width:210px}
 }
-.eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
-
-/* ===== ヘッダー ===== */
-header.site{
-  position:sticky;top:0;z-index:60;
-  background:rgba(244,241,232,.9);
-  backdrop-filter:saturate(160%) blur(10px);
-  -webkit-backdrop-filter:saturate(160%) blur(10px);
-  border-bottom:1px solid var(--line);
+@media(max-width:960px){
+  header{height:auto;flex-wrap:wrap;gap:12px;padding:14px 5%}
+  nav{order:3;width:100%;justify-content:space-between;gap:4px}
+  .search{width:48%;font-size:13px;padding:8px;gap:4px}
+  main{display:block;padding:0 5%;margin-top:24px}
+  .right{margin-top:34px}
+  .hero{display:block;height:auto}
+  article{padding:24px 5%}
+  article p{font-size:16px;line-height:1.75;margin:14px 0 20px}
+  article p br{display:none}
+  .hero h1{font-size:clamp(27px,7vw,38px)}
+  .preview{grid-template-rows:54vw 55px}
+  .caption{padding:0 5%}
+  .caption b{font-size:16px}
+  .caption small{display:inline;font-size:13px}
+  .btn{padding:11px 16px;width:100%}
+  .topic{min-height:56px;gap:8px;font-size:15px}
+  .topic i{font-size:16px}
+  .topic small,.title small{font-size:13px}
+  .topics{padding:0 10px}
+  .subject,h2{font-size:22px}
+  summary{padding:14px}
+  .news{gap:9px;font-size:15px}
+  .news small{font-size:14px}
+  .title select{font-size:14px}
+  .logo{font-size:19px;gap:6px}
+  .logo svg{width:28px}
+  nav{font-size:13px}
+  .all small{font-size:12px}
 }
-.site-inner{
-  max-width:var(--maxw);margin:0 auto;padding:10px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:.4rem 1.5rem;flex-wrap:wrap;
+:root{--min:'Shippori Mincho B1','Yu Mincho',serif;--zen:'Zen Kaku Gothic New','Yu Gothic',sans-serif}
+body{font:500 16px/1.6 var(--zen);letter-spacing:.02em;background:#f7f5ed;color:#1d3a28}
+.logo,h1,h2,.subject,h3,.news b,.caption b{font-family:var(--min);font-weight:800}
+h1{line-height:1.4}
+article p{font-family:var(--zen);letter-spacing:.015em}
+small{font:500 14px var(--zen)}
+.hero{background:#18452f}
+.caption{background:#133824}
+.btn{background:#f2f2d9}
+.preview:hover{color:white}
+.topic{font-size:17px;font-weight:700;min-height:74px}
+.topic i{color:#2d5b3d}
+.topics{background:#ecefe3}
+details[open] summary{background:#234f36}
+summary{padding:17px 15px}
+.news{padding:12px 0;gap:17px;align-items:baseline}
+.news span{color:#2d5b3d;font-size:17px}
+.news b{font-size:18px;line-height:1.45;display:block}
+.news p,.card p{color:#46554a;font-size:15px;line-height:1.65;margin:5px 0 0;font-weight:500;letter-spacing:.015em}
+.news small{font:500 14px var(--zen);white-space:nowrap}
+.news div{flex:1}
+.news:hover b{text-decoration:underline;text-underline-offset:4px}
+.all{margin-top:22px}
+.pagination{display:flex;justify-content:flex-end;gap:15px;align-items:center;margin-top:12px;font-size:14px}
+.pagination button{font-weight:700;padding:7px 12px;border:1px solid #b2c1af;border-radius:5px}
+.pagination button:disabled{opacity:.4;cursor:auto}
+#catalog{margin:36px 6%;border-top:1px solid #a8b8a5;padding-top:32px}
+.catalogTitle{display:flex;gap:16px;align-items:center;border-bottom:2px solid #2d5b3d;padding-bottom:12px;margin-top:30px}
+.catalogTitle h2{font-size:28px}
+.catalogTitle a,.back{margin-left:auto;font-weight:700;color:#2d5b3d;font-size:15px}
+.theme{padding:24px 0 12px;scroll-margin-top:10px}
+.theme .flex{justify-content:flex-start;gap:13px;margin-bottom:18px}
+.theme h3{font-size:22px;margin:0}
+.id{display:grid;place-items:center;width:34px;height:34px;background:#234831;color:white;border-radius:50%;font:800 18px var(--min)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#fffdf7;border:1px solid #d9ded0;border-top:4px solid #427453;padding:18px 20px;display:flex;flex-direction:column;box-shadow:0 4px 9px #213e2510;border-radius:13px}
+.card:hover{opacity:1;background:white;box-shadow:0 5px 13px #143e2626;border-color:#407254}
+.card h3{font-size:19px;line-height:1.55;margin:10px 0 2px}
+.card p{flex:1;line-height:1.8}
+.kind,.meta{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#2d5b3d}
+.kind i{font-style:normal;background:#38664b;color:white;min-width:24px;text-align:center;border-radius:6px}
+.new{font:bold 12px Arial;letter-spacing:.06em;background:#b4472a;padding:4px 7px;border-radius:5px;color:white}
+.meta{justify-content:space-between;margin-top:16px;padding-top:10px;border-top:1px solid #d9ded0;color:#56645a;font-weight:500;font-size:13px}
+.meta span{color:#2d5b3d;font-weight:bold}
+.catalogTitle:first-child{margin-top:0}
+#catalog :target .id{background:#a64b29}
+.theme:focus{outline:none}
+#items a{font-family:var(--min)}
+#items small{font-family:var(--zen)}
+.back{white-space:nowrap}
+#list{scroll-margin-top:80px}
+@media(max-width:1200px){
+  .topic{font-size:15px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero article p{font-size:1.3vw}
+  .hero h1{font-size:3.8vw}
 }
-.brand{display:flex;align-items:center;gap:11px;min-height:44px}
-.brand .mark{width:34px;height:34px;flex:none;color:var(--pine)}
-.brand .name{font-family:var(--serif);font-weight:800;font-size:1.3rem;color:var(--forest);letter-spacing:.04em}
-.site-nav{display:flex;gap:22px;font-size:.88rem;font-weight:500;color:var(--muted)}
-.site-nav a{position:relative;padding:6px 0;white-space:nowrap}
-.site-nav a::after{content:"";position:absolute;left:0;bottom:2px;width:0;height:1.5px;background:var(--pine);transition:width .25s}
-.site-nav a:hover{color:var(--forest)}
-.site-nav a:hover::after{width:100%}
-
-/* ===== ヒーロー ===== */
-.hero{
-  position:relative;overflow:hidden;
-  background:radial-gradient(120% 120% at 80% 0%, #f7f5ec 0%, var(--paper) 45%, var(--paper-deep) 100%);
-  border-bottom:1px solid var(--line);
+@media(max-width:960px){
+  .hero article p{font-size:16px}
+  .hero h1{font-size:30px}
+  .topic{min-height:56px}
+  .right{margin-top:34px}
+  .news{gap:10px}
+  .news b{font-size:17px}
+  .news p{font-size:15px}
+  .catalogTitle h2{font-size:24px}
+  .theme h3{font-size:18px}
+  .theme .flex{gap:7px;flex-wrap:wrap}
+  .id{width:27px;height:27px}
+  .back{font-size:13px}
+  .catalogTitle{gap:9px}
+  #catalog{margin-inline:5%}
+  .pagination{gap:9px}
+  .theme .flex small{font-size:12px}
+  .search{font-size:13px}
 }
-.hero .map-field{position:absolute;inset:0;width:100%;height:100%;color:var(--pine);opacity:.15;pointer-events:none}
-.hero .graticule{animation:drift 40s linear infinite}
-@keyframes drift{from{transform:translate(0,0)}to{transform:translate(-140px,-80px)}}
-.hero-inner{
-  position:relative;max-width:var(--maxw);margin:0 auto;padding:52px 24px 56px;
-  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:40px;align-items:center;
+@media(max-width:650px){
+  .grid{grid-template-columns:1fr}
+  .theme .back{display:none}
+  .theme .flex small{margin-left:auto}
+  .card{padding:16px}
+  .news small{font-size:12px}
+  .logo{font-size:18px}
+  .hero article p{line-height:1.75}
+  nav{font-size:13px}
+  .theme h3{font-size:17px}
+  .hero h1{font-size:27px}
 }
-.hero .coord{
-  font-family:var(--serif);font-size:.8rem;letter-spacing:.2em;font-weight:600;color:var(--pine);
-  display:inline-flex;align-items:center;gap:.7em;margin-bottom:16px;
+#author,.authorPage .hero,.authorPage #lessons,.authorPage #catalog,.authorPage footer .onlyhome{display:none}
+.authorPage #author{display:block}
+.example{display:block;background:#e7ecdf;padding:15px 15px 18px;margin-top:4px;border-radius:3px}
+.example p{font-size:15px;margin:0 4px;line-height:1.7}
+.example b{display:block;margin:13px 4px 0;color:#135034}
+footer a{font-size:15px;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.footnav{margin-bottom:12px}
+@media(max-width:1300px){
+  header{padding-inline:4%}
+  nav{gap:15px;font-size:14px}
+  .search{width:212px}
 }
-.hero .coord::before{content:"◎";letter-spacing:0}
-.hero h1{
-  font-family:var(--serif);font-weight:800;color:var(--forest);
-  font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.3;letter-spacing:.02em;
+@media(max-width:1050px){
+  nav{gap:10px}
+  .logo{font-size:21px}
+  .search{width:187px}
 }
-.hero h1 em{font-style:normal;color:var(--pine);position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.34em;background:rgba(62,125,84,.22);z-index:-1}
-.hero .lead{margin-top:18px;max-width:34em;font-size:1.02rem;color:#41503f;line-height:1.95}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{
-  display:inline-flex;align-items:center;gap:.5em;min-height:46px;
-  font-weight:700;font-size:.94rem;padding:.6em 1.3em;border-radius:10px;
-  transition:filter .2s, background .2s, gap .2s;
+@media(max-width:960px){
+  nav{gap:8px;flex-wrap:wrap}
+  .search{width:50%}
+  .example{margin-top:22px}
 }
-.btn svg{width:18px;height:18px;flex:none}
-.btn.primary{background:var(--pine);color:#fff}
-.btn.primary:hover{filter:brightness(1.1);gap:.8em}
-.btn.ghost{background:var(--surface);color:var(--forest);border:1px solid var(--line)}
-.btn.ghost:hover{background:#fff}
-
-/* 新着ボックス（カード置き場から自動生成） */
-.latest{
-  background:rgba(255,253,247,.92);border:1px solid var(--line);border-radius:var(--radius);
-  padding:20px 22px 12px;box-shadow:var(--shadow);
+@media(max-width:570px){
+  nav{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:7px 2px}
+  nav>*{padding:3px}
+  .logo{font-size:18px}
+  .search{font-size:12px}
 }
-.latest[hidden]{display:none}
-.latest h2{font-size:.82rem;font-weight:700;letter-spacing:.16em;color:var(--pine);display:flex;align-items:center;gap:.6em;margin-bottom:6px}
-.latest h2::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--new)}
-.latest li + li{border-top:1px solid var(--line-soft)}
-.latest a{display:block;padding:10px 0}
-.latest a:hover .lt{color:var(--pine);text-decoration:underline;text-underline-offset:3px}
-.latest .lt{display:block;font-family:var(--serif);font-weight:800;color:var(--forest);line-height:1.5}
-.latest .ld{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
-
-/* ===== セクション共通 ===== */
-.band{padding:68px 0}
-.band.alt{background:var(--paper-deep);border-block:1px solid var(--line)}
-.sec-head{max-width:44em;margin-bottom:28px}
-.sec-head h2{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:clamp(1.6rem,3.4vw,2.1rem);margin:.4rem 0 .5rem;letter-spacing:.02em}
-.sec-head p{color:var(--muted);font-size:.98rem}
-
-/* ===== 地理ゲーム ===== */
-.game{
-  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;
-  background:var(--surface);border:1px solid var(--line);border-top:5px solid #3b6e8f;
-  border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
-}
-.game .shot{display:block;background:#dfe9f2;border-right:1px solid var(--line)}
-.game .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
-.game .gbody{padding:24px 26px 22px;display:flex;flex-direction:column;gap:12px}
-.game .gkind{display:flex;flex-wrap:wrap;align-items:center;gap:.6em;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:#2b5670}
-.game .proto{font-size:.74rem;font-weight:700;color:#7a3d1f;background:#fdf3ec;border:1px solid #e7c4ad;border-radius:6px;padding:.05em .6em;letter-spacing:.04em}
-.game h3{font-family:var(--serif);font-size:1.5rem;font-weight:800;color:var(--forest);line-height:1.4}
-.game .glead{font-size:.93rem;color:#46554a;line-height:1.85}
-.game .modes{display:grid;gap:8px}
-.game .modes li{background:var(--paper);border:1px solid var(--line-soft);border-radius:10px;padding:8px 12px;font-size:.86rem;line-height:1.7;color:#46554a}
-.game .modes b{display:block;font-size:.95rem;color:var(--forest)}
-.game .play{align-self:flex-start;margin-top:4px}
-
-/* ===== 授業教材 ===== */
-.subj-switch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.subj-switch a{
-  font:inherit;font-weight:700;font-size:1rem;cursor:pointer;
-  min-height:48px;padding:.45em 1.4em;border-radius:12px;
-  background:var(--surface);color:var(--forest);border:1.5px solid var(--line);
-  display:inline-flex;align-items:center;gap:.5em;transition:background .2s,border-color .2s;
-}
-.subj-switch a:hover{border-color:var(--pine);background:var(--pine);color:#fff}
-.subj-switch svg{width:16px;height:16px;flex:none}
-.subj-switch .n{font-size:.8rem;font-weight:500;opacity:.85}
-.subject + .subject{margin-top:44px}
-.subj-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3em .8em;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--forest)}
-.subj-title h3{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:clamp(1.35rem,2.6vw,1.6rem);letter-spacing:.04em}
-.subj-title .n{font-size:.85rem;font-weight:700;color:var(--muted)}
-.themes{display:grid;gap:22px}
-.theme{background:rgba(255,253,247,.6);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px 16px}
-.theme-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4em .8em;margin-bottom:14px}
-.theme-head .tno{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--forest);color:#fff;font-family:var(--serif);font-weight:800;font-size:1.05rem;flex:none}
-.theme-head h3{font-family:var(--serif);font-weight:800;color:var(--forest);font-size:1.25rem;line-height:1.4}
-.theme-head .term{font-size:.75rem;font-weight:700;color:var(--muted);background:var(--paper-deep);border:1px solid var(--line);border-radius:6px;padding:.05em .6em}
-.theme-head .self{margin-left:auto;font-size:.8rem;color:var(--muted);padding:4px 6px}
-.theme-head .self:hover{color:var(--pine);text-decoration:underline}
-.theme .cards{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-.card .no{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 .35em;border-radius:7px;background:var(--c);color:#fff;font-size:.82rem;letter-spacing:0}
-.related{margin-top:12px;font-size:.88rem;color:var(--muted);line-height:1.9}
-.related b{color:var(--forest);margin-right:.4em}
-.related a{color:#2f5d7a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.related .sep{margin:0 .35em;color:var(--line)}
-.related[hidden]{display:none}
-.empty{font-size:.9rem;color:#46554a;background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;line-height:1.85}
-.empty a{color:#2f5d7a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-/* ===== ツール ===== */
-#pool{display:none}
-
-/* ===== 教材カード（共通） ===== */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.card{
-  position:relative;display:flex;flex-direction:column;gap:8px;
-  background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);
-  border-radius:var(--radius);padding:18px 20px 16px;box-shadow:var(--shadow);
-  transition:transform .2s, box-shadow .2s;
-}
-.card[hidden],.cards[hidden]{display:none}
-.card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -20px rgba(29,58,40,.55)}
-.card .kind{display:flex;align-items:center;gap:.6em;font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ct)}
-.card .new{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--new);padding:.1em .55em;border-radius:5px}
-.card h3{font-family:var(--serif);font-size:1.14rem;font-weight:800;color:var(--forest);line-height:1.5}
-.card p{font-size:.9rem;color:#46554a;line-height:1.8;flex:1}
-.card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:.8rem}
-.card .ftag{
-  font-weight:700;color:var(--ct);
-  background:color-mix(in srgb, var(--c) 9%, var(--surface));
-  border:1px solid color-mix(in srgb, var(--c) 25%, transparent);
-  padding:.15em .7em;border-radius:7px;
-}
-.card time{color:var(--muted)}
-
-/* ===== 総合資料 ===== */
-.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.lab{
-  --c:var(--pine);
-  display:flex;flex-direction:column;gap:10px;
-  background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--c);
-  border-radius:var(--radius);padding:20px 22px;transition:box-shadow .2s, transform .2s;
-}
-.lab:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.lab .subj{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:var(--c)}
-.lab h3{font-family:var(--serif);font-size:1.12rem;font-weight:800;color:var(--forest);line-height:1.5}
-.lab .toc{font-size:.86rem;color:#46554a;line-height:1.75}
-.lab .toc li{padding-left:1em;text-indent:-1em}
-.lab .toc li::before{content:"・"}
-.lab .toc.inline{display:flex;flex-wrap:wrap;gap:4px 6px}
-.lab .toc.inline li{padding:0 .55em;text-indent:0;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
-.lab .toc.inline li::before{content:none}
-.lab .has{font-size:.8rem;color:var(--muted);flex:1}
-.lab .go{align-self:flex-start;font-weight:700;font-size:.9rem;color:var(--c);display:inline-flex;align-items:center;gap:.4em}
-.lab:hover .go{text-decoration:underline;text-underline-offset:3px}
-.lab .go svg{width:16px;height:16px}
-
-/* ===== このサイトについて ===== */
-.about-band{background:var(--forest);color:#dfe6d8;padding:60px 0}
-.about-band h2{font-family:var(--serif);color:#fff;font-size:1.6rem;font-weight:800;margin-bottom:14px}
-.about-band p{font-size:.95rem;line-height:2;color:#d3dccb;max-width:50em}
-.about-band p + p{margin-top:10px}
-.about-band a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-/* ===== ポリシー ===== */
-.policy details{max-width:820px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px}
-.policy summary{
-  cursor:pointer;list-style:none;padding:18px 22px;min-height:44px;
-  font-family:var(--serif);font-size:1.12rem;font-weight:800;color:var(--forest);
-  display:flex;align-items:center;justify-content:space-between;gap:1rem;
-}
-.policy summary::-webkit-details-marker{display:none}
-.policy summary::after{content:"＋";font-family:var(--sans);font-weight:700;color:var(--pine)}
-.policy details[open] summary::after{content:"－"}
-.policy .pbody{padding:0 22px 22px;border-top:1px solid var(--line-soft)}
-.policy h3{font-size:1rem;color:var(--pine);margin:20px 0 6px}
-.policy p, .policy li{font-size:.92rem;line-height:1.9;color:#3a4a3e}
-.policy p + p{margin-top:8px}
-.policy ul{margin:6px 0 4px}
-.policy li{padding-left:1em;text-indent:-1em}
-.policy li::before{content:"・"}
-.policy li + li{margin-top:4px}
-.policy a{color:#2f5d7a;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.policy .lead-p{margin-top:16px}
-.policy-note{background:#fdf3ec;border:1.5px solid #e7c4ad;border-radius:12px;padding:12px 16px;margin:16px 0}
-.policy-note p{color:#7a3d1f}
-.policy-updated{margin-top:18px;color:var(--muted);font-size:.82rem}
-
-/* ===== フッター ===== */
-footer{background:#16271c;color:#a9b9a6;padding:36px 0 44px;font-size:.86rem}
-footer .foot-inner{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-footer .foot-name{font-family:var(--serif);font-size:1.1rem;color:#dbe6d6;font-weight:800}
-footer .foot-links{display:flex;flex-wrap:wrap;gap:6px 18px}
-footer .foot-links a{padding:4px 0}
-footer .foot-links a:hover{color:#dbe6d6;text-decoration:underline}
-footer .cc{margin-top:20px;font-size:.8rem;line-height:1.8;color:#94a691}
-footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underline-offset:2px}
-
-/* ===== レスポンシブ ===== */
-@media(max-width:900px){
-  .hero-inner{grid-template-columns:1fr;gap:28px;padding:40px 24px 44px}
-  .labs{grid-template-columns:1fr}
-  .game{grid-template-columns:1fr}
-  .game .shot{border-right:none;border-bottom:1px solid var(--line)}
+#author,.authorPage footer{display:none}
+.authorPage #author{display:block;--width:min(88%,1100px);--green:#18452f;--rule:#c2cebd;--accent:#2d5b3d;position:relative}
+#author .gp-intro{background:var(--green);color:#fffdf5}
+#author .gp-intro .gp-inner{width:var(--width);margin:auto;display:flex;align-items:center;height:290px;padding-top:52px;position:relative}
+#author .gp-intro .gp-inner:after{content:'';position:absolute;right:0;width:min(36%,350px);aspect-ratio:1280/858;top:50%;transform:translateY(-50%);background:var(--portrait) center/cover;border-radius:4px}
+#author .ghead{position:absolute;top:43px;left:max(6%,(100% - 1100px)/2);color:#e3efd4;display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.1em;z-index:1}
+#author .ghead:hover{background:none;color:white}
+#author .ghead img{width:46px;height:46px;object-fit:contain;border-radius:50%;background:white}
+#author .gp-intro .gp-inner>div>div:first-child{font:800 46px/1.5 var(--min);letter-spacing:.06em}
+#author .gp-intro span{font:500 18px var(--zen);letter-spacing:.03em}
+#author .gp-intro .gp-inner>div>div+div{font-size:19px;letter-spacing:.07em;margin-top:12px}
+#author .gp-row,#author .gp-map,#author .return{width:var(--width);margin:auto;padding:30px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:22% 1fr;align-items:start}
+#author .gp-row>div:first-child,#author .gp-map>div:first-child{font:800 25px/1.4 var(--min);display:flex;align-items:center;gap:14px}
+#author .gp-row>div:first-child:before,#author .gp-map>div:first-child:before{content:'';width:26px;height:2px;background:#40795b}
+#author .gp-row>div:nth-child(2){font-size:17px;line-height:2.05}
+#author .gp-one>div:nth-child(2){display:grid;grid-template-columns:auto 1fr;column-gap:40px;row-gap:12px}
+#author .gp-one>div:nth-child(2)>div:first-child{font-weight:700}
+#author .gp-one>img{display:none}
+#author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){display:flex;gap:42px;flex-wrap:wrap}
+#author .gp-row a,#author .return a{color:#23583e;font-weight:700;text-decoration:underline;text-decoration-color:#91aa94;text-underline-offset:5px}
+#author .gp-row a:after{content:' ↗';font:16px Arial}
+#author .gp-row a[href^=mailto]:after{content:''}
+#author .gp-row a:hover,#author .return a:hover{color:#07673f;text-decoration-color:currentColor}
+#author .gp-project{grid-template-columns:22% 1fr 13% 17%;align-items:center}
+#author .gp-project>div:first-child{align-self:start}
+#author .gp-project>img{width:85%}
+#author .twologos img{display:block;width:74%;margin:auto}
+#author .twologos img+img{margin-top:12px}
+#author .gp-project>div:nth-child(2)>div+div{margin-top:9px}
+#author .gp-map iframe{height:330px;width:100%;border:0;background:#e6ecdf}
+#author .return{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;border:none;font-size:15px}
+@media(max-width:960px){
+  #author .gp-one>div:nth-child(2){display:block}
+  #author .gp-row,#author .gp-map{grid-template-columns:24% 1fr}
+  #author .gp-project>img{grid-column:2;width:120px;margin-top:18px}
+  #author .twologos{grid-column:2;grid-row:2;margin:18px 0 0 150px;width:160px}
+  #author .gp-project>img{grid-row:2}
+  #author .gp-intro .gp-inner{height:245px}
+  #author .ghead{top:30px}
+  #author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){gap:24px}
 }
 @media(max-width:720px){
-  .site-inner{padding:8px 16px 4px}
-  .site-nav{width:100%;gap:18px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-  .site-nav::-webkit-scrollbar{display:none}
-  html{scroll-padding-top:110px}
-  .wrap{padding:0 16px}
-  .hero-inner{padding:32px 16px 36px}
-  .band{padding:52px 0}
-  .cards,.theme .cards{grid-template-columns:1fr}
-  .theme{padding:14px 14px 12px}
-  .theme-head .self{margin-left:0}
-  .game .gbody{padding:18px 16px}
-  .subj-switch a{flex:1 1 0;justify-content:center;padding:.45em .8em}
+  #author .gp-row,#author .gp-map{display:block;padding:21px 0}
+  #author .gp-row>div:first-child,#author .gp-map>div:first-child{font-size:22px;margin-bottom:12px}
+  #author .gp-intro .gp-inner{height:226px;padding-top:48px}
+  #author .gp-intro .gp-inner:after{display:none}
+  #author .gp-intro .gp-inner>div>div:first-child{font-size:32px}
+  #author .gp-intro span{display:block;font-size:15px}
+  #author .gp-intro .gp-inner>div>div+div{font-size:15px;letter-spacing:.01em}
+  #author .ghead{top:20px;gap:10px;font-size:14px}
+  #author .ghead img{width:36px;height:36px}
+  #author .gp-row>div:nth-child(2){font-size:16px;line-height:1.85}
+  #author .gp-one>img{display:block;width:min(100%,300px);margin:0 0 14px}
+  #author .gp-one{display:flex;flex-direction:column}
+  #author .gp-one>div:nth-child(2){order:3}
+  #author .gp-project>img{display:inline-block;vertical-align:middle;width:34%;max-width:130px}
+  #author .twologos{display:inline-block;vertical-align:middle;margin:18px 0 0 7%;width:53%;max-width:195px}
+  #author .gp-row:not(.gp-one):not(.gp-project)>div:nth-child(2){gap:10px 20px}
+  #author .gp-map iframe{height:230px}
+  #author .return{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+#author .gp-row>div:first-child,#author .gp-map>div:first-child{font-size:clamp(18px,1.8vw,22px);gap:10px}
+#author .gp-one .introcopy:first-child{grid-column:1/-1;font-weight:500;max-width:42em;margin-bottom:6px}
+#author .outreach p{font-size:14px;margin:4px 0;color:#486350;line-height:1.7}
+#author .gp-intro .subject{font:inherit;white-space:nowrap;display:inline-block}
+@media(max-width:1000px){
+  #author .gp-intro .gp-inner>div{max-width:62%}
+  #author .gp-intro .gp-inner>div>div:first-child{font-size:32px}
+}
+@media(max-width:740px){
+  #author .gp-intro .gp-inner>div{max-width:100%}
+  #author .outreach>div:nth-child(2){flex-direction:column}
+  #author .gp-intro .gp-inner{height:auto;min-height:240px;padding-bottom:18px}
+}
+body.policyPage .hero,body.policyPage #lessons,body.policyPage #catalog,body.policyPage .onlyhome{display:none}
+body.authorPage footer{display:block}
+.rules{color:#1d3a28}
+.rules .mast{background:#18452f;color:#fffdf5;padding:32px 0 40px;font-size:14px;letter-spacing:.07em}
+.mast>div,.spread{width:min(88%,1110px);margin:auto}
+.rules .mast a:hover{background:none;text-decoration:underline;color:white}
+.rules h1{font:800 clamp(24px,3.4vw,46px)/1.4 var(--min);margin:12px 0 0;letter-spacing:.04em}
+.spread{display:grid;grid-template-columns:27% 66%;justify-content:space-between;align-items:start;padding:44px 0 20px}
+.rules aside{position:sticky;top:22px;font-size:15px;display:block}
+.rules aside b{display:block;padding-bottom:13px;border-bottom:2px solid #345e43}
+.rules aside a{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #c9d3c3;line-height:1.65}
+.rules i{font:italic 18px Georgia;color:#377453}
+.rules h2{display:flex;gap:16px;align-items:baseline;font:800 24px/1.55 var(--min);margin:0 0 15px}
+.rules h2 i{font-size:24px}
+.rules p,.rules li{font:500 17px/1.95 var(--zen);letter-spacing:.025em;margin:0 0 13px;overflow-wrap:anywhere}
+.rules ul{padding-left:23px}
+.rules .lead-p{font-size:18px;margin-bottom:26px}
+.reading section{padding:26px 0 18px;border-top:1px solid #b9c8b8;scroll-margin-top:16px}
+.reading section:focus,.rules h1:focus{outline:none}
+.reading a,footer a{color:#1c6141;font-weight:700;text-underline-offset:4px;text-decoration:underline}
+.example,.policy-note{padding:17px 22px;background:#e6efe2;border-left:4px solid #387553;margin:20px 0 8px}
+.policy-note{background:#fcf0df;border-color:#a95432}
+.example p,.policy-note p{margin:0}
+.policy-note b:first-child{color:#853a20}
+.up{display:block;text-align:right}
+footer .footnav{display:flex;gap:14px 30px;flex-wrap:wrap}
+.footnav a[aria-current]{text-decoration-thickness:2px}
+@media(max-width:850px){
+  .spread{display:block;padding:25px 0}
+  .rules aside{position:static;margin:0 0 25px}
+  .rules aside a{padding:10px 0}
+  .rules h2{font-size:21px;gap:10px}
+  .rules p,.rules li,.rules .lead-p{font-size:16px}
+  .rules .mast{padding:22px 0 26px}
+  .example,.policy-note{padding:13px}
+  .footnav a{font-size:14px}
+  .rules h1{letter-spacing:0}
+}
+:root{--ink:#18452f;--line:#bfcebb}
+header{padding-inline:6%}
+header nav{gap:clamp(13px,1.42vw,25px)}
+header,main,#catalog,footer{max-width:1700px;margin-inline:auto}
+#catalog,footer{width:88%;max-width:1496px}
+.hero article{display:flex;flex-direction:column;justify-content:center;padding-block:0}
+.hero h1{font-size:clamp(36px,3.83vw,54px);text-wrap:balance}
+.hero article p{font-size:clamp(15px,1.28vw,18px)}
+.preview{color:#fffef5}
+.caption{gap:10px}
+.caption span{white-space:nowrap}
+.title select{background:#fffef8}
+.topic,.card,.news{transition:background-color .15s}
+.news small{font-size:13px;font-variant-numeric:tabular-nums}
+.news div{min-width:0}
+.news p{text-wrap:balance}
+@media(min-width:961px){
+  .news small{font-size:12px;letter-spacing:0}
+  .news{gap:12px}
+  .news p{font-size:14.5px}
+}
+.news b,.card h3,.topic,.theme h3{text-wrap:pretty}
+.card:hover{border-color:#548363;background:#f3f7eb}
+#lessons:focus,.theme:focus{outline:none}
+#author .gp-intro .subject{font:inherit}
+#author .gp-inner .mapopen{background:#e7eee1;width:100%;padding:25px 12px;color:var(--ink);font-weight:700;border:1px solid var(--line);border-radius:4px}
+.mapopen small{display:block;margin-top:6px}
+.mapopen:hover{outline:2px solid #346248}
+[hidden]{display:none!important}
+#author .gp-intro .gp-inner>div{max-width:62%}
+#author .gp-intro .gp-inner>div>div:first-child{font-size:clamp(32px,3.45vw,46px)}
+footer{padding-block:25px 32px;line-height:1.8}
+footer .footnav{padding-bottom:18px;gap:10px 24px;font-size:15px}
+.footnav [data-selected]{text-decoration-thickness:2px}
+footer .credit{display:block;font-weight:700;margin-top:6px}
+dialog{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+#items small{line-height:1.65}
+#items b{font-family:var(--min)}
+@media(max-width:1300px){
+  header{padding-inline:4%}
+  header nav{gap:12px}
+  .search{width:202px}
+  .logo{font-size:23px}
+}
+@media(max-width:1060px){
+  header nav{gap:9px}
+  .logo{font-size:21px}
+  .search{width:180px;font-size:13px;padding-inline:8px}
+  .topic{gap:7px}
+}
+@media(max-width:960px){
+  header{padding:12px 5%}
+  .hero article{padding:25px 5%}
+  .hero article p{font-size:16px;max-width:34em}
+  .hero h1{font-size:clamp(27px,6vw,36px)}
+  .search{width:auto;min-width:42%}
+  .btn{max-width:390px}
+  #catalog,footer{width:90%}
+  .scene{background-position:50% 85%}
+  header nav{border-top:1px solid var(--line);padding-top:8px;font-size:14px}
+  #author .gp-intro .gp-inner>div>div+div{font-size:16px}
+}
+@media(max-width:740px){
+  #author .gp-intro .gp-inner>div{max-width:100%}
+}
+@media(max-width:570px){
+  header nav{gap:2px 4px}
+  header nav>*{min-height:36px;display:grid;place-items:center}
+  .logo{font-size:18px}
+  .hero h1{font-size:clamp(25px,7.2vw,32px)}
+  .hero article p{line-height:1.8;margin-block:12px 18px}
+  .news{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+  .news small{grid-column:1}
+  .news div{grid-column:1}
+  .news span{grid-column:2;grid-row:2}
+  .news p{font-size:14px}
+  .news b{font-size:17px}
+  .title small{font-size:12px}
+  .title h2{font-size:21px}
+  .title select{font-size:13px}
+  .theme .flex small{display:none}
+  .theme .flex{flex-wrap:nowrap}
+  .theme .id{flex-shrink:0}
+  footer .footnav{display:grid;grid-template-columns:auto auto;gap:9px 10px}
+  footer .footnav a{font-size:13px}
+  #author .gp-intro .gp-inner{padding-top:66px;min-height:225px}
+}
+@media(max-width:375px){
+  .search{font-size:0;min-width:44px;justify-content:center}
+  .title small,.caption small,.topic small,.all small{display:none}
+  .topic span{margin-left:auto}
+  .catalogTitle a{font-size:12px}
+  .catalogTitle h2{font-size:21px}
+}
+@media(max-width:570px){
+  header nav{display:flex;justify-content:space-between;gap:0;font-size:clamp(12px,3.45vw,15px)}
+  header nav button{padding:0;min-height:40px;letter-spacing:0;white-space:nowrap}
+}
+@media(max-width:359px){
+  header nav{display:grid;grid-template-columns:repeat(6,1fr);font-size:14px}
+  header nav button{grid-column:span 2}
+  header nav button:nth-child(4){grid-column:2/span 2}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#lessons">授業教材へスキップ</a>
-
-<!-- ===================== ヘッダー ===================== -->
-<header class="site">
-  <div class="site-inner">
-    <a class="brand" href="#top" aria-label="あらじお蔵 トップへ">
-      <svg class="mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <circle cx="20" cy="20" r="17"/>
-        <path d="M20 3v34M3 20h34" stroke-width="1"/>
-        <path d="M20 8 L24 20 L20 32 L16 20 Z" fill="currentColor" stroke="none"/>
-        <circle cx="20" cy="20" r="2.4" fill="#fffdf7" stroke="none"/>
-      </svg>
-      <span class="name">あらじお蔵</span>
-    </a>
-    <nav class="site-nav" aria-label="サイト内">
-      <a href="#game">地理ゲーム</a>
-      <a href="#sogo">地理総合</a>
-      <a href="#tankyu">地理探究</a>
-      <a href="#tools">ツール</a>
-      <a href="#labs">総合資料</a>
-      <a href="#about">このサイトについて</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-<!-- ===================== ヒーロー ===================== -->
-<section class="hero" id="top">
-  <svg class="map-field" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <pattern id="grat" width="140" height="80" patternUnits="userSpaceOnUse">
-        <path d="M140 0H0V80" fill="none" stroke="currentColor" stroke-width="1"/>
-      </pattern>
-    </defs>
-    <!-- 経緯線（グラティキュール） -->
-    <rect class="graticule" x="-280" y="-160" width="1760" height="840" fill="url(#grat)"/>
-    <!-- 等高線 -->
-    <g fill="none" stroke="currentColor" stroke-width="1.4">
-      <path d="M-20 360 C220 300 380 420 620 340 S980 220 1240 320"/>
-      <path d="M-20 320 C240 260 410 380 660 290 S1000 180 1240 270"/>
-      <path d="M-20 280 C260 220 440 340 700 240 S1020 140 1240 230"/>
-    </g>
-  </svg>
-
-  <div class="hero-inner">
-    <div>
-      <span class="coord">Geography Interactive Lab</span>
-      <h1>高校地理の基本を、<br><em>楽しく</em>学ぶ。</h1>
-      <p class="lead">日々の授業のために作った、シミュレーター・地図・3D・ゲームなどの体験型教材を公開しています。手を動かしながら、地理の「なぜ？」を確かめてみてください。授業・自習・教材研究にどうぞ。</p>
-      <div class="hero-actions">
-        <a class="btn primary" href="#sogo">地理総合の教材
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
-        <a class="btn primary" href="#tankyu">地理探究の教材
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- 新着：カード置き場（#pool）の公開日から自動で3件表示 -->
-    <aside class="latest" id="latest" hidden aria-labelledby="latestTitle">
-      <h2 id="latestTitle">新着の教材</h2>
-      <ol id="latestList"></ol>
-    </aside>
-  </div>
+<header id="top"><a href="#top" class=logo><svg width=37 height=37 viewBox="0 0 40 40"><circle cx=20 cy=20 r=18 stroke="#074d3b" stroke-width=2 fill=none /><path fill="#074d3b" d="M2 20L16 16L20 2L24 16L38 20L24 24L20 38L16 24Z"/><circle cx=20 cy=20 r=3 fill="#f8f9ec"/></svg>あらじお蔵</a><nav><button onclick="go(0)">地理総合</button><button onclick="go(1)">地理探究</button><button onclick="go(2)">地理ゲーム</button><button onclick="go(3)">ツール</button><button onclick="go(4)">総合資料</button></nav><button class=search aria-label="教材名・用語で検索" onclick="searchAll()"><svg width=21 height=21 fill=none stroke=currentColor stroke-width=2><circle cx=9 cy=9 r=7 /><path d="M14 14L20 20"/></svg>教材名・用語で検索</button></header>
+<div class=hero><article><h1>高校地理の基本を、<br>楽しく学ぶ。</h1><p>地図やシミュレーション、ゲームを通して、<br><span style="white-space:nowrap">地理の「なぜ？」</span>を自分の手で確かめられる<br>インタラクティブ教材サイトです。</p><a href="#lessons" class=btn>教材を探す <span class=arrow>→</span></a></article>
+<a class=preview target=_blank rel=noopener href="/thematic/machilabo/"><div class=scene></div><div class="caption flex"><div><b>まちラボ</b><small>地形を読んで、街をつくる</small></div><span>遊ぶ　↗</span></div></a></div><main id=lessons tabindex="-1"><div class=left><div class="flex title"><h2>授業から探す</h2><small>単元を選ぶと教材一覧へ</small></div><div id=subjects></div><div class="flex all"><small>教材名が分からないときは</small><button onclick="searchAll()">キーワードで探す　→</button></div></div>
+<div class=right id=latest><div class="flex title"><h2>新着の教材</h2><select aria-label="新着教材の絞り込み" onchange="recent()"><option value="">すべての教材</option><option value=sogo>地理総合</option><option value=tankyu>地理探究</option><option value=game>地理ゲーム</option><option value=tool>ツール</option></select></div><div id=list tabindex=-1 aria-live=polite></div><div class=pagination></div></div></main>
+<div id=catalog></div>
+<section id=author aria-label="新井 貴之プロフィール" style="--portrait:url(/assets/author/portrait.jpg)">
+<div class=ghead role="heading" aria-level="1" tabindex="-1" id=authorTitle><img alt="" src="/assets/author/author-icon.jpg">作者について</div>
+<div class=gp-intro><div class=gp-inner><div><div>新井 貴之<span>（あらい たかゆき）</span></div><div>神奈川県立厚木清南高等学校 <span class="subject">地理歴史科 教諭</span></div></div></div></div>
+<div class="gp-inner gp-row gp-one"><div>プロフィール</div><div><div class="introcopy">地理の「なぜ？」を、自分の手で確かめてほしい。そんな思いから、日々の授業で使っているインタラクティブ教材を全国の教室におすそ分けしています。</div><div>出身：神奈川県厚木市</div><div>趣味：料理、旅行、写真、釣り、<a href="https://www.wrc.com/" target="_blank" rel="noopener noreferrer">WRC</a>観戦</div></div><img src="/assets/author/portrait.jpg" alt="新井 貴之"></div>
+<div class="gp-inner gp-row gp-project"><div>教育活動</div><div><div>・<a href="https://sites.google.com/view/geoclass2020/" target="_blank" rel="noopener noreferrer">地理教材共有化の会</a></div><div>・<a href="https://sites.google.com/view/sge-japan/" target="_blank" rel="noopener noreferrer">SGE JAPAN</a></div><div>・<a href="https://edu.google.com/intl/ALL_jp/for-educators/certification-programs/professional-expertise/certified-innovator/?modal_active=none" target="_blank" rel="noopener noreferrer">Google for Education 認定イノベーター</a></div></div><img src="/assets/author/geo.png" alt="GEO Innovators"><div class=twologos><img src="/assets/author/innovator.jpg" alt="Google for Education Certified Innovator"><img src="/assets/author/sge.png" alt="SGE Japan"></div></div>
+<div class="gp-inner gp-row"><div>著書・出演</div><div><div>・<a href="https://www.amazon.co.jp/%E6%96%B0%E4%BA%95-%E8%B2%B4%E4%B9%8B/e/B096LZD8ZJ/ref=dp_byline_cont_pop_book_3" target="_blank" rel="noopener noreferrer">書籍</a></div><div>・<a href="http://halohalo-online.blog.jp/archives/1078537024.html" target="_blank" rel="noopener noreferrer">メディア出演</a></div></div></div>
+<div class="gp-inner gp-row outreach"><div>発信・連絡</div><div>
+<div><a href="https://x.com/geographica21" target="_blank" rel="noopener noreferrer">地理教育の発信をXで見る</a><p>授業のアイデアや教材を紹介しています。</p></div>
+<div><a href="mailto:geovoyager2002@gmail.com">メールで問い合わせる</a><p>教材や授業についてのご質問はこちらへ。</p></div>
+</div></div>
+<div class="gp-inner gp-map"><div>地図</div><div><button class="mapopen" onclick="let f=this.nextElementSibling;f.src=f.dataset.url;f.hidden=false;this.hidden=true">地図を表示する<small>Google マップに接続します</small></button><iframe hidden title="勤務校周辺の地図" loading="lazy" data-url="https://maps-api-ssl.google.com/maps?hl=ja&amp;ll=35.43101,139.361012&amp;output=embed&amp;z=17" allowfullscreen></iframe></div></div>
+<div class=return><a href="#top">← あらじお蔵に戻る</a><a href="https://www.google.com/maps/@35.43101,139.361012,17z" target="_blank" rel="noopener noreferrer">Google マップで開く</a></div>
 </section>
+<div class="rules" id="site-policy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#site-policy">ご利用案内</a><h1 tabindex="-1">サイトポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#site-policy-1"><i>01</i>使い方とライセンスについて</a><a href="#site-policy-2"><i>02</i>内容の正確さについて</a><a href="#site-policy-3"><i>03</i>外部リンクについて</a><a href="#site-policy-4"><i>04</i>免責について</a></aside><div class="reading"><p class="lead-p">このウェブ教材サイト「あらじお蔵」は、高校地理を学ぶみなさんの<b>学習の手助け</b>と、先生方の<b>授業づくり・教材研究</b>のお役に立つことを目的に作られています。<b>信頼してお渡ししますので、学びのために気持ちよく使ってください。</b></p>
 
-<!-- ===================== 地理ゲーム ===================== -->
-<section class="band" id="game">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">GAME</span>
-      <h2>地理ゲーム</h2>
-    </div>
+        <section id="site-policy-1" tabindex="-1"><h2><i>01</i>使い方とライセンスについて</h2>
+        <p>授業での利用、家庭学習、リンクの共有、印刷、学校の実情に合わせた手直しも歓迎です。作者が制作した教材は、別途表示があるものを除き、<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0（表示–非営利）</a>で公開しています。</p>
+<p>非営利の目的で教材を共有・改変できます。共有するときは、<b>作者名（Takayuki Arai）、教材の出典、ライセンスへのリンク</b>を添え、変更した場合はその内容も示してください。第三者の写真・地図・ロゴなどは、それぞれの利用条件をご確認ください。</p>
+<div class="example"><b>クレジットの記載例</b><p>「<a href="https://arageo2.github.io/thematic/machilabo/" target="_blank" rel="noopener">まちラボ</a>」あらじお蔵、Takayuki Arai、<a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0</a>。授業用に一部改変。</p></div>
 
-    <article class="game" aria-labelledby="gameTitle">
-      <a class="shot" href="/thematic/machilabo/" tabindex="-1" aria-hidden="true">
-        <img src="/thematic/machilabo/screen-play.jpg" width="1600" height="950" loading="lazy" decoding="async"
-             alt="">
-      </a>
-      <div class="gbody">
-        <span class="gkind" id="gameKind">ゲーム <span class="proto">試作版</span></span>
-        <h3 id="gameTitle">まちラボ ― まちづくり学習ゲーム</h3>
-        <p class="glead">山・扇状地・台地・後背湿地・三角州のある地形の上に、63種類の施設を置いて街をつくります。立地の良し悪しが地理の用語つきで返ってきて、完成したら30年後のネットニュースで答え合わせ。</p>
-        <ul class="modes">
-          <li><b>わがまちモード</b>いちから自分の街をつくる</li>
-          <li><b>解説モード</b>解説と予想問題で学ぶ5コース（自然地形と土地利用／防災／工業・物流／都市の内部構造／環境問題）</li>
-          <li><b>ミッションモード</b>街の課題を解決する（ミッション15・シナリオ6）</li>
+        </section><section id="site-policy-2" tabindex="-1"><h2><i>02</i>内容の正確さについて</h2>
+        <p>内容はできるだけ正確に作っていますが、教材の性質上、統計には<b>概数やモデル値</b>（学習用に単純化した数値）が含まれます。また、世界の状況は日々変わります。レポートや探究で使うときは、各ページに示した出典やリンク先（政府機関などの一次情報）、教科書・資料集で最新の数値を確かめてください。それ自体が大切な地理の学習です。もし誤りを見つけたら、それはあなたの読み取る力が育った証拠。先生やまわりの人と共有してもらえたらうれしいです。</p>
+
+        <div class="policy-note"><p><b>防災に関する大切なお願い</b><br>このサイトの防災コンテンツは「学ぶため」のものです。実際に災害が迫っているときの避難の判断は、必ずお住まいの<b>市町村の避難情報</b>と<b>気象庁の最新情報</b>（<a href="https://www.jma.go.jp/bosai/risk/" target="_blank" rel="noopener">キキクル</a>・警報など）にもとづいて行ってください。</p></div>
+
+        </section><section id="site-policy-3" tabindex="-1"><h2><i>03</i>外部リンクについて</h2>
+        <p>リンク先は政府機関・国際機関・公共放送など信頼できるサイトを中心に選んでいますが、リンク先の内容はそれぞれの運営者に属します。ページの移転などでリンクが切れていたら、サイト名で検索してみてください。</p>
+
+        </section><section id="site-policy-4" tabindex="-1"><h2><i>04</i>免責について</h2>
+        <p>この教材は善意で公開している学習用コンテンツであり、利用にともなって生じた不都合について責任を負うことはできません。ただし、よりよい教材にしていく努力はこれからも続けます。</p></section><small>改訂案　2027年1月2日　／　文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#site-policy">ページの先頭へ ↑</a></div></div></div><div class="rules" id="privacy" hidden><div class="mast"><div><a href="#top">あらじお蔵</a>　／　<a href="#privacy">ご利用案内</a><h1 tabindex="-1">プライバシーポリシー</h1></div></div><div class="spread"><aside><b>このページの目次</b><a href="#privacy-1"><i>01</i>入力した内容の扱い</a><a href="#privacy-2"><i>02</i>端末に保存される内容（一部の教材のみ）</a><a href="#privacy-3"><i>03</i>外部サービスとの通信</a><a href="#privacy-4"><i>04</i>お問い合わせと外部リンク</a><a href="#privacy-5"><i>05</i>学校で使うとき</a></aside><div class="reading"><p class="lead-p">あらじお蔵の教材は、<b>会員登録やログインなし</b>で利用できます。教材を探すために、名前やメールアドレスを入力する必要はありません。ここでは、端末に残る情報と、外部サービスとの通信について説明します。</p>
+
+        <section id="privacy-1" tabindex="-1"><h2><i>01</i>入力した内容の扱い</h2>
+        <p>教材検索のキーワードはブラウザの中で照合し、作者に送信しません。クイズの解答、シミュレーターの操作、記述欄への入力も、基本的に<b>端末のブラウザ内</b>で処理します。多くの教材では、ページを閉じたり再読み込みしたりすると入力内容が消えます。</p>
+<p>教材一覧と作者紹介には、運営者によるアクセス解析ツールや追跡用のCookieを設置していません。外部サービスによる情報の取り扱いは下記をご覧ください。</p>
+
+        </section><section id="privacy-2" tabindex="-1"><h2><i>02</i>端末に保存される内容（一部の教材のみ）</h2>
+        <p>続きから学べるように、一部の教材では、入力した内容をブラウザの保存領域（localStorage）に保存します。保存先は<b>あなたの端末の中だけ</b>で、外部には送信されません。</p>
+        <ul>
+          <li>記述欄・メモ欄がある教材：書いた内容や、表示の設定など（例：SDGs「People」）</li>
+          <li>自分でデータを追加できる教材：追加したデータ（例：世界の雨温図・ハイサーグラフ マップで追加した地点）</li>
+          <li>端末が「アニメーションを減らす」設定のとき：画面左下の案内で選んだ、アニメーションの表示の設定</li>
         </ul>
-        <a class="btn primary play" href="/thematic/machilabo/">まちラボで遊ぶ
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-    </article>
-  </div>
-</section>
+        <p>保存した内容は、記述欄を空にする・教材内の削除ボタンを使う・ブラウザの設定でこのサイトの「サイトデータ」を削除する、のいずれかで消せます。<b>学校の共用端末で使うときは、使い終わったら消しておきましょう。</b></p>
 
-<!-- ===================== 授業教材 ===================== -->
-<section class="band alt" id="lessons">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">LESSONS</span>
-      <h2>授業教材</h2>
-      <p>授業のテーマごとに作った、1ページで完結する教材です。地理総合・地理探究の順に、テーマを授業の順に並べています。</p>
-    </div>
+        </section><section id="privacy-3" tabindex="-1"><h2><i>03</i>外部サービスとの通信</h2>
+        <p>ウェブサイトの表示や地図の読み込みに伴い、ブラウザが外部のサーバーと通信します。<b>IPアドレス、ブラウザの種類、参照元のページのURL</b>などが、ブラウザの設定や通信先に応じて送られることがあります。</p>
+        <ul>
+          <li><b>GitHub Pages</b>（サイトの配信）：GitHubは、セキュリティのために訪問者のIPアドレスを記録すると公表しています（<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Docs</a>）。</li>
+          <li><b>Google Fonts</b>　公開ページでウェブフォントを読み込む場合はGoogleと通信します。端末内のフォントや同梱のフォントだけで表示する場合、この通信はありません。<a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts のFAQ</a></li>
+<li><b>Google マップ</b>　「作者について」で「地図を表示する」を押すと、Googleと通信します。Cookieなどを利用する場合があります。詳しくは<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>をご覧ください。</li>
+        </ul>
+        <p>このサイト内に置いて配信している3D表示・地図描画用のプログラム部品（three.js・D3.js など）については、部品の取得のために別の配信サービスへ接続する必要はありません。</p>
 
-    <nav class="subj-switch" aria-label="科目へ移動">
-      <a href="#sogo">地理総合 <span class="n" data-subj="sogo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a href="#tankyu">地理探究 <span class="n" data-subj="tankyu"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-    </nav>
+        </section><section id="privacy-4" tabindex="-1"><h2><i>04</i>お問い合わせと外部リンク</h2><p>「作者について」のメールリンクからご自身でメールを送信すると、送信元アドレス、本文、添付ファイルなどが作者に届きます。生徒の氏名や成績などを含めないようお願いします。</p>
+        <p>ページ内のリンクから移動した先のサイトでは、それぞれのサイトのプライバシーポリシーが適用されます。</p>
 
-    <!-- ▼ テーマの枠。教材カードはカード置き場（#pool）から自動で入ります。
-         id（例 sogo-1）は「#リンク」になるので、変えないでください。 -->
-    <div class="subject" id="sogo" role="region" aria-labelledby="sogo-title">
-      <div class="subj-title"><h3 id="sogo-title">地理総合</h3><span class="n" data-subj="sogo"></span></div>
-      <div class="themes">
-        <section class="theme" id="sogo-1" aria-labelledby="sogo-1-t">
-          <div class="theme-head"><span class="tno">1</span><h3 id="sogo-1-t">グローバルにつながる世界</h3><span class="term">前期中間</span><a class="self" href="#sogo-1" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-        <section class="theme" id="sogo-2" aria-labelledby="sogo-2-t">
-          <div class="theme-head"><span class="tno">2</span><h3 id="sogo-2-t">世界の人々のくらし</h3><span class="term">前期期末</span><a class="self" href="#sogo-2" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-        <section class="theme" id="sogo-3" aria-labelledby="sogo-3-t">
-          <div class="theme-head"><span class="tno">3</span><h3 id="sogo-3-t">地球的課題の解決</h3><span class="term">後期中間</span><a class="self" href="#sogo-3" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-        <section class="theme" id="sogo-4" aria-labelledby="sogo-4-t">
-          <div class="theme-head"><span class="tno">4</span><h3 id="sogo-4-t">自然環境と防災</h3><span class="term">後期期末</span><a class="self" href="#sogo-4" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-      </div>
-    </div>
+        </section><section id="privacy-5" tabindex="-1"><h2><i>05</i>学校で使うとき</h2>
+        <p>先生が記述欄の回答などを提出物として集める場合は、各学校のルール（学習支援システムやフォームの利用方針）に従ってください。</p>
 
-    <div class="subject" id="tankyu" role="region" aria-labelledby="tankyu-title">
-      <div class="subj-title"><h3 id="tankyu-title">地理探究</h3><span class="n" data-subj="tankyu"></span></div>
-      <div class="themes">
-        <section class="theme" id="tankyu-1" aria-labelledby="tankyu-1-t">
-          <div class="theme-head"><span class="tno">1</span><h3 id="tankyu-1-t">農林水産業</h3><span class="term">前期</span><a class="self" href="#tankyu-1" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-        <section class="theme" id="tankyu-2" aria-labelledby="tankyu-2-t">
-          <div class="theme-head"><span class="tno">2</span><h3 id="tankyu-2-t">鉱工業</h3><span class="term">前期</span><a class="self" href="#tankyu-2" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-        <section class="theme" id="tankyu-3" aria-labelledby="tankyu-3-t">
-          <div class="theme-head"><span class="tno">3</span><h3 id="tankyu-3-t">第三次産業・観光</h3><span class="term">後期</span><a class="self" href="#tankyu-3" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-          <p class="empty">このテーマの教材は準備中です。学習内容は総合資料で確かめられます：<a href="/geography-advanced/#p124">工業と第三次産業</a>／<a href="/geography-advanced/#p133">観光</a></p>
-        </section>
-        <section class="theme" id="tankyu-4" aria-labelledby="tankyu-4-t">
-          <div class="theme-head"><span class="tno">4</span><h3 id="tankyu-4-t">村落・都市と都市問題</h3><span class="term">後期</span><a class="self" href="#tankyu-4" aria-label="このテーマへのリンク">#リンク</a></div>
-          <div class="cards"></div>
-        </section>
-      </div>
-    </div>
-  </div>
-</section>
+        </section><small>改訂案　2027年1月2日　／　文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</small><a class="up" href="#privacy">ページの先頭へ ↑</a></div></div></div><footer><div class=footnav><a href="#profile">作者について</a><a href="#site-policy">サイトポリシー</a><a href="#privacy">プライバシーポリシー</a><a href="#top">トップに戻る</a></div><span class=onlyhome>NEW は公開から30日以内の教材です。教材は別タブで開きます。</span><span class="credit">あらじお蔵　© 新井貴之　CC BY-NC 4.0</span></footer>
+<dialog aria-labelledby="heading"><div class=flex><h2 id=heading></h2><button onclick="box.close()">閉じる ×</button></div><input type=search id=query placeholder="例　河川 地形、地理探究、都市" aria-label="教材を検索"><div id=items></div></dialog>
 
-<!-- ===================== ツール ===================== -->
-<section class="band" id="tools">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">TOOLS</span>
-      <h2>ツール</h2>
-      <p>単元をまたいで使える地図・シミュレーター・3D教材・ゲームです。<a class="self" href="#tools" style="color:var(--muted);font-size:.86rem">#リンク</a></p>
-    </div>
-    <div class="cards" id="toolCards"></div>
-  </div>
-</section>
-
-<!-- ===================== カード置き場 =====================
-     すべての教材カードをここに置きます（この場所には表示されません）。
-     属性に従って、授業教材の各テーマ・ツール欄・関連ツール・新着へ自動で振り分けます。
-     書き方は CLAUDE.md の「4. トップページのカード」を見てください。
-       data-role    … lesson（授業教材）／tool（ツール）／game（地理ゲーム）
-       data-theme   … 授業教材のテーマ（sogo-1〜sogo-4、tankyu-1〜tankyu-4）
-       data-order   … テーマ内・ツール欄での順番（小さい順。カードの番号になります）
-       data-type    … ツールの種類（地図／シミュレーター／3D／ゲーム）
-       data-related … 「関連ツール」として名前を出すテーマ（空白区切りで複数可）
-       data-name    … 関連ツールのリンクに使う短い名前
-       data-date    … 公開日（新着と、公開から30日間の「NEW」に使います）
-       data-field   … 分野（カードの色）：自然環境／資源・産業／交通・通信／人口・都市／生活文化／地球的課題 -->
+<!-- =========================================================
+     カード置き場（画面には出ない。ここに置いたカードから一覧を作る）
+     data-role：lesson 授業教材／tool ツール／game 地理ゲーム／lab 総合資料
+     data-type="ゲーム" のツールは「地理ゲーム」欄に出る
+     data-keywords：検索用の言葉（任意。画面には出ない）
+     ========================================================= -->
 <div id="pool" hidden>
 
   <!-- ===== 地理総合 1 グローバルにつながる世界 ===== -->
@@ -662,7 +873,7 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     <h3>大きな農地は、どこに広がる？</h3>
     <p>プレートの境界・山脈・農地の地図を重ね、農地の分布を探ります。</p>
   </a>
-  <a class="card" href="/thematic/kasen-kurashi/" data-role="lesson" data-theme="tankyu-1" data-order="5" data-date="2026-12-30" data-field="自然環境">
+  <a class="card" href="/thematic/kasen-kurashi/" data-role="lesson" data-keywords="河川地形" data-theme="tankyu-1" data-order="5" data-date="2026-12-30" data-field="自然環境">
     <span class="kind">授業教材</span>
     <h3>川がつくる地形と、人のくらし</h3>
     <p>川がつくる6つの地形と、畑・水田・集落の場所の関係を確かめます。</p>
@@ -776,278 +987,191 @@ footer .cc a{color:#c4e4c8;font-weight:700;text-decoration:underline;text-underl
     <p>地形の上に63種類の施設を置いて街をつくる、3つのモードのまちづくりゲーム。</p>
   </a>
 
+  <!-- ===== 総合資料（data-role="lab"。総合資料欄と検索に出る） ===== -->
+  <a class="card" href="/geography-basic/" data-role="lab" data-order="1">
+    <span class="kind">総合資料</span>
+    <h3>地理総合</h3>
+    <p>地図とGIS、国際理解、持続可能な地域づくりの３編をまとめて復習できます。</p>
+  </a>
+  <a class="card" href="/geography-advanced/" data-role="lab" data-order="2">
+    <span class="kind">総合資料</span>
+    <h3>地理探究　系統地理編</h3>
+    <p>自然、産業、交通、人口、文化の５章から、調べたいテーマを選べます。</p>
+  </a>
+  <a class="card" href="/geography-advanced/regional/" data-role="lab" data-order="3">
+    <span class="kind">総合資料</span>
+    <h3>地理探究　地誌編</h3>
+    <p>世界の地域ごとに、資料を読みながら特色を考えます。</p>
+  </a>
+
 </div>
 
-<!-- ===================== 総合資料 ===================== -->
-<section class="band alt" id="labs">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">REFERENCE</span>
-      <h2>総合資料</h2>
-      <p>地理総合・地理探究の1年分の学習内容を、学習指導要領の構成に沿って編ごとに1ページにまとめた総合ページです。単元全体を見渡したいときや、復習・調べものの資料集として活用してください。</p>
-    </div>
-
-    <div class="labs">
-      <a class="lab" href="/geography-basic/" style="--c:var(--c-basic)">
-        <span class="subj">地理総合</span>
-        <h3>地理総合 総合資料</h3>
-        <ul class="toc">
-          <li>第1編 地図とGIS</li>
-          <li>第2編 国際理解と国際協力</li>
-          <li>第3編 持続可能な地域づくり</li>
-        </ul>
-        <p class="has">各節：基礎／体験ワーク／事例／チェッククイズ／用語ミニ辞典</p>
-        <span class="go">ひらく <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="lab" href="/geography-advanced/" style="--c:var(--c-sys)">
-        <span class="subj">地理探究</span>
-        <h3>地理探究 系統地理編</h3>
-        <ul class="toc">
-          <li>第1章 地球と自然のしくみ</li>
-          <li>第2章 くらしを支える産業</li>
-          <li>第3章 世界を結ぶネットワーク</li>
-          <li>第4章 人はどこに集まるか</li>
-          <li>第5章 文化と国家のかたち</li>
-        </ul>
-        <p class="has">各節：基礎／体験ワーク・ゲーム／事例／チェッククイズ／用語ミニ辞典</p>
-        <span class="go">ひらく <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-
-      <a class="lab" href="/geography-advanced/regional/" style="--c:var(--c-reg)">
-        <span class="subj">地理探究</span>
-        <h3>地理探究 地誌編</h3>
-        <ul class="toc inline">
-          <li>東アジア</li><li>東南アジア</li><li>南アジア</li><li>西・中央アジア</li><li>アフリカ</li>
-          <li>ヨーロッパ</li><li>ロシア</li><li>アングロアメリカ</li><li>ラテンアメリカ</li><li>オセアニア</li>
-        </ul>
-        <p class="has">各節：基礎／体験ワーク・ゲーム／事例／チェッククイズ。各地域に資料読解チャレンジ</p>
-        <span class="go">ひらく <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== このサイトについて ===================== -->
-<section class="about-band" id="about">
-  <div class="wrap">
-    <h2>このサイトについて</h2>
-    <p>「あらじお蔵」は、高校地理を学ぶみなさんの学習の手助けと、先生方の授業づくり・教材研究のお役に立つことを目的に、高校の地理教員が作成・公開している教材サイトです。日々の授業のために作った教材を、順次追加しています。</p>
-    <p>すべての教材は <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener">クリエイティブ・コモンズ 表示–非営利 4.0 国際ライセンス（CC BY-NC 4.0）</a> の下で提供しています。クレジット（Takayuki Arai）を表示すれば、非営利の範囲で自由に共有・改変して利用できます。くわしくは <a href="#site-policy">サイトポリシー</a> と <a href="#privacy">プライバシーポリシー</a> をご覧ください。</p>
-    <p>また、授業で担当している「歴史総合」の教材を、サブページ <a href="/rekishi/">歴史総合 ラボ</a> に置いています。</p>
-  </div>
-</section>
-
-<!-- ===================== ポリシー ===================== -->
-<section class="band" id="policy">
-  <div class="wrap policy">
-    <div class="sec-head">
-      <span class="eyebrow">POLICY</span>
-      <h2>サイトポリシー・プライバシーポリシー</h2>
-    </div>
-
-    <details id="site-policy">
-      <summary>📖 サイトポリシー</summary>
-      <div class="pbody">
-        <p class="lead-p">このウェブ教材サイト「あらじお蔵」は、高校地理を学ぶみなさんの<b>学習の手助け</b>と、先生方の<b>授業づくり・教材研究</b>のお役に立つことを目的に作られています。細かい規約でガチガチに縛るつもりはありません。<b>信頼してお渡ししますので、学びのために気持ちよく使ってください。</b>それがこのサイトのいちばんのお願いです。</p>
-
-        <h3>使い方とライセンスについて</h3>
-        <p>授業での利用、家庭学習、リンクの共有、印刷、学校の実情に合わせた手直し ─ どれも歓迎です。ライセンスは <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="noopener">CC BY-NC 4.0</a>（クレジット：Takayuki Arai）です。むずかしく聞こえますが、要するに「<b>作者名を書いてくれれば、お金もうけ以外には自由に使ってOK</b>」という意味です。営利目的での販売・再配布だけはご遠慮ください。</p>
-
-        <h3>内容の正確さについて</h3>
-        <p>内容はできるだけ正確に作っていますが、教材の性質上、統計には<b>概数やモデル値</b>（学習用に単純化した数値）が含まれます。また、世界の状況は日々変わります。レポートや探究で使うときは、各ページに示した出典やリンク先（政府機関などの一次情報）、教科書・資料集で最新の数値を確かめてください。それ自体が大切な地理の学習です。もし誤りを見つけたら、それはあなたの読み取る力が育った証拠。先生やまわりの人と共有してもらえたらうれしいです。</p>
-
-        <div class="policy-note"><p>⚠️ <b>防災に関する大切なお願い：</b>このサイトの防災コンテンツは「学ぶため」のものです。実際に災害が迫っているときの避難の判断は、必ずお住まいの<b>市町村の避難情報</b>と<b>気象庁の最新情報</b>（キキクル・警報など）にもとづいて行ってください。</p></div>
-
-        <h3>外部リンクについて</h3>
-        <p>リンク先は政府機関・国際機関・公共放送など信頼できるサイトを中心に選んでいますが、リンク先の内容はそれぞれの運営者に属します。ページの移転などでリンクが切れていたら、サイト名で検索してみてください。</p>
-
-        <h3>免責について</h3>
-        <p>この教材は善意で公開している学習用コンテンツであり、利用にともなって生じた不都合について責任を負うことはできません。ただし、よりよい教材にしていく努力はこれからも続けます。</p>
-      </div>
-    </details>
-
-    <details id="privacy">
-      <summary>🔒 プライバシーポリシー</summary>
-      <div class="pbody">
-        <p class="lead-p">結論からいうと、<b>このサイトは、名前やメールアドレスなどの個人情報を集めません。</b>会員登録やログインもなく、アクセス解析ツールやCookieも使っていません。安心して使ってください。</p>
-
-        <h3>入力した内容の扱い</h3>
-        <p>クイズの解答、シミュレーターの操作、記述欄への入力などは、すべて<b>あなたの端末（ブラウザ）の中だけ</b>で処理されます。このサイトや作者に送信されることはありません。多くの教材では、ページを閉じたり再読み込みしたりすると、入力した内容は消えます。</p>
-
-        <h3>端末に保存される内容（一部の教材のみ）</h3>
-        <p>続きから学べるように、一部の教材では、入力した内容をブラウザの保存領域（localStorage）に保存します。保存先は<b>あなたの端末の中だけ</b>で、外部には送信されません。</p>
-        <ul>
-          <li>記述欄・メモ欄がある教材：書いた内容や、表示の設定など（例：SDGs「People」）</li>
-          <li>自分でデータを追加できる教材：追加したデータ（例：世界の雨温図・ハイサーグラフ マップで追加した地点）</li>
-          <li>端末が「アニメーションを減らす」設定のとき：画面左下の案内で選んだ、アニメーションの表示の設定（全教材共通）</li>
-        </ul>
-        <p>保存した内容は、記述欄を空にする・教材内の削除ボタンを使う・ブラウザの設定でこのサイトの「サイトデータ」を削除する、のいずれかで消せます。<b>学校の共用端末で使うときは、使い終わったら消しておきましょう。</b></p>
-
-        <h3>外部サービスとの通信</h3>
-        <p>このサイトは GitHub Pages（GitHub社のサービス）で公開しており、表示のために次の外部サービスからデータを読み込んでいます。ページを開くと、ブラウザがこれらのサーバーと通信し、その際に<b>IPアドレスやブラウザの種類、閲覧しているページのURLなど</b>が各事業者に送られます。これらの情報は、各事業者のプライバシーポリシーにもとづいて取り扱われます。</p>
-        <ul>
-          <li><b>GitHub Pages</b>（サイトの配信）：GitHubは、セキュリティのために訪問者のIPアドレスを記録すると公表しています（<a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">GitHub Docs</a>）。</li>
-          <li><b>Google Fonts</b>（文字のデザイン）：Googleは、ここで受け取った情報を利用者のプロフィール作成や広告に使わないと公表しています（<a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts のFAQ</a>）。</li>
-        </ul>
-        <p>3D表示や地図の描画などに使うプログラム部品（three.js・D3.js など）は、外部のサービスから読み込まず、このサイトの中に置いて配信しています。</p>
-
-        <h3>外部リンクについて</h3>
-        <p>ページ内のリンクから移動した先のサイトでは、それぞれのサイトのプライバシーポリシーが適用されます。</p>
-
-        <h3>学校で使うとき</h3>
-        <p>先生が記述欄の回答などを提出物として集める場合は、各学校のルール（学習支援システムやフォームの利用方針）に従ってください。このサイトの作者が、誰が・いつ・どう使ったかを知ることはありません。</p>
-
-        <p class="policy-updated">最終更新：2026年12月24日｜文言は学習目的にふさわしい範囲で、予告なく見直すことがあります。</p>
-      </div>
-    </details>
-  </div>
-</section>
-</main>
-
-<!-- ===================== フッター ===================== -->
-<footer>
-  <div class="wrap">
-    <div class="foot-inner">
-      <span class="foot-name">あらじお蔵</span>
-      <nav class="foot-links" aria-label="フッター">
-        <a href="#game">地理ゲーム</a>
-        <a href="#lessons">授業教材</a>
-        <a href="#tools">ツール</a>
-        <a href="#labs">総合資料</a>
-        <a href="#site-policy">サイトポリシー</a>
-        <a href="#privacy">プライバシーポリシー</a>
-        <a href="/rekishi/">歴史総合 ラボ</a>
-      </nav>
-    </div>
-    <p class="cc">
-      © 2026 Takayuki Arai｜この教材は <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener">CC BY-NC 4.0</a> の下に提供されています。<br>
-      クレジット（Takayuki Arai）を表示すれば、非営利の範囲で自由に共有・改変して利用できます。
-    </p>
-  </div>
-</footer>
-
 <script>
-(function(){
-  const NEW_DAYS = 30;  // 公開から何日間「NEW」を付けるか
+/* =========================================================
+   一覧・新着・検索・ページ切り替え
+   ・教材の情報は #pool のカードだけから読む（ここに教材名を書かない）
+   ・科目と単元（テーマ）を増やす・名前を変えるときは SUBJECTS を直す
+   ========================================================= */
+const NEW_DAYS = 30;          // 公開日（日本時間）から何日たつまで「NEW」を付けるか
+const SUBJECTS = [
+  {key:'sogo', name:'地理総合', lab:'/geography-basic/', themes:[
+    {name:'グローバルにつながる世界', term:'前期中間'},
+    {name:'世界の人々のくらし',       term:'前期期末'},
+    {name:'地球的課題の解決',         term:'後期中間'},
+    {name:'自然環境と防災',           term:'後期期末'}]},
+  {key:'tankyu', name:'地理探究', lab:'/geography-advanced/', themes:[
+    {name:'農林水産業',             term:'前期'},
+    {name:'鉱工業',                 term:'前期'},
+    {name:'第三次産業・観光',       term:'後期',
+      // 教材がないときに案内する総合資料の単元
+      empty:[['/geography-advanced/#p124','工業と第三次産業'],['/geography-advanced/#p133','観光']]},
+    {name:'村落・都市と都市問題',   term:'後期'}]}
+];
+const GROUP_NAME = {game:'地理ゲーム', tool:'ツール', lab:'総合資料'};
+const PAGE_TITLE = 'あらじお蔵｜高校地理のインタラクティブ教材';
 
-  const pool = document.getElementById('pool');
-  const items = Array.from(pool.querySelectorAll('.card'));
-  const today = new Date(); today.setHours(0,0,0,0);
-  const dotted = d => d.replace(/-/g, '.');
-  const byOrder = (a, b) => (+a.dataset.order || 999) - (+b.dataset.order || 999);
-  const isNew = card => {
-    const days = (today - new Date((card.dataset.date || '') + 'T00:00:00')) / 864e5;
-    return days >= 0 && days <= NEW_DAYS;
-  };
-  const shortName = card => card.dataset.name || card.querySelector('h3').textContent.split('―')[0].trim();
-  const newBadge = () => { const b = document.createElement('span'); b.className = 'new'; b.textContent = 'NEW'; return b; };
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const themeIds = SUBJECTS.flatMap(s => s.themes.map((t, j) => s.key + '-' + (j + 1)));
 
-  // カードの飾り（NEW・分野タグ・公開日。授業教材のカードには分野タグを付けない）
-  items.forEach(card => {
-    if (isNew(card)) card.querySelector('.kind').appendChild(newBadge());
-    const meta = document.createElement('span');
-    meta.className = 'meta';
-    if (card.dataset.role !== 'lesson') {
-      const tag = document.createElement('span');
-      tag.className = 'ftag';
-      tag.textContent = card.dataset.field || '';
-      meta.appendChild(tag);
-    }
-    if (card.dataset.date) {
-      const t = document.createElement('time');
-      t.dateTime = card.dataset.date;
-      t.textContent = dotted(card.dataset.date) + ' 公開';
-      meta.appendChild(t);
-    }
-    card.appendChild(meta);
-  });
+// ---- カード置き場を読む
+// group：授業教材はテーマの id（sogo-1 など）、ほかは game / tool / lab
+const items = [...document.querySelectorAll('#pool .card')].map((a, k) => {
+  const d = a.dataset;
+  const group = d.role === 'lesson' ? d.theme
+              : d.role === 'game' || d.type === 'ゲーム' ? 'game'
+              : d.role;
+  return {href:a.getAttribute('href'), group, order:+d.order || 999, k, date:d.date || '',
+          title:a.querySelector('h3').textContent.trim(), summary:a.querySelector('p').textContent.trim(),
+          keywords:d.keywords || ''};
+});
+const byOrder = (x, y) => x.order - y.order || x.k - y.k;
+const lessons = items.filter(r => themeIds.includes(r.group))
+  .sort((x, y) => themeIds.indexOf(x.group) - themeIds.indexOf(y.group) || byOrder(x, y));
+const tools = items.filter(r => r.group === 'tool').sort(byOrder);
+const games = items.filter(r => r.group === 'game');            // カード置き場の順
+const labs  = items.filter(r => r.group === 'lab').sort(byOrder);
+const rows  = lessons.concat(tools, games);                       // 新着の対象
+const all   = rows.concat(labs);                                  // 検索の対象
 
-  // 新着ボックス（すべてのカードから公開日の新しい順に3件）
-  const list = document.getElementById('latestList');
-  items.slice().sort((a, b) => (b.dataset.date || '').localeCompare(a.dataset.date || '')).slice(0, 3).forEach(card => {
-    const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.href = card.getAttribute('href');
-    const lt = document.createElement('span');
-    lt.className = 'lt';
-    lt.textContent = card.querySelector('h3').textContent;
-    const ld = document.createElement('span');
-    ld.className = 'ld';
-    ld.textContent = card.querySelector('.kind').firstChild.textContent.trim() + '｜' + dotted(card.dataset.date || '');
-    a.append(lt, ld);
-    li.appendChild(a);
-    list.appendChild(li);
-  });
-  if (items.length) document.getElementById('latest').hidden = false;
+// ---- NEW（日本時間の日付で数える。未来の日付には付けない）
+const today = Math.floor((Date.now() + 9 * 3600e3) / 864e5) * 864e5;
+const isNew = r => { if (!r.date) return false; const days = (today - Date.parse(r.date)) / 864e5; return days >= 0 && days <= NEW_DAYS; };
+const dotted = d => d.replaceAll('-', '.');
+const kindName = r => r.group === 'lab' ? '総合資料' : r.group === 'game' ? 'ゲーム' : r.group === 'tool' ? 'ツール' : '授業教材';
+const open = r => `target=_blank rel=noopener href="${esc(r.href)}"`;
 
-  // 地理ゲーム欄の NEW
-  const game = items.find(c => c.dataset.role === 'game');
-  if (game && isNew(game)) document.getElementById('gameKind').appendChild(newBadge());
+// ---- 授業から探す（科目 × 単元）
+$('#subjects').innerHTML = SUBJECTS.map((s, i) => `<details name=course ${i ? '' : 'open'}><summary><span class=subject>${s.name}</span><small>${lessons.filter(r => r.group.startsWith(s.key + '-')).length} 教材</small></summary><div class=topics>${
+  s.themes.map((t, j) => { const n = lessons.filter(r => r.group === s.key + '-' + (j + 1)).length;
+    return `<button class=topic onclick="theme(${i},${j})"><i>0${j + 1}</i>${t.name}<small>${n ? n + ' 件' : '総合資料'}</small><span>›</span></button>`; }).join('')
+}</div></details>`).join('');
 
-  // 授業教材：テーマごとに順番どおりに並べ、番号を付ける
-  document.querySelectorAll('.theme').forEach(theme => {
-    const box = theme.querySelector('.cards');
-    const lessons = items.filter(c => c.dataset.role === 'lesson' && c.dataset.theme === theme.id).sort(byOrder);
-    lessons.forEach((card, i) => {
-      const no = document.createElement('span');
-      no.className = 'no';
-      no.textContent = i + 1;
-      no.setAttribute('aria-label', (i + 1) + '番目');
-      card.querySelector('.kind').prepend(no);
-      box.appendChild(card);
-    });
-    box.hidden = !lessons.length;
+function theme(i, j) {
+  const el = document.getElementById(SUBJECTS[i].key + '-' + (j + 1));
+  if (location.hash !== '#' + el.id) location.hash = el.id;
+  el.focus({preventScroll:true}); el.scrollIntoView();
+}
 
-    // 関連ツール（カードにせず、文字のリンクで）
-    const rel = items.filter(c => c.dataset.role !== 'lesson' && (c.dataset.related || '').split(/\s+/).includes(theme.id)).sort(byOrder);
-    if (rel.length) {
-      const p = document.createElement('p');
-      p.className = 'related';
-      const b = document.createElement('b');
-      b.textContent = '関連ツール：';
-      p.appendChild(b);
-      rel.forEach((card, i) => {
-        if (i) { const s = document.createElement('span'); s.className = 'sep'; s.textContent = '／'; s.setAttribute('aria-hidden', 'true'); p.appendChild(s); }
-        const a = document.createElement('a');
-        a.href = card.getAttribute('href');
-        a.textContent = shortName(card);
-        p.append(a, '（' + (card.dataset.type || '') + '）');
-      });
-      const empty = theme.querySelector('.empty');
-      theme.insertBefore(p, empty || null);
-    }
-  });
+// ---- 教材一覧（カード）
+function card(r, i) {
+  return `<a class=card ${open(r)}><div class=kind><i>${i + 1}</i>${kindName(r)}${isNew(r) ? '<b class=new>NEW</b>' : ''}</div><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><div class=meta>${r.date ? dotted(r.date) + ' 公開' : ''}<span>開く　↗</span></div></a>`;
+}
+const grid = a => '<div class=grid>' + a.map(card).join('') + '</div>';
+const group = (id, title, a) => `<div class=catalogTitle id="${id}"><h2>${title}</h2><small>${a.length} 件</small><a href="#lessons">授業から探す ↑</a></div>`;
+const emptyNote = (s, t) => '授業教材は準備中です。総合資料で学べます。' +
+  (t.empty || [[s.lab, s.name + ' 総合資料']]).map(([href, name]) => `　<a href="${href}" target=_blank rel=noopener>${name} ↗</a>`).join('');
 
-  // ツール欄
-  const toolBox = document.getElementById('toolCards');
-  items.filter(c => c.dataset.role === 'tool').sort(byOrder).forEach(card => toolBox.appendChild(card));
+$('#catalog').innerHTML =
+  SUBJECTS.map(s => group(s.key, s.name, lessons.filter(r => r.group.startsWith(s.key + '-'))) + s.themes.map((t, j) => {
+    const id = s.key + '-' + (j + 1), a = lessons.filter(r => r.group === id);
+    return `<section class=theme id="${id}" tabindex=-1><div class=flex><span class=id>${j + 1}</span><h3>${t.name}</h3><small>${t.term}</small><a class=back href="#lessons">単元を選ぶ ↑</a></div>${a.length ? grid(a) : emptyNote(s, t)}</section>`;
+  }).join('')).join('') +
+  [['game', games], ['tools', tools], ['labs', labs]].map(([id, a]) =>
+    group(id, GROUP_NAME[id === 'tools' ? 'tool' : id === 'labs' ? 'lab' : 'game'], a) + '<section class=theme>' + grid(a) + '</section>').join('');
 
-  // 科目ごとの教材数（科目へ移動するボタンと、科目の見出しの横）
-  document.querySelectorAll('#lessons .n[data-subj]').forEach(n => {
-    n.textContent = items.filter(c => c.dataset.role === 'lesson' && (c.dataset.theme || '').startsWith(n.dataset.subj + '-')).length + '件';
-  });
+// ---- 新着の教材（5件ずつ。科目・ゲーム・ツールで絞り込み）
+function recent(start = 0, move = false) {
+  const k = $('#latest select').value;
+  const a = rows.filter(r => r.group.startsWith(k)).sort((x, y) => y.date.localeCompare(x.date));
+  $('#list').innerHTML = a.slice(start, start + 5).map(r => `<a class=news ${open(r)}><small>${dotted(r.date)}</small><div><b>${esc(r.title.split(' ― ')[0])}</b><p>${esc(r.summary)}</p></div><span>↗</span></a>`).join('');
+  $('.pagination').innerHTML = `<small>${a.length ? start + 1 : 0}–${Math.min(start + 5, a.length)} / ${a.length} 件</small><button onclick="recent(${start - 5},true)" ${start ? '' : 'disabled'}>← 前へ</button><button onclick="recent(${start + 5},true)" ${start + 5 >= a.length ? 'disabled' : ''}>次へ →</button>`;
+  if (move) { $('#latest').scrollIntoView(); $('#list').focus({preventScroll:true}); }
+}
+recent();
 
-  // #リンク：ポリシー（<details>）を開く。科目・テーマはふつうのページ内リンクで移動する
-  function openHash(scroll){
-    const id = decodeURIComponent(location.hash.slice(1));
-    const el = id && document.getElementById(id);
-    if (!el) return;
-    if (el.tagName === 'DETAILS') el.open = true;
-    // カードは読み込み後に入るので、開いたときは改めてその場所へ移動する
-    if (scroll) el.scrollIntoView();
+// ---- 教材の検索（言葉をすべて含むものを出す。カタカナ・ひらがな、全角・半角の違いは区別しない）
+const box = $('dialog'), q = $('#query');
+const tidy = v => v.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96));
+const index = all.map(r => {
+  const [key, num] = r.group.split('-'), s = SUBJECTS.find(s => s.key === key);
+  return tidy([r.title, r.summary, s ? s.name + s.themes[num - 1].name : GROUP_NAME[key], r.keywords].join(' '));
+});
+const link = r => `<a ${open(r)}><b>${esc(r.title)}　↗</b><small>${esc(r.summary)}</small></a>`;
+function openList(title, arr, search = false) {
+  $('#heading').textContent = title; q.hidden = !search;
+  $('#items').innerHTML = arr.map(link).join('') || '該当する教材がありません。';
+  if (!box.open) box.showModal();
+}
+q.oninput = () => {
+  const words = tidy(q.value).split(/[、,　\s]+/).filter(Boolean);
+  const hits = all.filter((r, i) => words.every(t => index[i].includes(t)));
+  openList('教材を検索（' + hits.length + '件）', hits, true); box.scrollTop = 0;
+  if (!hits.length) $('#items').textContent = '該当する教材がありません。言葉を短くするか、別の用語でお試しください。';
+};
+function searchAll() { q.value = ''; q.oninput(); box.scrollTop = 0; q.focus(); }
+box.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); box.close(); } });
+box.onclick = e => {
+  if (e.target !== box) return;
+  const r = box.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) box.close();
+};
+
+// ---- ヘッダーの5項目
+function go(i) {
+  if (document.body.matches('.authorPage,.policyPage')) {
+    history.pushState(null, '', '#' + ['lessons', 'lessons', 'game', 'tools', 'labs'][i]); changePage();
   }
-  window.addEventListener('hashchange', () => openHash(true));
-  openHash(true);
+  if (i < 2) {
+    const d = document.querySelectorAll('#subjects details')[i];
+    d.open = true; $('#lessons').scrollIntoView(); d.querySelector('summary').focus({preventScroll:true});
+  } else document.getElementById(['game', 'tools', 'labs'][i - 2]).scrollIntoView();
+}
 
-  // #site-policy / #privacy へのリンクで該当ポリシーを開く
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
-    const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
-    if (el && el.tagName === 'DETAILS') el.open = true;
+// ---- ページの切り替え（#profile 作者について／#site-policy・#privacy ポリシー／それ以外はトップ）
+const OLD_HASH = {'#about':'#profile', '#policy':'#site-policy', '#materials':'#lessons'};  // 旧トップページの #リンク
+function changePage() {
+  if (OLD_HASH[location.hash]) history.replaceState(null, '', OLD_HASH[location.hash]);
+  if (box.open) box.close();
+  if (!location.hash) scrollTo(0, 0);
+  const key = location.hash.slice(1);
+  const m = key.match(/^(sogo|tankyu)-/);
+  if (m) document.querySelectorAll('#subjects details')[SUBJECTS.findIndex(s => s.key === m[1])].open = true;
+  const profile = key === 'profile';
+  const active = document.getElementById(key)?.closest('.rules') || null;
+  document.querySelectorAll('.rules').forEach(r => r.hidden = r !== active);
+  document.body.classList.toggle('policyPage', !!active);
+  document.body.classList.toggle('authorPage', profile);
+  document.querySelectorAll('.footnav a').forEach(a => {
+    if ((active && a.hash === '#' + active.id) || (profile && a.hash === '#profile')) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
-})();
+  $('.footnav a').toggleAttribute('data-selected', profile);
+  document.title = profile ? '作者について｜あらじお蔵' : PAGE_TITLE;
+  if (profile) { scrollTo(0, 0); $('#authorTitle').focus({preventScroll:true}); $('#authorTitle').blur(); return; }
+  if (active) {
+    const title = active.querySelector('h1'), dest = document.getElementById(key);
+    document.title = title.textContent + '｜あらじお蔵';
+    if (dest === active) { scrollTo(0, 0); title.focus({preventScroll:true}); }
+    else { dest.scrollIntoView(); dest.focus({preventScroll:true}); }
+    return;
+  }
+  if (key) document.getElementById(key)?.scrollIntoView();
+}
+addEventListener('hashchange', changePage);
+addEventListener('popstate', changePage);
+changePage();
+
 </script>
 </body>
 </html>
