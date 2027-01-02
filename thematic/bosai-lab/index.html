@@ -237,12 +237,14 @@ body.mm #tour.step .do{font-size:16px;border-left-width:5px;padding:4px 9px}body
 @media(max-height:480px) and (min-width:481px) and (pointer:coarse){body.mm{--hd:44px;--tb:48px}body.mm #pan,body.mm #pan.up,body.mm #pan.gdn{left:auto;right:0;top:var(--hd);width:46%;max-height:none;border-radius:16px 0 0 0}body.mm #tabs button{display:flex;justify-content:center;align-items:center;gap:6px;font-size:12px}body.mm #tabs svg{width:20px;height:20px}body.mm .nav{right:calc(46% + 8px);gap:5px}body.mm .nav button{width:42px;height:42px;min-height:0}body.mm #tour{right:calc(46% + 60px)}body.mm #mnu>div{max-height:94%}.mg{grid-template-columns:repeat(4,1fr)}}
 
 body.mm #pan .mo button{min-width:42px;min-height:40px}
-body.mm #pan:has(.pk):not(.up){overflow-y:hidden}.pk .none{flex-wrap:wrap;gap:2px 8px}.pk .none>*{flex:initial}.pk .none b{font-size:14px;line-height:1.5}.pk .bf{font-size:14px}.pk:has(#cut) .row .seg2 button{padding:3px 10px;font-size:14px}.pk:has(#cut) .row{gap:4px}
+body.mm #pan:not(.up) .pk #cr{position:sticky;bottom:-10px;background:#fff;padding:0 0 2px;z-index:1}body.mm #tags{z-index:1}body.mm .nav{z-index:2}#pan .gt0 .gn{overflow-x:auto;scrollbar-width:none}#pan .gt0 .gn li{flex:none}.pk .none{flex-wrap:wrap;gap:2px 8px}.pk .none>*{flex:initial}.pk .none b{font-size:14px;line-height:1.5}.pk .bf{font-size:14px}.pk:has(#cut) .row .seg2 button{padding:3px 10px;font-size:14px}.pk:has(#cut) .row{gap:4px}
 .gt0{position:sticky;top:0;background:#fff;z-index:3;margin:0 -12px;padding:0 12px 3px;border-radius:16px 16px 0 0}.gt0 .gr0{position:relative}#pan .gt0 .gn{flex-wrap:nowrap}body.mm #pan .tk button{min-width:34px}
 /* 断面図の練習中は、地図が見えるように、説明を低くする */
 .mb:has(#tour.step) #pan:has(.pk #cut) .gr0{display:none}.mb:has(#tour.step) #pan:has(.pk #cut) .pk{padding-top:10px}.mb:has(#tour.step) #pan .pk #cut{height:152px!important}.mb #tour.step .ok{max-height:6.3em!important}
 body.mm .hint{white-space:normal;width:max-content;text-align:center}
 @media(max-height:480px) and (min-width:481px) and (pointer:coarse){body.mm #tour.step .tn{font-size:12px;line-height:1.3}body.mm #tour.step .tr button{padding:2px 9px}body.mm #tour{right:calc(46% + 56px)}}
+@media(max-height:480px) and (min-width:481px) and (pointer:coarse){body.mm #pan:not(.up) .pk #ct{order:3}.mb #tour.step .ok{max-height:11em!important}}
+@media(max-height:430px) and (max-width:480px){.gt0{position:static}}
 </style></head><body>
 <div id="app"><canvas id="fl" aria-hidden="true"></canvas><canvas id="gl" tabindex="0" aria-label="学校周辺の立体地形。ドラッグで回転、矢印キーでも動かせます"></canvas><div id="tags"></div>
 <div class="top"><div id="ttl"></div><div class="ctl" id="ctl"></div></div>
@@ -1091,10 +1093,10 @@ function mPan(p) {
     a = pk.innerHTML; b = (S.on ? mOp() : '') + t.innerHTML;
   }
   const only = S.tab === 'cut' && S.cut.draw; p.innerHTML = `<div class="gr0"><button class="gb0" data-r="on">読み取りガイド</button>${only ? '' : mUp()}</div><div class="pk">${a}</div><div class="mo"${S.up && !only ? '' : ' hidden'}>${b}</div>`; p.className = S.up ? 'up' : '';
-  [...p.querySelectorAll('.pk .row,.pk .seg2')].forEach((e, i) => { if (xs[i]) e.scrollLeft = xs[i]; }); p.scrollTop = S.up ? y : 0; if (S.tab === 'cut') cutDraw();
+  [...p.querySelectorAll('.pk .row,.pk .seg2')].forEach((e, i) => { if (xs[i]) e.scrollLeft = xs[i]; }); p.scrollTop = y; if (S.tab === 'cut') cutDraw();
 }
 const mUp = () => `<button class="up" data-a="up" aria-expanded="${!!S.up}"><i></i><span>${S.up ? '小さくする ∨' : S.gd.on ? '大きくする ∧' : 'くわしく ∧'}</span></button>`;
-const mSet = v => { if (!!S.up === v) return; S.up = v; pan(); draw(); };
+const mSet = v => { if (!!S.up === v) return; S.up = v; $('pan').scrollTop = 0; pan(); draw(); };
 function mHead() {
   const on = S.v !== 'home', e = $('tabs'), m = $('mnu'); document.body.classList.toggle('mm', small() && on); app.classList.toggle('mb', small());
   e.hidden = !small() || !on || !A || S.pick || S.gd.on; $('src').hidden = !small() || !on || !A || S.pick; if (!e.hidden) e.innerHTML = Object.entries(MT).map(([k, [n, d]]) => `<button data-t="${k}" aria-pressed="${S.tab === k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${n}</button>`).join('');
@@ -1406,7 +1408,7 @@ function layers(c) {
   const mid = run.map(r => ({ i: (r.s + r.e) / 2, v: r.v })); c.p.forEach((q, i) => { const k = run.findIndex(r => i >= r.s && i <= r.e), me = mid[k]; if (!Array.isArray(me.v)) { q.d = me.v; return; } const o = i < me.i ? mid[k - 1] : mid[k + 1]; const u = o && Array.isArray(o.v) ? Math.abs(i - me.i) / Math.abs(o.i - me.i) : 0; q.d = me.v.map((v, j) => mix(v, u ? o.v[j] : v, u)); });
 }
 /** 線の上の、えらんでいる災害の色 */
-function hazAt(q) { const c = hazC[S.hz]; if (!c) return null; const v = [q.x / N, q.y / N]; return c.ix.at(...v) || c.ix.st(...v); }
+function hazAt(q) { const c = hazC[S.hz]; if (!c) return null; const v = [q.x / N, q.y / N]; const a = c.ix.at(...v) || c.ix.st(...v); return typeof a === 'string' && c.ix0 ? c.ix0.at(...v) || c.ix0.st(...v) : a; } // 拡大用の図がない所は、はじめに読んだ図で答える
 function cutPan() {
   const c = S.cut; if (c.draw) return `<div class="ask"><h2>${c.draw === 1 ? '断面のはじまりを、地図で押してください' : 'つぎに、断面の終わりを押してください'}</h2><div class="row"><button data-x="cancel">やめる</button></div></div>`;
   const sg = (k, v, l) => `<div class="seg2" role="group">${l.map(([a, t]) => `<button data-x="${k}:${a}" aria-pressed="${String(v) === String(a)}">${t}</button>`).join('')}</div>`, bad = c.lay && [...c.lay.values(), ...(c.g ? c.g.values() : []), ...(c.geo ? [...c.geo.values()].map(g => g.v) : [])].includes('fail'), wd = c.dep === 'wide', shallow = (wd ? c.w?.p : c.p)?.some(q => q.d?.[0] > 0);
@@ -1571,7 +1573,7 @@ function loading(t, bar = 1) { const e = $('load'); e.hidden = !t; if (t) e.inne
 async function hazard(k) {
   const my = gen, ly = HZ[k][1], z = S.hi && CFG.sources[ly[0]].zShow || 14, was = hazC[k]; if (was && was.zz >= z) return;
   const ix = colors(ly.length), r = await Promise.all(ly.map((l, i) => mosaic(l, A, z, [0, 0, N, N], () => { if (k === 'flood') tick(); }, false, () => {}, ix, i))); if (my !== gen) return;
-  if (was && r.some(q => q.n.fail)) return; const c = r[0].canvas, x = c.getContext('2d'); c.zz = z; c.ix = ix; if (hazC[k]?.zz > z) return; r.slice(1).forEach(q => x.drawImage(q.canvas, 0, 0)); S.n[ly[0]] = r.reduce((o, q) => ({ ok: o.ok + q.n.ok, absent: o.absent + q.n.absent, fail: o.fail + q.n.fail }), { ok: 0, absent: 0, fail: 0 });
+  if (was && r.some(q => q.n.fail)) return; const c = r[0].canvas, x = c.getContext('2d'); c.zz = z; c.ix = ix; c.ix0 = was?.ix0 || was?.ix; if (hazC[k]?.zz > z) return; r.slice(1).forEach(q => x.drawImage(q.canvas, 0, 0)); S.n[ly[0]] = r.reduce((o, q) => ({ ok: o.ok + q.n.ok, absent: o.absent + q.n.absent, fail: o.fail + q.n.fail }), { ok: 0, absent: 0, fail: 0 });
   if (k !== 'slide') { const set = new Set(); let odd = 0; const q = ix.L[0]; for (let i = 1; i < q.c.length; i++) { const lc = depthClass(...q.c[i].slice(0, 3), 255); if (lc.hold) odd += q.n[i]; else set.add(lc.id); } S.show[k] = [...set]; S.odd[k] = r[0].n.fail ? 0 : odd; }
   hazC[k] = c; tex(); pan(); draw();
 }
