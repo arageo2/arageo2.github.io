@@ -889,7 +889,7 @@ body:has(dialog[open]){overflow:hidden}
    ========================================================= */
 const NEW_DAYS = 30;          // 公開日（日本時間）から何日たつまで「NEW」を付けるか
 const FEATURED_MAX = 10;      // 冒頭のおすすめ教材の枚数（カードの data-featured="1"〜この数）
-const FEATURED_INTERVAL = 7000; // 自動で次の教材に切り替わるまでの時間（ミリ秒）
+const FEATURED_INTERVAL = 4000; // 自動で次の教材に切り替わるまでの時間（ミリ秒）
 const SUBJECTS = [
   {key:'sogo', name:'地理総合', lab:'/geography-basic/', themes:[
     {name:'グローバルにつながる世界', term:'前期中間'},
@@ -1145,7 +1145,7 @@ changePage();
     }
     refresh();
   }
-  // 自動再生：止めた理由がひとつでもあればタイマーを消し、なくなったら7秒を数え直す（タイマーは常に1つまで）
+  // 自動再生：止めた理由がひとつでもあればタイマーを消し、なくなったら最初から数え直す（タイマーは常に1つまで）
   function refresh() {
     const run = auto && many && !hover && seen && !document.hidden && !document.body.matches('.authorPage,.policyPage');
     if (!run) { clearTimeout(timer); timer = null; return; }
