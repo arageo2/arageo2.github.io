@@ -249,9 +249,13 @@
 .arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
 @media print{.arg-home{display:none}}
 </style>
+<style>
+.arg-home .arg-print{min-height:26px;margin:4px 0 4px 4px;border-radius:13px;background:#2f6b4a;color:#fff}
+@media(max-width:400px){.arg-home a{padding:0 12px}}
+</style>
 </head>
 <body data-mode="jugyo">
-<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a></div>
+<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a><a class="arg-print" href="print.pdf" target="_blank" rel="noopener">授業プリント（PDF）</a></div>
 <header>
   <svg class="contours" viewBox="0 0 900 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
     <g fill="none" stroke="#fff" stroke-width="1.4"><path d="M452 168H872M452 122H872M452 76H872M452 30H872" stroke-width=".8"/><path stroke-width="3" d="M470 132L505 128L540 112L575 90L610 70L645 56L680 40L715 34L750 52L785 76L820 100L855 122"/><path d="M460 168V150H480V168M495 168V151H515V168M530 168V132H550V168M565 168V126H585V168M600 168V124H620V168M635 168V116H655V168M670 168V119H690V168M705 168V120H725V168M740 168V98H760V168M775 168V95H795V168M810 168V138H830V168M845 168V150H865V168"/></g>

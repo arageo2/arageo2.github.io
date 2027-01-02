@@ -254,9 +254,13 @@ footer table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0;} f
 .arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
 @media print{.arg-home{display:none}}
 </style>
+<style>
+.arg-home .arg-print{min-height:26px;margin:4px 0 4px 4px;border-radius:13px;background:#2f6b4a;color:#fff}
+@media(max-width:400px){.arg-home a{padding:0 12px}}
+</style>
 </head>
 <body data-mode="jugyo">
-<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a></div>
+<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a><a class="arg-print" href="print.pdf" target="_blank" rel="noopener">授業プリント（PDF）</a></div>
 <header>
   <svg class="contours" viewBox="0 0 980 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <g fill="none" stroke="#FFFFFF" stroke-width="1.2">

@@ -237,9 +237,13 @@
 .arg-home a:focus-visible{outline:2px solid #9fd0bb;outline-offset:-2px}
 @media print{.arg-home{display:none}}
 </style>
+<style>
+.arg-home .arg-print{min-height:26px;margin:4px 0 4px 4px;border-radius:13px;background:#2f6b4a;color:#fff}
+@media(max-width:400px){.arg-home a{padding:0 12px}}
+</style>
 </head>
 <body data-mode="jugyo">
-<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a></div>
+<div class="arg-home" role="navigation" aria-label="サイト"><a href="/">← TOPに戻る</a><a class="arg-print" href="print.pdf" target="_blank" rel="noopener">授業プリント（PDF）</a></div>
 <header>
   <svg class="contours" viewBox="0 0 900 190" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
     <g fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"><path stroke-dasharray="9 7" d="M430 40C520 10 560 90 640 60S780 20 900 70M430 80C520 50 560 130 640 100S780 60 900 110M430 120C520 90 560 170 640 140S780 100 900 150"/><path d="M700 30Q716 42 733 30L757 44L749 66L738 61V114H695V61L684 66L676 44Z"/><path d="M806 28L842 28L888 44L888 88L858 88V150H790V88L760 88L760 44ZM812 28L830 58M836 28L806 70M788 82H860"/></g>
