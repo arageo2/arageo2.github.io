@@ -4,7 +4,7 @@
 
 | 部品 | 版 | ファイル | 使っている教材 | ライセンス |
 |---|---|---|---|---|
-| three.js | 0.128.0（r128） | `/vendor/three-0.128.0/three.min.js` | 工業立地論を3Dで学ぶ | MIT |
+| three.js | 0.128.0（r128） | `/vendor/three-0.128.0/three.min.js` | 工業立地論を3Dで学ぶ、防災ラボ | MIT |
 | D3.js | 7.9.0 | `/vendor/d3-7.9.0/d3.min.js` | 世界の雨温図・ハイサーグラフ マップ | ISC |
 | TopoJSON Client | 3.1.0 | `/vendor/topojson-client-3.1.0/topojson-client.min.js` | 世界の雨温図・ハイサーグラフ マップ | ISC |
 
