@@ -482,6 +482,51 @@ body:has(dialog[open]){overflow:hidden}
 .related a{color:#1c6141;font-weight:700;text-decoration:underline;text-decoration-color:#91aa94;text-underline-offset:4px}
 .related a:hover{text-decoration-color:currentColor}
 .related .sep{margin:0 .4em;color:#a9bfb3}
+
+/* おすすめ教材のカルーセル（冒頭の右側）。教材は #pool の data-featured で選ぶ */
+.fc{--cap:76px;display:grid;grid-template-rows:minmax(0,1fr);min-width:0;background:#133824;color:#fffef5;position:relative}
+.fc.multi{grid-template-rows:minmax(0,1fr) 40px}
+.fc-stage{display:grid;position:relative;min-height:0;touch-action:pan-y}
+.fc-slide{grid-area:1/1;display:grid;grid-template-rows:minmax(0,1fr) var(--cap);min-height:0;color:#fffef5;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
+.fc-slide.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.fc.still .fc-slide{transition:none}
+.fc-slide:hover{color:#fff;background:none}
+.fc-shot{background:#d2e9cb no-repeat 50% 50%;background-size:cover;min-height:0}
+.fc-slide.noimg .fc-shot{background:#2a5a41 repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.05) 14px 28px)}
+.fc .caption{min-width:0}
+.fc .caption>div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:15px;row-gap:1px;min-width:0}
+.fc .caption b{line-height:1.35}
+.fc .caption small{display:block;margin-left:0;line-height:1.45}
+.fc-nav{position:absolute;left:0;right:0;top:0;height:calc(100% - var(--cap));display:flex;justify-content:space-between;align-items:center;padding:0 10px;pointer-events:none}
+.fc-nav button,.fc-bar button{pointer-events:auto;color:#fffef5;display:grid;place-items:center}
+.fc-nav button{width:42px;height:42px;border-radius:50%;background:rgba(12,38,24,.66);box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.fc-nav button:hover{background:rgba(12,38,24,.86);color:#e4f793}
+.fc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fc-bar{display:flex;align-items:center;justify-content:center;gap:2px;border-top:1px solid rgba(255,255,255,.14);padding:0 8px}
+.fc-bar button{height:36px;border-radius:4px}
+.fc-bar button:hover{background:rgba(255,255,255,.12);color:#e4f793}
+.fc-play{width:36px;margin-right:6px}
+.fc-play svg{width:14px;height:14px;fill:currentColor;stroke:none}
+.fc-dot{width:24px}
+.fc-dot::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid #cfe3d6;box-sizing:border-box}
+.fc-dot[aria-current="true"]{width:34px}
+.fc-dot[aria-current="true"]::before{width:24px;border-radius:5px;background:#e4f793;border-color:#e4f793}
+@media(max-width:1200px){.fc{--cap:68px}}
+@media(max-width:960px){
+  .fc{--cap:55px}
+  .fc.multi{grid-template-rows:auto 44px}
+  .fc-slide{grid-template-rows:54vw auto}
+  .fc .caption{min-height:var(--cap);padding-block:7px}
+  .fc-nav{height:54vw}
+  .fc .caption small{font-size:13px}
+}
+@media(max-width:374px){
+  .fc-nav{padding:0 6px}
+  .fc-nav button{width:38px;height:38px}
+  .fc-dot{width:21px}
+  .fc-dot[aria-current="true"]{width:31px}
+  .fc-play{margin-right:2px}
+}
 </style>
 </head>
 <body>
@@ -558,7 +603,7 @@ body:has(dialog[open]){overflow:hidden}
 <div id="pool" hidden>
 
   <!-- ===== 地理総合 1 グローバルにつながる世界 ===== -->
-  <a class="card" href="/thematic/kyumen-sekai/" data-role="lesson" data-theme="sogo-1" data-order="1" data-date="2026-12-24" data-field="自然環境">
+  <a class="card" href="/thematic/kyumen-sekai/" data-role="lesson" data-theme="sogo-1" data-order="1" data-date="2026-12-24" data-field="自然環境" data-featured="2" data-preview="/assets/featured/kyumen-sekai.webp" data-catch="地球儀で、季節と時差を確かめる">
     <span class="kind">授業教材</span>
     <h3>球面上の世界 ― 緯度と経度で、くらしはどう変わる？</h3>
     <p>地球儀を回して、緯度・経度、季節と昼の長さ、時差のしくみを確かめます。</p>
@@ -585,7 +630,7 @@ body:has(dialog[open]){overflow:hidden}
   </a>
 
   <!-- ===== 地理総合 2 世界の人々のくらし ===== -->
-  <a class="card" href="/thematic/kiko-kurashi/" data-role="lesson" data-theme="sogo-2" data-order="1" data-date="2026-12-24" data-field="生活文化">
+  <a class="card" href="/thematic/kiko-kurashi/" data-role="lesson" data-theme="sogo-2" data-order="1" data-date="2026-12-24" data-field="生活文化" data-featured="9" data-preview="/assets/featured/kiko-kurashi.webp" data-catch="風景と雨温図から、くらしを探る">
     <span class="kind">授業教材</span>
     <h3>気候と人々のくらし ― 気候がちがうと、毎日のくらしはどう変わるのだろう？</h3>
     <p>風景の手がかりや雨温図から、気候と毎日のくらしのつながりを探ります。</p>
@@ -649,7 +694,7 @@ body:has(dialog[open]){overflow:hidden}
   </a>
 
   <!-- ===== 地理総合 4 自然環境と防災 ===== -->
-  <a class="card" href="/thematic/daichikei/" data-role="lesson" data-theme="sogo-4" data-order="1" data-date="2026-12-09" data-field="自然環境">
+  <a class="card" href="/thematic/daichikei/" data-role="lesson" data-theme="sogo-4" data-order="1" data-date="2026-12-09" data-field="自然環境" data-featured="6" data-preview="/assets/featured/daichikei.webp" data-catch="プレートの動きから大地形を学ぶ">
     <span class="kind">授業教材</span>
     <h3>地球規模の大地形 ― プレートの動きがつくる地形</h3>
     <p>大陸移動説とプレートテクトニクスから、大地形のでき方を学びます。</p>
@@ -669,7 +714,7 @@ body:has(dialog[open]){overflow:hidden}
     <h3>火山とともに暮らす ― 命を守る・生活を守る</h3>
     <p>火山ができる場所や降灰シミュレーターから、命と生活を守る方法を考えます。</p>
   </a>
-  <a class="card" href="/thematic/toshi-suigai/" data-role="lesson" data-theme="sogo-4" data-order="5" data-date="2026-12-29" data-field="自然環境">
+  <a class="card" href="/thematic/toshi-suigai/" data-role="lesson" data-theme="sogo-4" data-order="5" data-date="2026-12-29" data-field="自然環境" data-featured="3" data-preview="/assets/featured/toshi-suigai.webp" data-catch="動く図で、街の水害のしくみを知る">
     <span class="kind">授業教材</span>
     <h3>都市の水害と流域治水</h3>
     <p>昔と今の空中写真と動く図で、街の水害のしくみと流域治水を考えます。</p>
@@ -706,7 +751,7 @@ body:has(dialog[open]){overflow:hidden}
     <h3>海岸の形と、海の仕事</h3>
     <p>リアス海岸・砂浜・潟湖の形と使い方、漁業と養殖の変化を考えます。</p>
   </a>
-  <a class="card" href="/thematic/kiko-sakumotsu/" data-role="lesson" data-theme="tankyu-1" data-order="7" data-date="2026-12-30" data-field="自然環境">
+  <a class="card" href="/thematic/kiko-sakumotsu/" data-role="lesson" data-theme="tankyu-1" data-order="7" data-date="2026-12-30" data-field="自然環境" data-featured="7" data-preview="/assets/featured/kiko-sakumotsu.webp" data-catch="雨温図から、育つ作物を当てる">
     <span class="kind">授業教材</span>
     <h3>気候と作物の、合う・合わない</h3>
     <p>雨温図から作物を当て、世界の雨と農業、黒い土のひみつを考えます。</p>
@@ -760,19 +805,19 @@ body:has(dialog[open]){overflow:hidden}
     <h3>同じ“都会に人が集まる”なのに、問題が違うのはなぜ？</h3>
     <p>2つの都市のシミュレーションから、途上国と先進国の都市問題をくらべます。</p>
   </a>
-  <a class="card" href="/thematic/gentrification/" data-role="lesson" data-theme="tankyu-4" data-order="3" data-date="2026-11-18" data-field="人口・都市">
+  <a class="card" href="/thematic/gentrification/" data-role="lesson" data-theme="tankyu-4" data-order="3" data-date="2026-11-18" data-field="人口・都市" data-featured="8" data-preview="/assets/featured/gentrification.webp" data-catch="都心の再生で、誰が得をする？">
     <span class="kind">授業教材</span>
     <h3>衰退した都心を再生するためには？ ― 都心に戻ってきたのは誰？</h3>
     <p>ロンドンと東京・月島から、都心の再生で誰が得をし誰が困るかを考えます。</p>
   </a>
-  <a class="card" href="/thematic/nimby/" data-role="lesson" data-theme="tankyu-4" data-order="4" data-date="2026-12-11" data-field="人口・都市">
+  <a class="card" href="/thematic/nimby/" data-role="lesson" data-theme="tankyu-4" data-order="4" data-date="2026-12-11" data-field="人口・都市" data-featured="10" data-preview="/assets/featured/nimby.webp" data-catch="施設の立地と合意形成を考える">
     <span class="kind">授業教材</span>
     <h3>必要なのに「うちの近くはイヤ」？ ― NIMBYから考えるまちづくり</h3>
     <p>必要なのに近くには来てほしくない施設から、NIMBYと合意形成を考えます。</p>
   </a>
 
   <!-- ===== ツール ===== -->
-  <a class="card" href="/thematic/rain-temp-chart/" data-role="tool" data-type="地図" data-order="1" data-name="世界の雨温図・ハイサーグラフ マップ" data-related="sogo-2" data-date="2026-07-16" data-field="自然環境">
+  <a class="card" href="/thematic/rain-temp-chart/" data-role="tool" data-type="地図" data-order="1" data-name="世界の雨温図・ハイサーグラフ マップ" data-related="sogo-2" data-date="2026-07-16" data-field="自然環境" data-featured="4" data-preview="/assets/featured/rain-temp-chart.webp" data-catch="219地点の雨温図を地図で比べる">
     <span class="kind">地図</span>
     <h3>世界の雨温図・ハイサーグラフ マップ</h3>
     <p>気象庁の平年値による219地点の雨温図・ハイサーグラフを、地図から比べられます。</p>
@@ -797,14 +842,14 @@ body:has(dialog[open]){overflow:hidden}
     <h3>工業立地論を3Dで学ぶ</h3>
     <p>ウェーバーの工業立地論をもとに、6つの立地指向を3Dでたどります。</p>
   </a>
-  <a class="card" href="/thematic/noritsugi-master/" data-role="tool" data-type="ゲーム" data-order="6" data-name="ノリツギマスター" data-related="sogo-1" data-date="2026-07-08" data-field="交通・通信">
+  <a class="card" href="/thematic/noritsugi-master/" data-role="tool" data-type="ゲーム" data-order="6" data-name="ノリツギマスター" data-related="sogo-1" data-date="2026-07-08" data-field="交通・通信" data-featured="5" data-preview="/assets/featured/noritsugi-master.webp" data-catch="予算内で、公共交通を乗り継ぐ">
     <span class="kind">ゲーム</span>
     <h3>ノリツギマスター 全国乗り継ぎレース</h3>
     <p>限られた予算で公共交通を乗り継ぎ、ゴールまでの速さを競うゲームです。</p>
   </a>
 
   <!-- ===== 地理ゲーム（上の「地理ゲーム」欄に大きく表示。ここは新着・関連ツール用） ===== -->
-  <a class="card" href="/thematic/machilabo/" data-role="game" data-type="ゲーム" data-name="まちラボ" data-related="sogo-4 tankyu-2 tankyu-4" data-date="2026-12-16" data-field="人口・都市">
+  <a class="card" href="/thematic/machilabo/" data-role="game" data-type="ゲーム" data-name="まちラボ" data-related="sogo-4 tankyu-2 tankyu-4" data-date="2026-12-16" data-field="人口・都市" data-featured="1" data-preview="/thematic/machilabo/screen-play.jpg" data-catch="地形を読んで、街をつくる" data-position="50% 85%" data-zoom="184%">
     <span class="kind">ゲーム（試作版）</span>
     <h3>まちラボ ― まちづくり学習ゲーム</h3>
     <p>地形の上に63種類の施設を置いて街をつくる、3つのモードのまちづくりゲーム。</p>
@@ -836,6 +881,8 @@ body:has(dialog[open]){overflow:hidden}
    ・科目と単元（テーマ）を増やす・名前を変えるときは SUBJECTS を直す
    ========================================================= */
 const NEW_DAYS = 30;          // 公開日（日本時間）から何日たつまで「NEW」を付けるか
+const FEATURED_MAX = 10;      // 冒頭のおすすめ教材の枚数（カードの data-featured="1"〜この数）
+const FEATURED_INTERVAL = 7000; // 自動で次の教材に切り替わるまでの時間（ミリ秒）
 const SUBJECTS = [
   {key:'sogo', name:'地理総合', lab:'/geography-basic/', themes:[
     {name:'グローバルにつながる世界', term:'前期中間'},
@@ -867,7 +914,9 @@ const items = [...document.querySelectorAll('#pool .card')].map((a, k) => {
   return {href:a.getAttribute('href'), group, order:+d.order || 999, k, date:d.date || '',
           title:a.querySelector('h3').textContent.trim(), summary:a.querySelector('p').textContent.trim(),
           keywords:d.keywords || '', field:d.field || '', type:d.type || '', name:d.name || '',
-          related:(d.related || '').split(/\s+/).filter(Boolean)};
+          related:(d.related || '').split(/\s+/).filter(Boolean),
+          featured:d.featured || '', preview:d.preview || '', catch:d.catch || '',
+          position:d.position || '', zoom:d.zoom || ''};
 });
 const byOrder = (x, y) => x.order - y.order || x.k - y.k;
 const lessons = items.filter(r => themeIds.includes(r.group))
@@ -1003,6 +1052,148 @@ function changePage() {
 addEventListener('hashchange', changePage);
 addEventListener('popstate', changePage);
 changePage();
+
+// ---- 冒頭のおすすめ教材（カルーセル）
+// ・#pool のカードに data-featured="1"〜"10"（順番）と data-preview（画像）を付けた教材を出す
+// ・data-catch（短い紹介）、data-position（画像の位置）、data-zoom（画像の拡大。例 184%）は任意
+// ・スクリプトが動かないときは、HTML に書いた まちラボ のリンクがそのまま出る
+(() => {
+  const old = $('.hero .preview');
+  if (!old) return;
+  const probs = [], nums = new Map(), urls = new Set(), list = [];
+  items.filter(r => r.featured !== '').forEach(r => {
+    const n = Number(r.featured);
+    if (!Number.isInteger(n) || n < 1 || n > FEATURED_MAX) { probs.push(`番号が範囲外（1〜${FEATURED_MAX}）：data-featured="${r.featured}" ${r.href}`); return; }
+    if (nums.has(n)) { probs.push(`番号 ${n} が重複：${nums.get(n)} と ${r.href}（先に書いたカードを使う）`); return; }
+    if (urls.has(r.href)) { probs.push(`同じ教材が2回：${r.href}`); return; }
+    nums.set(n, r.href); urls.add(r.href); list.push({...r, n});
+  });
+  if (!nums.size) probs.push('data-featured の付いたカードがない（冒頭は HTML の まちラボ のまま）');
+  else for (let n = 1; n <= FEATURED_MAX; n++) if (!nums.has(n)) probs.push(`番号 ${n} の教材がない`);
+  list.filter(r => !r.preview).forEach(r => probs.push(`画像（data-preview）がない：${r.href}`));
+  if (probs.length) console.warn('おすすめ教材（data-featured）の確認：\n' + probs.join('\n'));
+  if (!list.length) return;
+  list.sort((x, y) => x.n - y.n);
+
+  const VERB = {game:'遊ぶ', tool:'使う', lab:'開く'};
+  const shortTitle = r => r.name || r.title.split(/\s+―\s+/)[0];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const many = list.length > 1;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fc = el('div', 'preview fc' + (many ? ' multi' : '') + (still ? ' still' : ''));
+  fc.setAttribute('role', 'region');
+  fc.setAttribute('aria-roledescription', 'カルーセル');
+  fc.setAttribute('aria-label', 'おすすめの教材');
+  const stage = el('div', 'fc-stage');
+  stage.setAttribute('aria-live', 'off');
+  fc.append(stage);
+  const slides = list.map((r, i) => {
+    const a = el('a', 'fc-slide');
+    a.href = r.href;
+    const shot = el('div', 'fc-shot');
+    if (r.position) shot.style.backgroundPosition = r.position;
+    if (r.zoom) shot.style.backgroundSize = r.zoom + ' auto';
+    const cap = el('div', 'caption flex'), txt = el('div');
+    txt.append(el('b', '', shortTitle(r)));
+    if (r.catch || r.summary) txt.append(el('small', '', r.catch || r.summary));
+    cap.append(txt, el('span', '', (VERB[r.group] || '学ぶ') + '　↗'));
+    a.append(shot, cap);
+    stage.append(a);
+    return {a, shot, r, state: 0};   // state 0 未読込／1 読込中／2 表示できた／3 失敗
+  });
+
+  // 画像は表示する1枚と次の1枚だけ読む
+  function load(i, then) {
+    const s = slides[i];
+    if (s.state) { if (s.state > 1 && then) then(); return; }
+    if (!s.r.preview) { s.state = 3; s.a.classList.add('noimg'); if (then) then(); return; }
+    s.state = 1;
+    const img = new Image();
+    img.onload = () => { s.state = 2; s.shot.style.backgroundImage = `url("${s.r.preview.replace(/["\\\n]/g, '')}")`; if (then) then(); };
+    img.onerror = () => { s.state = 3; s.a.classList.add('noimg'); console.warn('おすすめ教材の画像を読めません：' + s.r.preview); if (then) then(); };
+    img.src = s.r.preview;
+  }
+
+  let cur = 0, auto = many && !still, timer = null, hover = false, seen = true, dots = [], play;
+  function show(i, how) {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => {
+      const on = k === cur;
+      s.a.classList.toggle('on', on);
+      s.a.inert = !on;
+      if (on) s.a.removeAttribute('aria-hidden'); else s.a.setAttribute('aria-hidden', 'true');
+    });
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === cur ? 'true' : 'false'));
+    stage.setAttribute('aria-live', how === 'auto' || auto ? 'off' : 'polite');
+    load(cur, () => { if (many) load((cur + 1) % slides.length); });
+  }
+  function stop() { auto = false; draw(); }
+  function draw() {
+    if (play) {
+      play.setAttribute('aria-label', auto ? '自動再生を止める' : '自動再生を始める');
+      play.innerHTML = auto ? icon('<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>')
+                            : icon('<path d="M8 5.5v13l11-6.5z"/>');
+    }
+    refresh();
+  }
+  // 自動再生：止めた理由がひとつでもあればタイマーを消し、なくなったら7秒を数え直す（タイマーは常に1つまで）
+  function refresh() {
+    const run = auto && many && !hover && seen && !document.hidden && !document.body.matches('.authorPage,.policyPage');
+    if (!run) { clearTimeout(timer); timer = null; return; }
+    if (!timer) timer = setTimeout(() => { timer = null; show(cur + 1, 'auto'); refresh(); }, FEATURED_INTERVAL);
+  }
+  function step(d) { stop(); show(cur + d); }
+
+  if (many) {
+    const nav = el('div', 'fc-nav');
+    const prev = el('button', 'fc-prev'), next = el('button', 'fc-next');
+    prev.type = next.type = 'button';
+    prev.setAttribute('aria-label', '前の教材'); next.setAttribute('aria-label', '次の教材');
+    prev.innerHTML = icon('<path d="M15 5l-7 7 7 7"/>'); next.innerHTML = icon('<path d="M9 5l7 7-7 7"/>');
+    prev.onclick = () => step(-1); next.onclick = () => step(1);
+    nav.append(prev, next);
+    const bar = el('div', 'fc-bar');
+    play = el('button', 'fc-play'); play.type = 'button';
+    play.onclick = () => { auto = !auto; draw(); };
+    bar.append(play);
+    dots = slides.map((s, k) => {
+      const d = el('button', 'fc-dot'); d.type = 'button';
+      d.setAttribute('aria-label', `${k + 1}枚目、${shortTitle(s.r)}を表示`);
+      d.onclick = () => { stop(); show(k); };
+      bar.append(d);
+      return d;
+    });
+    fc.append(nav, bar);
+
+    // キーボードで中に入ったら自動再生を止める（マウスで押したときは各ボタンの処理で止まる）
+    fc.addEventListener('focusin', e => { if (!fc.contains(e.relatedTarget) && e.target.matches(':focus-visible') && auto) stop(); });
+    fc.addEventListener('keydown', e => {
+      if (e.target.closest('.fc-bar,.fc-nav') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); step(e.key === 'ArrowLeft' ? -1 : 1); }
+    });
+    fc.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; refresh(); } });
+    fc.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; refresh(); } });
+    document.addEventListener('visibilitychange', refresh);
+    new MutationObserver(refresh).observe(document.body, {attributes: true, attributeFilter: ['class']});
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; refresh(); }).observe(fc);
+
+    // 横のスワイプで切り替え（縦のスクロールはそのまま。スワイプ直後のタップで教材が開かないようにする）
+    let sx = null, sy = 0, swiped = false;
+    stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointermove', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { sx = null; swiped = true; setTimeout(() => swiped = false, 600); step(dx < 0 ? 1 : -1); }
+    });
+    ['pointerup', 'pointercancel'].forEach(t => stage.addEventListener(t, () => sx = null));
+    stage.addEventListener('click', e => { if (swiped) { e.preventDefault(); swiped = false; } }, true);
+  }
+
+  old.replaceWith(fc);
+  show(0, 'auto');
+  draw();
+})();
 
 </script>
 </body>
